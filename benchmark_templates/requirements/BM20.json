@@ -1,0 +1,14 @@
+{
+  "family_id": "BM20",
+  "machine": "BM20 Three-bead quantitative dispenser",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM20-F01: After loading the balls, do not operate first and see whether any ball leaks out by itself.\nBM20-F02: Operate three times in a row, letting the machine load balls, block the remaining balls, release balls, and return to the loading position. Each time exactly three balls must be released into the receiving area, accumulating to 3/6/9 balls; also check whether it can reload, whether the remaining balls are blocked, and the total ball count must not increase or decrease out of nowhere nor lose balls through walls.\nBM20-E01(Low-gravity extension, to be verified): Fix the frame and operate three times in a row under 1g and under low gravity respectively. The balls, friction and manual operation settings stay the same; under low gravity too, exactly three balls must be released each time, accumulating to 3/6/9 balls. Check that no ball leaks at every step and during the dwells, and the total ball count stays unchanged.",
+  "observations_text": "Operate the dispensing slider; record for each ball whether it is in the hopper, the loading chamber or the receiving tray, and note the number at each place and the time of each operation.\n Environment: suggest comparing 9.81 and 1.62 m/s², with the gravity direction unchanged. The ball mass, friction, operating distance and force do not change with gravity. Fix the observation time and allowed error before the test; do not extend the time or change the number of released balls after seeing a failure.",
+  "source_task_ids": [
+    "BM20-F01",
+    "BM20-F02",
+    "BM20-E01"
+  ],
+  "user_overrides": []
+}

@@ -1,0 +1,13 @@
+{
+  "family_id": "W11",
+  "machine": "W11 Coin sorting and counting machine",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "W11-F01: feed mixed coin types continuously, and check whether the coins enter the machine and fall into their own correct outlets; each coin is counted only once with no misses, and the reading should equal the number of coins that actually come out.\nW11-F07: pause within the specified range and then resume, and take out the collected coins and continue using the machine; check whether sorting can continue, with counts neither duplicated nor missed.",
+  "observations_text": "Operate the feeding part; record each coin type/size, which outlet it went to, the number at each outlet and the counter reading, and where it jammed.",
+  "source_task_ids": [
+    "W11-F01",
+    "W11-F07"
+  ],
+  "user_overrides": []
+}

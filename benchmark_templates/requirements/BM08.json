@@ -1,0 +1,13 @@
+{
+  "family_id": "BM08",
+  "machine": "BM08 Foot-pedal trash can",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM08-F01: Press the pedal, and check whether the lid can open to a sufficient angle and stay open while pressed.\nBM08-F04: Release the foot, and check whether the lid can close by itself and the pedal can return to its original position; repeat opening and closing, and check that it works normally every time.",
+  "observations_text": "Operate the pedal; record the lid angle, the pedal return, and whether the lid is fully closed after the foot is released.",
+  "source_task_ids": [
+    "BM08-F01",
+    "BM08-F04"
+  ],
+  "user_overrides": []
+}

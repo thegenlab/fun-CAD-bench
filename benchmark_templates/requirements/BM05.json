@@ -1,0 +1,14 @@
+{
+  "family_id": "BM05",
+  "machine": "BM05 Auto-lock utility knife",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM05-F01: Push the slider to push the blade to the first notch and the second notch in turn, and check whether the extension lengths of the two notches are correct.\nBM05-F03: Stop at each of the two notches and release, and check whether the blade retracts by itself.\nBM05-F05: Unlock in the normal way and pull back, and check whether the blade can be fully retracted into the handle with the blade tip not exposed.",
+  "observations_text": "Operate the slider; record the blade extension length at each of the two positions, whether it retracts after release, and the blade tip position after retraction.",
+  "source_task_ids": [
+    "BM05-F01",
+    "BM05-F03",
+    "BM05-F05"
+  ],
+  "user_overrides": []
+}

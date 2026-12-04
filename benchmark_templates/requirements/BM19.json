@@ -1,0 +1,13 @@
+{
+  "family_id": "BM19",
+  "machine": "BM19 Two-digit counter",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM19-F01: Push the counter continuously, passing 09->10 and 19->20. Each forward push may only add one, pulling back must not count down; on carry the units digit returns to 0 and the tens digit adds only one.\nBM19-F07: Leave it at rest without operating, and after operating then release, and check whether the digits change by themselves.",
+  "observations_text": "Operate the push rod; record the units and tens readings after each forward push and pull-back, and the readings after release.",
+  "source_task_ids": [
+    "BM19-F01",
+    "BM19-F07"
+  ],
+  "user_overrides": []
+}

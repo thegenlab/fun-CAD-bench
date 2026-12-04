@@ -1,0 +1,3728 @@
+{
+  "family_id": "BM54",
+  "description": "Reversible double-pawl ratchet wrench: repeated reciprocation in both directions, unloaded and with resistance",
+  "source_task_ids": [
+    "BM54-F01",
+    "BM54-F03",
+    "BM54-F06"
+  ],
+  "source_requirement": {
+    "family_id": "BM54",
+    "machine": "BM54 Reversible double-pawl ratchet wrench",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM54-F01: select the first rotation direction and swing the handle back and forth; check that the working direction drives the wrench head and the return swing does not carry the wrench head back.\nBM54-F03: operate the reverser in the normal way and swing back and forth again; check that the working direction is reversed and the return stroke still does not carry the wrench head back.\nBM54-F06: apply the specified resistance to the wrench head and reciprocate continuously in each direction; check that the one-way driving relation above is still correct.",
+    "observations_text": "Operate the handle and the reverser; record how much the wrench head turned, how much it backed off on the return stroke, and how much rotational resistance was applied.",
+    "source_task_ids": [
+      "BM54-F01",
+      "BM54-F03",
+      "BM54-F06"
+    ],
+    "user_overrides": []
+  },
+  "parameters": [
+    {
+      "name": "selector_motion",
+      "description": "Actual coordinate type of the normal reverser operation",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": [
+        "rotation",
+        "translation"
+      ],
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "rotation",
+          "translation"
+        ],
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": "rotation",
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "selector_forward_m",
+      "description": "Linear coordinate of the reverser for the first direction",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "selector_reverse_m",
+      "description": "Linear coordinate of the reverser for the second direction",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.008,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "selector_force_limit_n",
+      "description": "Upper limit of the normal reverser operation force",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 50,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "selector_gain_n_m",
+      "description": "Reverser position gain",
+      "unit": "N/m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 12000,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "selector_damping_n_s_m",
+      "description": "Reverser velocity damping",
+      "unit": "N s/m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 55,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "load_tolerance_nm",
+      "description": "Allowed deviation of the measured value of the specified load; frozen by the load and measurement protocol",
+      "unit": "N m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Duration of one operation/observation phase; frozen per normal operation before the run",
+      "unit": "s",
+      "minimum": 0.01,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.01,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "handle_stroke_rad",
+      "description": "Handle swing travel per stroke",
+      "unit": "rad",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.001,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.6,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "selector_forward_rad",
+      "description": "Reverser position for the first direction",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.3,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "selector_reverse_rad",
+      "description": "Reverser position for the second direction",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": -0.3,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "resistance_nm",
+      "description": "Specified resistance torque applied to the wrench head",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "head_advance_rad",
+      "description": "Minimum head advance per working stroke",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.1,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "backlash_rad",
+      "description": "Allowed head back-off angle on the return stroke",
+      "unit": "rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.02,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "cycles",
+      "description": "Repeats per direction per load, integer, at least 2",
+      "unit": "1",
+      "minimum": 2,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 2,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 2,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "handle_effort_limit",
+      "description": "Normal operation upper limit: wrench handle",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "handle_gain",
+      "description": "Position control gain: wrench handle",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "handle_damping",
+      "description": "Velocity damping: wrench handle",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "selector_effort_limit",
+      "description": "Normal operation upper limit: normal reverser",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "selector_gain",
+      "description": "Position control gain: normal reverser",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "selector_damping",
+      "description": "Velocity damping: normal reverser",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "selector_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "selector": {
+      "definition": "Normal reverser",
+      "preserved_source_definition": {
+        "name": "selector",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "modes": [
+          "position"
+        ],
+        "coordinate_unit": "variant_specific",
+        "effort_unit": "variant_specific",
+        "definition": "Normal reverser",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application.",
+        "unit_by_variant": {
+          "rotation": {
+            "coordinate": "rad",
+            "effort": "N m"
+          },
+          "translation": {
+            "coordinate": "m",
+            "effort": "N"
+          }
+        }
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 10,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 17,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "selector_force_limit_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 10,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 17,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "selector_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "handle": {
+      "definition": "Wrench handle",
+      "preserved_source_definition": {
+        "name": "handle",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "modes": [
+          "position"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "Wrench handle",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 6,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 8,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 9,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 11,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 12,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 14,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 15,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 18,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 19,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 21,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 22,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 6,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 8,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 9,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 11,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 12,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 14,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 15,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 18,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 19,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 21,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 22,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "head_resistance": {
+      "definition": "External rotational resistance actually applied to the wrench head, its direction determined by reversing the actual motion",
+      "preserved_source_definition": {
+        "name": "head_resistance",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "modes": [
+          "resistance"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "External rotational resistance actually applied to the wrench head, its direction determined by reversing the actual motion",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 13,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 16,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 20,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 23,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "resistance_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 13,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 16,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 20,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 23,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "resistance_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "head.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Continuous angle of the wrench head relative to the fixed workpiece reference",
+      "preserved_source_definition": {
+        "name": "head.angle_rad",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "unit": "rad",
+        "physical_definition": "Continuous angle of the wrench head relative to the fixed workpiece reference",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          }
+        ],
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "head.resistance_nm": {
+      "unit": "N m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Absolute value of the resistance torque actually applied to the wrench head",
+      "preserved_source_definition": {
+        "name": "head.resistance_nm",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "unit": "N m",
+        "physical_definition": "Absolute value of the resistance torque actually applied to the wrench head",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_0",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_1",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_0",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_1",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          }
+        ],
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_0",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_1",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_0",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_1",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "handle.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real handle angle",
+      "preserved_source_definition": {
+        "name": "handle.angle_rad",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "unit": "rad",
+        "physical_definition": "Real handle angle",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}": [],
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": []
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 2,
+    "choice_parameters": [
+      "selector_motion"
+    ],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "capability_requests": [],
+  "diagnostic_protocol_path": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\diagnostic_protocols.json",
+  "revision_backup": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\revisions\\before_repair_20260914",
+  "native_binding": {
+    "path": "F:\\works\\cad-harness\\benchmark_templates\\bindings\\BM54_astra_source.py",
+    "state": "smoke_completed",
+    "duration_s": 0.01,
+    "steps": 10,
+    "independent_review": "pending",
+    "functional_pass": null,
+    "harness_certified": false,
+    "evidence": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\native_startup_evidence\\BM54_startup_01\\summary.json"
+  },
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM54.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "harness_certified",
+        "known_missing",
+        "physical_simulation",
+        "status",
+        "validation",
+        "variants"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM54",
+    "machine": "BM54 Reversible double-pawl ratchet wrench",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM54-F01: select the first rotation direction and swing the handle back and forth; check that the working direction drives the wrench head and the return swing does not carry the wrench head back.\nBM54-F03: operate the reverser in the normal way and swing back and forth again; check that the working direction is reversed and the return stroke still does not carry the wrench head back.\nBM54-F06: apply the specified resistance to the wrench head and reciprocate continuously in each direction; check that the one-way driving relation above is still correct.",
+    "observations_text": "Operate the handle and the reverser; record how much the wrench head turned, how much it backed off on the return stroke, and how much rotational resistance was applied.",
+    "source_task_ids": [
+      "BM54-F01",
+      "BM54-F03",
+      "BM54-F06"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM54/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM54-F01": [
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_0_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_0_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_0_1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_0_1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_0_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_0_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_0_1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_0_1_1",
+        "evidence": "physics"
+      }
+    ],
+    "BM54-F03": [
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_0_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_0_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_0_-1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_0_-1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_0_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_0_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_0_-1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_0_-1_1",
+        "evidence": "physics"
+      }
+    ],
+    "BM54-F06": [
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "load_1_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_1_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_1_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "load_1_1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_1_1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_1_1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "load_1_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_1_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_1_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "load_1_-1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_1_-1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_1_-1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "load_1_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_1_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_1_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "load_1_1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_1_1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_1_1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "load_1_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_1_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_1_-1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "load_1_-1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "advance_1_-1_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "both_directions_unloaded_loaded",
+        "check": "return_1_-1_1",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}": {
+      "BM54-F01": [
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_0_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_0_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_0_1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_0_1_1",
+          "evidence": "physics"
+        }
+      ],
+      "BM54-F03": [
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_0_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_0_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_0_-1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_0_-1_1",
+          "evidence": "physics"
+        }
+      ],
+      "BM54-F06": [
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "load_1_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_1_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_1_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "load_1_1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_1_1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_1_1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "load_1_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_1_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_1_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "load_1_-1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_1_-1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_1_-1_1",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": {
+      "BM54-F01": [
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_0_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_0_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_0_1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_0_1_1",
+          "evidence": "physics"
+        }
+      ],
+      "BM54-F03": [
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_0_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_0_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_0_-1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_0_-1_1",
+          "evidence": "physics"
+        }
+      ],
+      "BM54-F06": [
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "load_1_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_1_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_1_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "load_1_1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_1_1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_1_1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "load_1_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_1_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_1_-1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "load_1_-1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "advance_1_-1_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "both_directions_unloaded_loaded",
+          "check": "return_1_-1_1",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "translation",
+      "choices": {
+        "selector_motion": "translation"
+      },
+      "candidate_choices": {
+        "selector_motion": "translation"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM54_astra_source.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_startup_only_not_frozen"
+      },
+      "protocol_values_used": {
+        "selector_motion": "translation",
+        "selector_forward_m": 0.0,
+        "selector_reverse_m": 0.008,
+        "selector_force_limit_n": 50.0,
+        "selector_gain_n_m": 12000.0,
+        "selector_damping_n_s_m": 55.0,
+        "load_tolerance_nm": 0.01,
+        "phase_s": 1.0,
+        "handle_stroke_rad": 0.7,
+        "resistance_nm": 3.0,
+        "head_advance_rad": 0.5,
+        "backlash_rad": 0.03,
+        "cycles": 2,
+        "handle_effort_limit": 8.0,
+        "handle_gain": 60.0,
+        "handle_damping": 4.0
+      },
+      "source_task_ids": [
+        "BM54-F01",
+        "BM54-F03",
+        "BM54-F06"
+      ],
+      "required_signals": [
+        "handle.angle_rad"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "both_directions_unloaded_loaded",
+          "description": "",
+          "duration_s": 20.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "selector",
+              "start_s": 0.0,
+              "end_s": 1.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 50.0,
+              "gain": 12000.0,
+              "damping": 55.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 1.0,
+              "end_s": 2.0,
+              "mode": "position",
+              "value": 0.7,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 2.0,
+              "end_s": 3.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 3.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0.7,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "selector",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0.008,
+              "max_effort": 50.0,
+              "gain": 12000.0,
+              "damping": 55.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 6.0,
+              "end_s": 7.0,
+              "mode": "position",
+              "value": -0.7,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 7.0,
+              "end_s": 8.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 8.0,
+              "end_s": 9.0,
+              "mode": "position",
+              "value": -0.7,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 9.0,
+              "end_s": 10.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "selector",
+              "start_s": 10.0,
+              "end_s": 11.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 50.0,
+              "gain": 12000.0,
+              "damping": 55.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 11.0,
+              "end_s": 12.0,
+              "mode": "position",
+              "value": 0.7,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 12.0,
+              "end_s": 13.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "head_resistance",
+              "start_s": 11.0,
+              "end_s": 13.0,
+              "mode": "resistance",
+              "value": 3.0,
+              "max_effort": 3.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 13.0,
+              "end_s": 14.0,
+              "mode": "position",
+              "value": 0.7,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 14.0,
+              "end_s": 15.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "head_resistance",
+              "start_s": 13.0,
+              "end_s": 15.0,
+              "mode": "resistance",
+              "value": 3.0,
+              "max_effort": 3.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "selector",
+              "start_s": 15.0,
+              "end_s": 16.0,
+              "mode": "position",
+              "value": 0.008,
+              "max_effort": 50.0,
+              "gain": 12000.0,
+              "damping": 55.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 16.0,
+              "end_s": 17.0,
+              "mode": "position",
+              "value": -0.7,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 17.0,
+              "end_s": 18.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "head_resistance",
+              "start_s": 16.0,
+              "end_s": 18.0,
+              "mode": "resistance",
+              "value": 3.0,
+              "max_effort": 3.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 18.0,
+              "end_s": 19.0,
+              "mode": "position",
+              "value": -0.7,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 19.0,
+              "end_s": 20.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 60.0,
+              "damping": 4.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "head_resistance",
+              "start_s": 18.0,
+              "end_s": 20.0,
+              "mode": "resistance",
+              "value": 3.0,
+              "max_effort": 3.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "advance_0_1_0",
+              "task_ids": [
+                "BM54-F01"
+              ],
+              "expression": "1 * (last(window(signal('head.angle_rad'), 1.0, 2.0)) - first(window(signal('head.angle_rad'), 1.0, 2.0))) >= 0.5",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_0_1_0",
+              "task_ids": [
+                "BM54-F01"
+              ],
+              "expression": "max(1 * (first(window(signal('head.angle_rad'), 2.0, 3.0)) - window(signal('head.angle_rad'), 2.0, 3.0))) <= 0.03",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_0_1_1",
+              "task_ids": [
+                "BM54-F01"
+              ],
+              "expression": "1 * (last(window(signal('head.angle_rad'), 3.0, 4.0)) - first(window(signal('head.angle_rad'), 3.0, 4.0))) >= 0.5",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_0_1_1",
+              "task_ids": [
+                "BM54-F01"
+              ],
+              "expression": "max(1 * (first(window(signal('head.angle_rad'), 4.0, 5.0)) - window(signal('head.angle_rad'), 4.0, 5.0))) <= 0.03",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_0_-1_0",
+              "task_ids": [
+                "BM54-F03"
+              ],
+              "expression": "-1 * (last(window(signal('head.angle_rad'), 6.0, 7.0)) - first(window(signal('head.angle_rad'), 6.0, 7.0))) >= 0.5",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_0_-1_0",
+              "task_ids": [
+                "BM54-F03"
+              ],
+              "expression": "max(-1 * (first(window(signal('head.angle_rad'), 7.0, 8.0)) - window(signal('head.angle_rad'), 7.0, 8.0))) <= 0.03",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_0_-1_1",
+              "task_ids": [
+                "BM54-F03"
+              ],
+              "expression": "-1 * (last(window(signal('head.angle_rad'), 8.0, 9.0)) - first(window(signal('head.angle_rad'), 8.0, 9.0))) >= 0.5",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_0_-1_1",
+              "task_ids": [
+                "BM54-F03"
+              ],
+              "expression": "max(-1 * (first(window(signal('head.angle_rad'), 9.0, 10.0)) - window(signal('head.angle_rad'), 9.0, 10.0))) <= 0.03",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_1_1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "mean(window(signal('head.resistance_nm'), 11.0, 12.0)) >= 2.99",
+              "description": "Confirm the load is actually applied; a binding declaration does not replace the load",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1_1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "1 * (last(window(signal('head.angle_rad'), 11.0, 12.0)) - first(window(signal('head.angle_rad'), 11.0, 12.0))) >= 0.5",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_1_1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "max(1 * (first(window(signal('head.angle_rad'), 12.0, 13.0)) - window(signal('head.angle_rad'), 12.0, 13.0))) <= 0.03",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_1_1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "mean(window(signal('head.resistance_nm'), 13.0, 14.0)) >= 2.99",
+              "description": "Confirm the load is actually applied; a binding declaration does not replace the load",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1_1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "1 * (last(window(signal('head.angle_rad'), 13.0, 14.0)) - first(window(signal('head.angle_rad'), 13.0, 14.0))) >= 0.5",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_1_1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "max(1 * (first(window(signal('head.angle_rad'), 14.0, 15.0)) - window(signal('head.angle_rad'), 14.0, 15.0))) <= 0.03",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_1_-1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "mean(window(signal('head.resistance_nm'), 16.0, 17.0)) >= 2.99",
+              "description": "Confirm the load is actually applied; a binding declaration does not replace the load",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1_-1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "-1 * (last(window(signal('head.angle_rad'), 16.0, 17.0)) - first(window(signal('head.angle_rad'), 16.0, 17.0))) >= 0.5",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_1_-1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "max(-1 * (first(window(signal('head.angle_rad'), 17.0, 18.0)) - window(signal('head.angle_rad'), 17.0, 18.0))) <= 0.03",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_1_-1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "mean(window(signal('head.resistance_nm'), 18.0, 19.0)) >= 2.99",
+              "description": "Confirm the load is actually applied; a binding declaration does not replace the load",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1_-1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "-1 * (last(window(signal('head.angle_rad'), 18.0, 19.0)) - first(window(signal('head.angle_rad'), 18.0, 19.0))) >= 0.5",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_1_-1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "max(-1 * (first(window(signal('head.angle_rad'), 19.0, 20.0)) - window(signal('head.angle_rad'), 19.0, 20.0))) <= 0.03",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "selector": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 10,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 17,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "selector_force_limit_n"
+          ]
+        },
+        "handle": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 6,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 8,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 9,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 11,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 12,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 14,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 15,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 18,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 19,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 21,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 22,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ]
+        },
+        "head_resistance": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 13,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 16,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 20,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 23,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "resistance_nm"
+          ]
+        }
+      },
+      "signal_uses": {
+        "head.angle_rad": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          }
+        ],
+        "head.resistance_nm": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_0",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_1",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_0",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_1",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          }
+        ],
+        "handle.angle_rad": []
+      },
+      "coverage": {
+        "BM54-F01": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_1",
+            "evidence": "physics"
+          }
+        ],
+        "BM54-F03": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_1",
+            "evidence": "physics"
+          }
+        ],
+        "BM54-F06": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_1",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 20,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {\"selector_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+    },
+    {
+      "template_variant": "rotation",
+      "choices": {
+        "selector_motion": "rotation"
+      },
+      "candidate_choices": {
+        "selector_motion": "rotation"
+      },
+      "protocol_origin": {
+        "origin": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM54.meta.json::parameters.diagnostic_value",
+        "kind": "existing_metadata_diagnostic",
+        "protocol_status": "diagnostic_not_frozen_acceptance"
+      },
+      "protocol_values_used": {
+        "selector_motion": "rotation",
+        "load_tolerance_nm": 0.01,
+        "phase_s": 1.0,
+        "handle_stroke_rad": 0.6,
+        "selector_forward_rad": 0.3,
+        "selector_reverse_rad": -0.3,
+        "resistance_nm": 1.0,
+        "head_advance_rad": 0.1,
+        "backlash_rad": 0.02,
+        "cycles": 2,
+        "handle_effort_limit": 10.0,
+        "handle_gain": 100.0,
+        "handle_damping": 1.0,
+        "selector_effort_limit": 10.0,
+        "selector_gain": 100.0,
+        "selector_damping": 1.0
+      },
+      "source_task_ids": [
+        "BM54-F01",
+        "BM54-F03",
+        "BM54-F06"
+      ],
+      "required_signals": [
+        "handle.angle_rad"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "both_directions_unloaded_loaded",
+          "description": "",
+          "duration_s": 20.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "selector",
+              "start_s": 0.0,
+              "end_s": 1.0,
+              "mode": "position",
+              "value": 0.3,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 1.0,
+              "end_s": 2.0,
+              "mode": "position",
+              "value": 0.6,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 2.0,
+              "end_s": 3.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 3.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0.6,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "selector",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": -0.3,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 6.0,
+              "end_s": 7.0,
+              "mode": "position",
+              "value": -0.6,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 7.0,
+              "end_s": 8.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 8.0,
+              "end_s": 9.0,
+              "mode": "position",
+              "value": -0.6,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 9.0,
+              "end_s": 10.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "selector",
+              "start_s": 10.0,
+              "end_s": 11.0,
+              "mode": "position",
+              "value": 0.3,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 11.0,
+              "end_s": 12.0,
+              "mode": "position",
+              "value": 0.6,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 12.0,
+              "end_s": 13.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "head_resistance",
+              "start_s": 11.0,
+              "end_s": 13.0,
+              "mode": "resistance",
+              "value": 1.0,
+              "max_effort": 1.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 13.0,
+              "end_s": 14.0,
+              "mode": "position",
+              "value": 0.6,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 14.0,
+              "end_s": 15.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "head_resistance",
+              "start_s": 13.0,
+              "end_s": 15.0,
+              "mode": "resistance",
+              "value": 1.0,
+              "max_effort": 1.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "selector",
+              "start_s": 15.0,
+              "end_s": 16.0,
+              "mode": "position",
+              "value": -0.3,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 16.0,
+              "end_s": 17.0,
+              "mode": "position",
+              "value": -0.6,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 17.0,
+              "end_s": 18.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "head_resistance",
+              "start_s": 16.0,
+              "end_s": 18.0,
+              "mode": "resistance",
+              "value": 1.0,
+              "max_effort": 1.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 18.0,
+              "end_s": 19.0,
+              "mode": "position",
+              "value": -0.6,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 19.0,
+              "end_s": 20.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "head_resistance",
+              "start_s": 18.0,
+              "end_s": 20.0,
+              "mode": "resistance",
+              "value": 1.0,
+              "max_effort": 1.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "advance_0_1_0",
+              "task_ids": [
+                "BM54-F01"
+              ],
+              "expression": "1 * (last(window(signal('head.angle_rad'), 1.0, 2.0)) - first(window(signal('head.angle_rad'), 1.0, 2.0))) >= 0.1",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_0_1_0",
+              "task_ids": [
+                "BM54-F01"
+              ],
+              "expression": "max(1 * (first(window(signal('head.angle_rad'), 2.0, 3.0)) - window(signal('head.angle_rad'), 2.0, 3.0))) <= 0.02",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_0_1_1",
+              "task_ids": [
+                "BM54-F01"
+              ],
+              "expression": "1 * (last(window(signal('head.angle_rad'), 3.0, 4.0)) - first(window(signal('head.angle_rad'), 3.0, 4.0))) >= 0.1",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_0_1_1",
+              "task_ids": [
+                "BM54-F01"
+              ],
+              "expression": "max(1 * (first(window(signal('head.angle_rad'), 4.0, 5.0)) - window(signal('head.angle_rad'), 4.0, 5.0))) <= 0.02",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_0_-1_0",
+              "task_ids": [
+                "BM54-F03"
+              ],
+              "expression": "-1 * (last(window(signal('head.angle_rad'), 6.0, 7.0)) - first(window(signal('head.angle_rad'), 6.0, 7.0))) >= 0.1",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_0_-1_0",
+              "task_ids": [
+                "BM54-F03"
+              ],
+              "expression": "max(-1 * (first(window(signal('head.angle_rad'), 7.0, 8.0)) - window(signal('head.angle_rad'), 7.0, 8.0))) <= 0.02",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_0_-1_1",
+              "task_ids": [
+                "BM54-F03"
+              ],
+              "expression": "-1 * (last(window(signal('head.angle_rad'), 8.0, 9.0)) - first(window(signal('head.angle_rad'), 8.0, 9.0))) >= 0.1",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_0_-1_1",
+              "task_ids": [
+                "BM54-F03"
+              ],
+              "expression": "max(-1 * (first(window(signal('head.angle_rad'), 9.0, 10.0)) - window(signal('head.angle_rad'), 9.0, 10.0))) <= 0.02",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_1_1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "mean(window(signal('head.resistance_nm'), 11.0, 12.0)) >= 0.99",
+              "description": "Confirm the load is actually applied; a binding declaration does not replace the load",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1_1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "1 * (last(window(signal('head.angle_rad'), 11.0, 12.0)) - first(window(signal('head.angle_rad'), 11.0, 12.0))) >= 0.1",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_1_1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "max(1 * (first(window(signal('head.angle_rad'), 12.0, 13.0)) - window(signal('head.angle_rad'), 12.0, 13.0))) <= 0.02",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_1_1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "mean(window(signal('head.resistance_nm'), 13.0, 14.0)) >= 0.99",
+              "description": "Confirm the load is actually applied; a binding declaration does not replace the load",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1_1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "1 * (last(window(signal('head.angle_rad'), 13.0, 14.0)) - first(window(signal('head.angle_rad'), 13.0, 14.0))) >= 0.1",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_1_1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "max(1 * (first(window(signal('head.angle_rad'), 14.0, 15.0)) - window(signal('head.angle_rad'), 14.0, 15.0))) <= 0.02",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_1_-1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "mean(window(signal('head.resistance_nm'), 16.0, 17.0)) >= 0.99",
+              "description": "Confirm the load is actually applied; a binding declaration does not replace the load",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1_-1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "-1 * (last(window(signal('head.angle_rad'), 16.0, 17.0)) - first(window(signal('head.angle_rad'), 16.0, 17.0))) >= 0.1",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_1_-1_0",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "max(-1 * (first(window(signal('head.angle_rad'), 17.0, 18.0)) - window(signal('head.angle_rad'), 17.0, 18.0))) <= 0.02",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_1_-1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "mean(window(signal('head.resistance_nm'), 18.0, 19.0)) >= 0.99",
+              "description": "Confirm the load is actually applied; a binding declaration does not replace the load",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1_-1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "-1 * (last(window(signal('head.angle_rad'), 18.0, 19.0)) - first(window(signal('head.angle_rad'), 18.0, 19.0))) >= 0.1",
+              "description": "The working stroke actually drives the wrench head",
+              "evidence": "physics"
+            },
+            {
+              "id": "return_1_-1_1",
+              "task_ids": [
+                "BM54-F06"
+              ],
+              "expression": "max(-1 * (first(window(signal('head.angle_rad'), 19.0, 20.0)) - window(signal('head.angle_rad'), 19.0, 20.0))) <= 0.02",
+              "description": "The return stroke does not carry the wrench head back",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "selector": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 10,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 17,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "selector_effort_limit"
+          ]
+        },
+        "handle": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 6,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 8,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 9,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 11,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 12,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 14,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 15,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 18,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 19,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 21,
+              "mode": "position"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 22,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ]
+        },
+        "head_resistance": {
+          "operations": [
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 13,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 16,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 20,
+              "mode": "resistance"
+            },
+            {
+              "trial": "both_directions_unloaded_loaded",
+              "action_index": 23,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "resistance_nm"
+          ]
+        }
+      },
+      "signal_uses": {
+        "head.angle_rad": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_0",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_0",
+            "description": "The return stroke does not carry the wrench head back"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_1",
+            "description": "The working stroke actually drives the wrench head"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_1",
+            "description": "The return stroke does not carry the wrench head back"
+          }
+        ],
+        "head.resistance_nm": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_0",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_1",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_0",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_1",
+            "description": "Confirm the load is actually applied; a binding declaration does not replace the load"
+          }
+        ],
+        "handle.angle_rad": []
+      },
+      "coverage": {
+        "BM54-F01": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_1_1",
+            "evidence": "physics"
+          }
+        ],
+        "BM54-F03": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_0_-1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_0_-1_1",
+            "evidence": "physics"
+          }
+        ],
+        "BM54-F06": [
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "load_1_-1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "advance_1_-1_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "both_directions_unloaded_loaded",
+            "check": "return_1_-1_1",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 20,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": false,
+      "variant_key": "{\"choices\": {\"selector_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 40,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416932.1902006,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM54.meta.json"
+  }
+}

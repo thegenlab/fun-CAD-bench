@@ -1,0 +1,485 @@
+{
+  "schema_version": "slim_scene_v1",
+  "units": "mm",
+  "bodies": [
+    {
+      "id": "drum",
+      "source": "body-001.step",
+      "fixed": false,
+      "density_kg_m3": 7800.0,
+      "color": [
+        0.85,
+        0.65,
+        0.2,
+        1.0
+      ]
+    },
+    {
+      "id": "frame",
+      "source": "body-002.step",
+      "fixed": true,
+      "density_kg_m3": 7800.0,
+      "color": [
+        0.55,
+        0.57,
+        0.6,
+        1.0
+      ]
+    },
+    {
+      "id": "input",
+      "source": "body-003.step",
+      "fixed": false,
+      "density_kg_m3": 7800.0,
+      "color": [
+        0.2,
+        0.2,
+        0.22,
+        1.0
+      ]
+    },
+    {
+      "id": "pawl",
+      "source": "body-004.step",
+      "fixed": false,
+      "density_kg_m3": 7800.0,
+      "color": [
+        0.2,
+        0.55,
+        0.25,
+        1.0
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "id": "drum_bearing",
+      "type": "revolute",
+      "body_a": "drum",
+      "body_b": "frame",
+      "anchor": [
+        0.0,
+        64.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "region_a": {
+        "points": [
+          [
+            0.0,
+            60.0,
+            0.0
+          ],
+          [
+            0.0,
+            68.0,
+            0.0
+          ]
+        ],
+        "radius": 8.5
+      },
+      "region_b": {
+        "points": [
+          [
+            0.0,
+            60.0,
+            0.0
+          ],
+          [
+            0.0,
+            68.0,
+            0.0
+          ]
+        ],
+        "radius": 15.0
+      },
+      "description": "Drum shaft in the +Y cheek ball bearing (rings modelled, rolling elements replaced by this revolute); the -Y cheek bearing is the second support of the same axis."
+    },
+    {
+      "id": "input_bearing",
+      "type": "revolute",
+      "body_a": "input",
+      "body_b": "frame",
+      "anchor": [
+        42.50000000000001,
+        64.0,
+        73.61215932167728
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "region_a": {
+        "points": [
+          [
+            42.50000000000001,
+            60.0,
+            73.61215932167728
+          ],
+          [
+            42.50000000000001,
+            68.0,
+            73.61215932167728
+          ]
+        ],
+        "radius": 6.5
+      },
+      "region_b": {
+        "points": [
+          [
+            42.50000000000001,
+            60.0,
+            73.61215932167728
+          ],
+          [
+            42.50000000000001,
+            68.0,
+            73.61215932167728
+          ]
+        ],
+        "radius": 12.0
+      },
+      "description": "Input shaft in the +Y cheek ball bearing (6001 rings modelled, rolling elements replaced by this revolute); the -Y cheek bearing is the second support."
+    },
+    {
+      "id": "pawl_pivot",
+      "type": "revolute",
+      "body_a": "pawl",
+      "body_b": "frame",
+      "anchor": [
+        81.8369962833355,
+        -76.0,
+        101.5994179323157
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "region_a": {
+        "points": [
+          [
+            81.8369962833355,
+            -81.0,
+            101.5994179323157
+          ],
+          [
+            81.8369962833355,
+            -71.0,
+            101.5994179323157
+          ]
+        ],
+        "radius": 4.75
+      },
+      "region_b": {
+        "points": [
+          [
+            81.8369962833355,
+            -81.0,
+            101.5994179323157
+          ],
+          [
+            81.8369962833355,
+            -71.0,
+            101.5994179323157
+          ]
+        ],
+        "radius": 4.5
+      },
+      "damping": 0.02,
+      "description": "Pawl bore on the frame pivot pin (greased plain pivot, 0.02 N m s/rad viscous damping so the gravity-seated pawl drops into the tooth root without bouncing). Positive rotation about +Y lifts the nose (release)."
+    }
+  ],
+  "gravity_m_s2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "authoring_sources": [
+    "model.py",
+    "build_design.py",
+    "parts.json"
+  ],
+  "spur_gears": [
+    {
+      "id": "reduction_mesh",
+      "body_a": "input",
+      "body_b": "drum",
+      "joint_a": "input_bearing",
+      "joint_b": "drum_bearing",
+      "teeth_a": 17,
+      "teeth_b": 68,
+      "module_m": 0.002,
+      "face_width_m": 0.012,
+      "pressure_angle_rad": 0.3490658503988659,
+      "center_a_m": [
+        0.04250000000000001,
+        0.08,
+        0.07361215932167728
+      ],
+      "center_b_m": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "axis_abs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "stiffness_n_m": 20000000.0,
+      "damping_n_s_m": 2000.0,
+      "center_tolerance_m": 0.0005,
+      "axis_tolerance_rad": 0.01,
+      "parameter_basis": {
+        "method": "declared_nominal",
+        "calibration": "not_calibrated",
+        "rationale": "Nominal single-pair mesh stiffness of steel spur teeth of module 2 mm and 12 mm face width (order 1e7 N/m from ISO 6336 c' ~ 14 N/(mm*um) times the face width); damping gives a well-damped tooth mode for the reflected inertia of this winch. The equivalent model transmits the 4:1 ratio and finite tooth forces; it does not resolve tooth impact, backlash (0.2 mm circumferential in the source geometry) or stress.",
+        "operating_scope": "Ratio 68/17 external involute pair at the standard centre distance of 85 mm; tooth loads up to about 100 N; original tooth geometry remains in the motion audit.",
+        "source_refs": [
+          {
+            "path": "model.py",
+            "locator": "involute_gear_points / build_drum / build_input / spur_gears"
+          }
+        ]
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "static_hold",
+      "purpose": "Cheap development check: with the load torque and 0.5 N m reverse torque on the drum and no handle input, the ratchet pawl must stop the drum within one ratchet pitch (0.065 rad at the drum).",
+      "duration_s": 3.0,
+      "step_s": 0.0005,
+      "inputs": [],
+      "loads": [
+        {
+          "body": "drum",
+          "torque_nm": [
+            0.0,
+            -0.94176,
+            0.0
+          ],
+          "start_s": 0,
+          "end_s": 3.0
+        },
+        {
+          "body": "drum",
+          "torque_nm": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "start_s": 0,
+          "end_s": 3.0
+        }
+      ],
+      "assertions": [
+        {
+          "id": "hold",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "drum reverse travel <= 0.08 rad (one ratchet pitch / ratio + compliance)",
+          "expression": "max(abs(signal('drum.angle.y_rad'))) <= 0.08"
+        },
+        {
+          "id": "settled",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "drum at rest in the last second",
+          "expression": "max(abs(after(signal('drum.angular_speed.y_rad_s'), 2.0))) <= 0.05"
+        },
+        {
+          "id": "pawl_seated",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "pawl not lifted",
+          "expression": "max(abs(signal('pawl.angle.y_rad'))) <= 0.05"
+        }
+      ]
+    },
+    {
+      "id": "wind_hold_release_reengage",
+      "purpose": "Development mirror of the W07 sequence with a constant 0.94 N m drum load torque (3 kg at the 32 mm rope pitch radius): wind half a crank turn, stop and add 0.5 N m reverse torque (pawl must hold), release the pawl and back the handle to 0 (controlled payout), re-engage, hold, wind again, hold.",
+      "duration_s": 8.75,
+      "step_s": 0.0005,
+      "inputs": [
+        {
+          "joint": "input_bearing",
+          "mode": "position",
+          "value": -3.141592653589793,
+          "max_effort": 1.5,
+          "gain": 1.2,
+          "damping": 0.5,
+          "start_s": 0,
+          "end_s": 1.25
+        },
+        {
+          "joint": "pawl_pivot",
+          "mode": "position",
+          "value": 0.3,
+          "max_effort": 2.5,
+          "gain": 30.0,
+          "damping": 0.1,
+          "start_s": 2.5,
+          "end_s": 5.0
+        },
+        {
+          "joint": "input_bearing",
+          "mode": "position",
+          "value": 0.0,
+          "max_effort": 1.5,
+          "gain": 1.2,
+          "damping": 0.5,
+          "start_s": 2.5,
+          "end_s": 5.0
+        },
+        {
+          "joint": "pawl_pivot",
+          "mode": "position",
+          "value": 0.0,
+          "max_effort": 2.5,
+          "gain": 30.0,
+          "damping": 0.1,
+          "start_s": 5.0,
+          "end_s": 6.25
+        },
+        {
+          "joint": "input_bearing",
+          "mode": "position",
+          "value": -3.141592653589793,
+          "max_effort": 1.5,
+          "gain": 1.2,
+          "damping": 0.5,
+          "start_s": 6.25,
+          "end_s": 7.5
+        }
+      ],
+      "loads": [
+        {
+          "body": "drum",
+          "torque_nm": [
+            0.0,
+            -0.94176,
+            0.0
+          ],
+          "start_s": 0,
+          "end_s": 8.75
+        },
+        {
+          "body": "drum",
+          "torque_nm": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "start_s": 1.25,
+          "end_s": 2.5
+        },
+        {
+          "body": "drum",
+          "torque_nm": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "start_s": 5.0,
+          "end_s": 6.25
+        },
+        {
+          "body": "drum",
+          "torque_nm": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "start_s": 7.5,
+          "end_s": 8.75
+        }
+      ],
+      "assertions": [
+        {
+          "id": "lift_0",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "first winding lifts the load (drum +angle >= 0.5 rad)",
+          "expression": "last(window(signal('drum.angle.y_rad'), 0, 1.25)) - first(window(signal('drum.angle.y_rad'), 0, 1.25)) >= 0.5"
+        },
+        {
+          "id": "ratio",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "input angle equals 4 x drum angle within 0.1 rad",
+          "expression": "abs(abs(last(window(signal('input.angle.y_rad'), 0, 1.25))) - 4.0*abs(last(window(signal('drum.angle.y_rad'), 0, 1.25)))) <= 0.1"
+        },
+        {
+          "id": "hold_0",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "pawl holds under reverse torque after the handle is released (drop <= 0.1 rad at the drum)",
+          "expression": "first(window(signal('drum.angle.y_rad'), 1.25, 2.5)) - min(window(signal('drum.angle.y_rad'), 1.25, 2.5)) <= 0.1"
+        },
+        {
+          "id": "payout",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "release + handle back to zero pays out >= 0.4 rad at the drum",
+          "expression": "first(window(signal('drum.angle.y_rad'), 2.5, 5.0)) - last(window(signal('drum.angle.y_rad'), 2.5, 5.0)) >= 0.4"
+        },
+        {
+          "id": "payout_speed",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "controlled payout: drum speed <= 6 rad/s",
+          "expression": "max(abs(window(signal('drum.angular_speed.y_rad_s'), 2.5, 5.0))) <= 6.0"
+        },
+        {
+          "id": "hold_1",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "re-engaged pawl holds (drop <= 0.1 rad after settling)",
+          "expression": "first(window(signal('drum.angle.y_rad'), 5.3125, 6.25)) - min(window(signal('drum.angle.y_rad'), 5.3125, 6.25)) <= 0.1"
+        },
+        {
+          "id": "lift_1",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "winding resumes after re-engagement (>= 0.5 rad)",
+          "expression": "last(window(signal('drum.angle.y_rad'), 6.25, 7.5)) - first(window(signal('drum.angle.y_rad'), 6.25, 7.5)) >= 0.5"
+        },
+        {
+          "id": "hold_2",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "final hold under reverse torque",
+          "expression": "first(window(signal('drum.angle.y_rad'), 7.5, 8.75)) - min(window(signal('drum.angle.y_rad'), 7.5, 8.75)) <= 0.1"
+        },
+        {
+          "id": "pawl_seated",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "pawl angle stays below 0.05 rad in the hold windows",
+          "expression": "max(abs(window(signal('pawl.angle.y_rad'), 1.375, 2.5))) <= 0.05"
+        }
+      ]
+    }
+  ],
+  "description": "W07 reduction hand winch: 17/68 spur reduction (4.0:1), rope drum of 30 mm barrel radius (32 mm rope pitch radius), 24-tooth ratchet on the input shaft with a gravity-seated pawl whose tail is the release lever. Z up, gravity -Z. Winding = drum +rotation about +Y; rope hangs from x = -32 mm."
+}

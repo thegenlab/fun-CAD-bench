@@ -1,0 +1,2654 @@
+{
+  "family_id": "BM57",
+  "description": "Geneva indexing table with overload clutch: loaded indexing, dwell disturbance, stall and recovery after the obstacle is removed",
+  "source_task_ids": [
+    "BM57-F01",
+    "BM57-F04",
+    "BM57-F06"
+  ],
+  "source_requirement": {
+    "family_id": "BM57",
+    "machine": "BM57 Geneva wheel indexing table with an overload clutch",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM57-F01: make the tabletop bear the specified load and rotate the input shaft continuously; check whether the drive pin actually drives the Geneva wheel so that the tabletop each time turns 90°then stops steadily, and engages the next rotation smoothly.\nBM57-F04: while the tabletop is at rest, disturb it with the specified external force and see whether it stays at the correct station.\nBM57-F06: block the tabletop with an external force and check whether the clutch can slip by itself, limiting the force of continued hard pushing; after the obstruction is removed, the tabletop should resume normal rotation and stop steadily at the correct station.",
+    "observations_text": "Rotate the input shaft and apply an obstruction; record the tabletop angle, how much it moved while at rest, how much each side of the clutch rotated, and the applied load.",
+    "source_task_ids": [
+      "BM57-F01",
+      "BM57-F04",
+      "BM57-F06"
+    ],
+    "user_overrides": []
+  },
+  "parameters": [
+    {
+      "name": "preparation_s",
+      "description": "Preparation time of the normal continuous source input; the station must not be completed early during preparation",
+      "unit": "s",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": 0.0,
+      "choices": null,
+      "owner": "protocol",
+      "required": false,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ],
+      "required_when": "optional; default0 preserves old sequence",
+      "source": "source normal starting phase and operating input; no output pose reset",
+      "selection_rule": "Chosen before the run from the source initial dwell geometry and the normal nominal input speed; the phase must not be adjusted according to criterion results",
+      "freeze_status": "instance_protocol_review_required",
+      "diagnostic_value": 0.5
+    },
+    {
+      "name": "load_kind",
+      "description": "Specified tabletop load type, frozen according to the source test",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": [
+        "axial_force",
+        "torque"
+      ],
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "axial_force",
+          "torque"
+        ],
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": "axial_force",
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "load_nm",
+      "description": "Specified resistance torque of the tabletop",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "load_kind == torque",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.15,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}"
+      ]
+    },
+    {
+      "name": "load_tolerance_nm",
+      "description": "Allowed deviation of the measured resistance torque of the tabletop",
+      "unit": "N m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "load_kind == torque",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}"
+      ]
+    },
+    {
+      "name": "load_tolerance_n",
+      "description": "Allowed deviation of the measured value of the specified load; frozen by the load and measurement protocol",
+      "unit": "N",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "load_kind == axial_force",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Duration of one operation/observation phase; frozen per normal operation before the run",
+      "unit": "s",
+      "minimum": 0.01,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.01,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "input_speed_rad_s",
+      "description": "Normal continuous input speed; the initial phase should make each 2-phase cycle index in the first half and dwell in the second half",
+      "unit": "rad/s",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 3.141592653589793,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "load_n",
+      "description": "Specified axial load of the tabletop",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "load_kind == axial_force",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "disturbance_nm",
+      "description": "Disturbance torque during dwell",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "block_nm",
+      "description": "Reverse torque in the blocking phase",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "torque_limit_nm",
+      "description": "Upper limit of the torque the clutch is allowed to transmit",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 5,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "angle_tol_rad",
+      "description": "Allowed angle error of the station and dwell",
+      "unit": "rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.02,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "slip_min_rad",
+      "description": "Minimum relative slip between the two sides of the clutch under overload",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.1,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "speed_tol_rad_s",
+      "description": "Upper bound of the speed for a steady stop at the station",
+      "unit": "rad/s",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.02,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "input_effort_limit",
+      "description": "Normal operation upper limit: continuously rotating input shaft",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "input_gain",
+      "description": "Velocity control gain: continuously rotating input shaft",
+      "unit": "N m s/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    },
+    {
+      "name": "input_damping",
+      "description": "Velocity damping: continuously rotating input shaft",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "input": {
+      "definition": "Continuously rotating input shaft",
+      "preserved_source_definition": {
+        "name": "input",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "modes": [
+          "speed"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "Continuously rotating input shaft",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": {
+          "operations": [
+            {
+              "trial": "continuous_index_overload_recovery",
+              "action_index": 0,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "input_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": {
+          "operations": [
+            {
+              "trial": "continuous_index_overload_recovery",
+              "action_index": 0,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "input_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "table_payload": {
+      "definition": "Real test load of the tabletop load application point along the vertical direction",
+      "preserved_source_definition": {
+        "name": "table_payload",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "modes": [
+          "effort"
+        ],
+        "coordinate_unit": "variant_specific",
+        "effort_unit": "variant_specific",
+        "definition": "Real test load of the tabletop load application point along the vertical direction",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application.",
+        "unit_by_variant": {
+          "axial_force": {
+            "coordinate": "m",
+            "effort": "N"
+          },
+          "torque": {
+            "coordinate": "rad",
+            "effort": "N m"
+          }
+        }
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": {
+          "operations": [
+            {
+              "trial": "continuous_index_overload_recovery",
+              "action_index": 1,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "load_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": {
+          "operations": [
+            {
+              "trial": "continuous_index_overload_recovery",
+              "action_index": 1,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "load_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "table_disturbance": {
+      "definition": "Disturbance torque applied while the tabletop is at rest",
+      "preserved_source_definition": {
+        "name": "table_disturbance",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "modes": [
+          "effort"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "Disturbance torque applied while the tabletop is at rest",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": {
+          "operations": [
+            {
+              "trial": "continuous_index_overload_recovery",
+              "action_index": 2,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "disturbance_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": {
+          "operations": [
+            {
+              "trial": "continuous_index_overload_recovery",
+              "action_index": 2,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "disturbance_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "table_obstacle": {
+      "definition": "Reverse external torque applied in the blocking operating condition; a real stall must be observed",
+      "preserved_source_definition": {
+        "name": "table_obstacle",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "modes": [
+          "effort"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "Reverse external torque applied in the blocking operating condition; a real stall must be observed",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": {
+          "operations": [
+            {
+              "trial": "continuous_index_overload_recovery",
+              "action_index": 3,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "block_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": {
+          "operations": [
+            {
+              "trial": "continuous_index_overload_recovery",
+              "action_index": 3,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "block_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "table.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Continuous rotation angle of the tabletop relative to the frame, initial station zero",
+      "preserved_source_definition": {
+        "name": "table.angle_rad",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "unit": "rad",
+        "physical_definition": "Continuous rotation angle of the tabletop relative to the frame, initial station zero",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "quarter_0",
+            "description": "Each actual index is 90 degrees"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "dwell_0",
+            "description": "Dwells after indexing"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "quarter_1",
+            "description": "Each actual index is 90 degrees"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "dwell_1",
+            "description": "Dwells after indexing"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "blocked",
+            "description": "Confirm the tabletop is really blocked"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "resume_motion",
+            "description": "Indexes again after the resistance is removed"
+          }
+        ],
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "quarter_0",
+            "description": "Each actual index is 90 degrees"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "dwell_0",
+            "description": "Dwells after indexing"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "quarter_1",
+            "description": "Each actual index is 90 degrees"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "dwell_1",
+            "description": "Dwells after indexing"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "blocked",
+            "description": "Confirm the tabletop is really blocked"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "resume_motion",
+            "description": "Indexes again after the resistance is removed"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "pin.contact_force_n": {
+      "unit": "N",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Normal force of the specified contact pair of the drive pin and the Geneva wheel",
+      "preserved_source_definition": {
+        "name": "pin.contact_force_n",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "unit": "N",
+        "physical_definition": "Normal force of the specified contact pair of the drive pin and the Geneva wheel",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "pin_contact_0",
+            "description": "The actual drive pin contact drives the Geneva wheel"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "pin_contact_1",
+            "description": "The actual drive pin contact drives the Geneva wheel"
+          }
+        ],
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "pin_contact_0",
+            "description": "The actual drive pin contact drives the Geneva wheel"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "pin_contact_1",
+            "description": "The actual drive pin contact drives the Geneva wheel"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "table.speed_rad_s": {
+      "unit": "rad/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real angular velocity of the tabletop",
+      "preserved_source_definition": {
+        "name": "table.speed_rad_s",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "unit": "rad/s",
+        "physical_definition": "Real angular velocity of the tabletop",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "stopped_0",
+            "description": "The station actually stops steadily"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "stopped_1",
+            "description": "The station actually stops steadily"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "resume_stop",
+            "description": "The station actually stops steadily after recovery"
+          }
+        ],
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "stopped_0",
+            "description": "The station actually stops steadily"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "stopped_1",
+            "description": "The station actually stops steadily"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "resume_stop",
+            "description": "The station actually stops steadily after recovery"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "table.load_nm": {
+      "unit": "N m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Absolute value of the external resistance torque actually applied to the tabletop",
+      "preserved_source_definition": {
+        "name": "table.load_nm",
+        "required": true,
+        "variants": [
+          "torque"
+        ],
+        "unit": "N m",
+        "physical_definition": "Absolute value of the external resistance torque actually applied to the tabletop",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "payload",
+            "description": "The tabletop bears the specified load"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "station.error_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Minimum signed angle error relative to the four protocol stations, computed from the actual tabletop angle",
+      "preserved_source_definition": {
+        "name": "station.error_rad",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "unit": "rad",
+        "physical_definition": "Minimum signed angle error relative to the four protocol stations, computed from the actual tabletop angle",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "disturbed_station",
+            "description": "Does not leave the correct station during the external disturbance"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "resume_station",
+            "description": "Stops at the correct station after recovery"
+          }
+        ],
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "disturbed_station",
+            "description": "Does not leave the correct station during the external disturbance"
+          },
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "resume_station",
+            "description": "Stops at the correct station after recovery"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "clutch.input_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Continuous angle of the clutch input side",
+      "preserved_source_definition": {
+        "name": "clutch.input_rad",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "unit": "rad",
+        "physical_definition": "Continuous angle of the clutch input side",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "slip",
+            "description": "Actual slip between the two sides of the clutch under overload"
+          }
+        ],
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "slip",
+            "description": "Actual slip between the two sides of the clutch under overload"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "clutch.output_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Continuous angle of the clutch output side",
+      "preserved_source_definition": {
+        "name": "clutch.output_rad",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "unit": "rad",
+        "physical_definition": "Continuous angle of the clutch output side",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "slip",
+            "description": "Actual slip between the two sides of the clutch under overload"
+          }
+        ],
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "slip",
+            "description": "Actual slip between the two sides of the clutch under overload"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "clutch.torque_nm": {
+      "unit": "N m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Reaction torque actually transmitted by the clutch",
+      "preserved_source_definition": {
+        "name": "clutch.torque_nm",
+        "required": true,
+        "variants": [
+          "axial_force",
+          "torque"
+        ],
+        "unit": "N m",
+        "physical_definition": "Reaction torque actually transmitted by the clutch",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "torque_limited",
+            "description": "Slipping limits the hard-push torque"
+          }
+        ],
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "torque_limited",
+            "description": "Slipping limits the hard-push torque"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "table.load_n": {
+      "unit": "N",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual axial load of the tabletop",
+      "preserved_source_definition": {
+        "name": "table.load_n",
+        "required": true,
+        "variants": [
+          "axial_force"
+        ],
+        "unit": "N",
+        "physical_definition": "Actual axial load of the tabletop",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": [
+          {
+            "trial": "continuous_index_overload_recovery",
+            "check": "payload",
+            "description": "The tabletop bears the specified load"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 2,
+    "choice_parameters": [
+      "load_kind"
+    ],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "capability_requests": [],
+  "diagnostic_protocol_path": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\diagnostic_protocols.json",
+  "revision_backup": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\revisions\\before_repair_20260914",
+  "native_binding": {
+    "path": "F:\\works\\cad-harness\\benchmark_templates\\bindings\\BM57_astra_source.py",
+    "state": "smoke_completed",
+    "duration_s": 0.01,
+    "steps": 10,
+    "independent_review": "pending",
+    "functional_pass": null,
+    "harness_certified": false,
+    "evidence": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\native_startup_evidence\\BM57_startup_01\\summary.json"
+  },
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM57.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "harness_certified",
+        "known_missing",
+        "physical_simulation",
+        "status",
+        "validation",
+        "variants"
+      ]
+    },
+    {
+      "kind": "before_normal_preparation",
+      "path": ".runtime_runs/benchmark_cross_design_20260915/adaptation/BM57_BM62_normal_preparation/BM57.meta.json.before"
+    }
+  ],
+  "original_source": {
+    "family_id": "BM57",
+    "machine": "BM57 Geneva wheel indexing table with an overload clutch",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM57-F01: make the tabletop bear the specified load and rotate the input shaft continuously; check whether the drive pin actually drives the Geneva wheel so that the tabletop each time turns 90°then stops steadily, and engages the next rotation smoothly.\nBM57-F04: while the tabletop is at rest, disturb it with the specified external force and see whether it stays at the correct station.\nBM57-F06: block the tabletop with an external force and check whether the clutch can slip by itself, limiting the force of continued hard pushing; after the obstruction is removed, the tabletop should resume normal rotation and stop steadily at the correct station.",
+    "observations_text": "Rotate the input shaft and apply an obstruction; record the tabletop angle, how much it moved while at rest, how much each side of the clutch rotated, and the applied load.",
+    "source_task_ids": [
+      "BM57-F01",
+      "BM57-F04",
+      "BM57-F06"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM57/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM57-F01": [
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "quarter_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "pin_contact_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "dwell_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "stopped_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "quarter_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "pin_contact_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "dwell_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "stopped_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "payload",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "quarter_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "pin_contact_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "dwell_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "stopped_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "quarter_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "pin_contact_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "dwell_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "stopped_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "payload",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "quarter_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "pin_contact_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "dwell_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "stopped_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "quarter_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "pin_contact_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "dwell_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "stopped_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "payload",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "preparation_no_index",
+        "evidence": "physics"
+      }
+    ],
+    "BM57-F04": [
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "disturbed_station",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "disturbed_station",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "disturbed_station",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "preparation_no_index",
+        "evidence": "physics"
+      }
+    ],
+    "BM57-F06": [
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "blocked",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "slip",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "torque_limited",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "resume_motion",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "resume_station",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "resume_stop",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "blocked",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "slip",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "torque_limited",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "resume_motion",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "resume_station",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "resume_stop",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "blocked",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "slip",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "torque_limited",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "resume_motion",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "resume_station",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "resume_stop",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}",
+        "trial": "continuous_index_overload_recovery",
+        "check": "preparation_no_index",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}": {
+      "BM57-F01": [
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "quarter_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "pin_contact_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "dwell_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "stopped_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "quarter_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "pin_contact_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "dwell_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "stopped_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "payload",
+          "evidence": "physics"
+        }
+      ],
+      "BM57-F04": [
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "disturbed_station",
+          "evidence": "physics"
+        }
+      ],
+      "BM57-F06": [
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "blocked",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "slip",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "torque_limited",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "resume_motion",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "resume_station",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "resume_stop",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}": {
+      "BM57-F01": [
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "quarter_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "pin_contact_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "dwell_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "stopped_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "quarter_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "pin_contact_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "dwell_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "stopped_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "payload",
+          "evidence": "physics"
+        }
+      ],
+      "BM57-F04": [
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "disturbed_station",
+          "evidence": "physics"
+        }
+      ],
+      "BM57-F06": [
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "blocked",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "slip",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "torque_limited",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "resume_motion",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "resume_station",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "resume_stop",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}": {
+      "BM57-F01": [
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "quarter_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "pin_contact_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "dwell_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "stopped_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "quarter_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "pin_contact_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "dwell_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "stopped_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "payload",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "preparation_no_index",
+          "evidence": "physics"
+        }
+      ],
+      "BM57-F04": [
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "disturbed_station",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "preparation_no_index",
+          "evidence": "physics"
+        }
+      ],
+      "BM57-F06": [
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "blocked",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "slip",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "torque_limited",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "resume_motion",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "resume_station",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "resume_stop",
+          "evidence": "physics"
+        },
+        {
+          "trial": "continuous_index_overload_recovery",
+          "check": "preparation_no_index",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "torque",
+      "choices": {
+        "load_kind": "torque"
+      },
+      "candidate_choices": {
+        "load_kind": "torque"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM57_astra_source.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_startup_only_not_frozen"
+      },
+      "protocol_values_used": {
+        "load_kind": "torque",
+        "preparation_s": 0.0,
+        "load_nm": 0.15,
+        "load_tolerance_nm": 0.01,
+        "phase_s": 1.0,
+        "input_speed_rad_s": 3.141592653589793,
+        "disturbance_nm": 0.65,
+        "block_nm": 1.2,
+        "torque_limit_nm": 0.78,
+        "angle_tol_rad": 0.006982,
+        "slip_min_rad": 0.8,
+        "speed_tol_rad_s": 0.05,
+        "input_effort_limit": 1.2,
+        "input_gain": 20.0,
+        "input_damping": 0.0
+      },
+      "source_task_ids": [
+        "BM57-F01",
+        "BM57-F04",
+        "BM57-F06"
+      ],
+      "required_signals": [],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "continuous_index_overload_recovery",
+          "duration_s": 8.0,
+          "actions": [
+            {
+              "port": "input",
+              "start_s": 0,
+              "end_s": 8.0,
+              "mode": "speed",
+              "value": 3.141592653589793,
+              "max_effort": 1.2,
+              "gain": 20.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "table_payload",
+              "start_s": 0,
+              "end_s": 8.0,
+              "mode": "effort",
+              "value": -0.15,
+              "max_effort": 0.15,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "table_disturbance",
+              "start_s": 1.25,
+              "end_s": 1.75,
+              "mode": "effort",
+              "value": 0.65,
+              "max_effort": 0.65,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "table_obstacle",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "effort",
+              "value": -1.2,
+              "max_effort": 1.2,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "quarter_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "abs(last(window(signal('table.angle_rad'), 0.0, 1.0)) - 1.5707963267948966) <= 0.006982",
+              "description": "Each actual index is 90 degrees",
+              "evidence": "physics"
+            },
+            {
+              "id": "pin_contact_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(window(signal('pin.contact_force_n'), 0.0, 1.0)) > 0",
+              "description": "The actual drive pin contact drives the Geneva wheel",
+              "evidence": "physics"
+            },
+            {
+              "id": "dwell_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 1.25, 1.75)) <= 0.006982",
+              "description": "Dwells after indexing",
+              "evidence": "physics"
+            },
+            {
+              "id": "stopped_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(abs(window(signal('table.speed_rad_s'), 1.25, 1.75))) <= 0.05",
+              "description": "The station actually stops steadily",
+              "evidence": "physics"
+            },
+            {
+              "id": "quarter_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "abs(last(window(signal('table.angle_rad'), 2.0, 3.0)) - 3.141592653589793) <= 0.006982",
+              "description": "Each actual index is 90 degrees",
+              "evidence": "physics"
+            },
+            {
+              "id": "pin_contact_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(window(signal('pin.contact_force_n'), 2.0, 3.0)) > 0",
+              "description": "The actual drive pin contact drives the Geneva wheel",
+              "evidence": "physics"
+            },
+            {
+              "id": "dwell_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 3.25, 3.75)) <= 0.006982",
+              "description": "Dwells after indexing",
+              "evidence": "physics"
+            },
+            {
+              "id": "stopped_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(abs(window(signal('table.speed_rad_s'), 3.25, 3.75))) <= 0.05",
+              "description": "The station actually stops steadily",
+              "evidence": "physics"
+            },
+            {
+              "id": "payload",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "mean(window(signal('table.load_nm'), 0, 4.0)) >= 0.13999999999999999",
+              "description": "The tabletop bears the specified load",
+              "evidence": "physics"
+            },
+            {
+              "id": "disturbed_station",
+              "task_ids": [
+                "BM57-F04"
+              ],
+              "expression": "max(abs(window(signal('station.error_rad'), 1.25, 1.75))) <= 0.006982",
+              "description": "Does not leave the correct station during the external disturbance",
+              "evidence": "physics"
+            },
+            {
+              "id": "blocked",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 4.25, 4.75)) <= 0.006982",
+              "description": "Confirm the tabletop is really blocked",
+              "evidence": "physics"
+            },
+            {
+              "id": "slip",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('clutch.input_rad'), 4.0, 5.0) - window(signal('clutch.output_rad'), 4.0, 5.0)) >= 0.8",
+              "description": "Actual slip between the two sides of the clutch under overload",
+              "evidence": "physics"
+            },
+            {
+              "id": "torque_limited",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "max(abs(window(signal('clutch.torque_nm'), 4.0, 5.0))) <= 0.78",
+              "description": "Slipping limits the hard-push torque",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_motion",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 6.0, 7.0)) >= 1.5638143267948965",
+              "description": "Indexes again after the resistance is removed",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_station",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "max(abs(window(signal('station.error_rad'), 7.25, 7.75))) <= 0.006982",
+              "description": "Stops at the correct station after recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_stop",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "max(abs(window(signal('table.speed_rad_s'), 7.25, 7.75))) <= 0.05",
+              "description": "The station actually stops steadily after recovery",
+              "evidence": "physics"
+            }
+          ],
+          "description": "",
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": []
+        }
+      ],
+      "variant_key": "{\"choices\": {\"load_kind\": \"torque\"}, \"template_variant\": \"torque\"}"
+    },
+    {
+      "template_variant": "axial_force",
+      "choices": {
+        "load_kind": "axial_force"
+      },
+      "candidate_choices": {
+        "load_kind": "axial_force"
+      },
+      "protocol_origin": {
+        "origin": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM57.meta.json::parameters.diagnostic_value",
+        "kind": "existing_metadata_diagnostic",
+        "protocol_status": "diagnostic_not_frozen_acceptance"
+      },
+      "protocol_values_used": {
+        "load_kind": "axial_force",
+        "preparation_s": 0.0,
+        "load_tolerance_n": 0.01,
+        "phase_s": 1.0,
+        "input_speed_rad_s": 3.141592653589793,
+        "load_n": 10,
+        "disturbance_nm": 1,
+        "block_nm": 10,
+        "torque_limit_nm": 5,
+        "angle_tol_rad": 0.02,
+        "slip_min_rad": 0.1,
+        "speed_tol_rad_s": 0.02,
+        "input_effort_limit": 10.0,
+        "input_gain": 100.0,
+        "input_damping": 1.0
+      },
+      "source_task_ids": [
+        "BM57-F01",
+        "BM57-F04",
+        "BM57-F06"
+      ],
+      "required_signals": [],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "continuous_index_overload_recovery",
+          "duration_s": 8.0,
+          "actions": [
+            {
+              "port": "input",
+              "start_s": 0,
+              "end_s": 8.0,
+              "mode": "speed",
+              "value": 3.141592653589793,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "table_payload",
+              "start_s": 0,
+              "end_s": 8.0,
+              "mode": "effort",
+              "value": -10,
+              "max_effort": 10,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "table_disturbance",
+              "start_s": 1.25,
+              "end_s": 1.75,
+              "mode": "effort",
+              "value": 1,
+              "max_effort": 1,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "table_obstacle",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "effort",
+              "value": -10,
+              "max_effort": 10,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "quarter_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "abs(last(window(signal('table.angle_rad'), 0.0, 1.0)) - 1.5707963267948966) <= 0.02",
+              "description": "Each actual index is 90 degrees",
+              "evidence": "physics"
+            },
+            {
+              "id": "pin_contact_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(window(signal('pin.contact_force_n'), 0.0, 1.0)) > 0",
+              "description": "The actual drive pin contact drives the Geneva wheel",
+              "evidence": "physics"
+            },
+            {
+              "id": "dwell_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 1.25, 1.75)) <= 0.02",
+              "description": "Dwells after indexing",
+              "evidence": "physics"
+            },
+            {
+              "id": "stopped_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(abs(window(signal('table.speed_rad_s'), 1.25, 1.75))) <= 0.02",
+              "description": "The station actually stops steadily",
+              "evidence": "physics"
+            },
+            {
+              "id": "quarter_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "abs(last(window(signal('table.angle_rad'), 2.0, 3.0)) - 3.141592653589793) <= 0.02",
+              "description": "Each actual index is 90 degrees",
+              "evidence": "physics"
+            },
+            {
+              "id": "pin_contact_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(window(signal('pin.contact_force_n'), 2.0, 3.0)) > 0",
+              "description": "The actual drive pin contact drives the Geneva wheel",
+              "evidence": "physics"
+            },
+            {
+              "id": "dwell_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 3.25, 3.75)) <= 0.02",
+              "description": "Dwells after indexing",
+              "evidence": "physics"
+            },
+            {
+              "id": "stopped_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(abs(window(signal('table.speed_rad_s'), 3.25, 3.75))) <= 0.02",
+              "description": "The station actually stops steadily",
+              "evidence": "physics"
+            },
+            {
+              "id": "payload",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "mean(window(signal('table.load_n'), 0, 4.0)) >= 9.99",
+              "description": "The tabletop bears the specified load",
+              "evidence": "physics"
+            },
+            {
+              "id": "disturbed_station",
+              "task_ids": [
+                "BM57-F04"
+              ],
+              "expression": "max(abs(window(signal('station.error_rad'), 1.25, 1.75))) <= 0.02",
+              "description": "Does not leave the correct station during the external disturbance",
+              "evidence": "physics"
+            },
+            {
+              "id": "blocked",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 4.25, 4.75)) <= 0.02",
+              "description": "Confirm the tabletop is really blocked",
+              "evidence": "physics"
+            },
+            {
+              "id": "slip",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('clutch.input_rad'), 4.0, 5.0) - window(signal('clutch.output_rad'), 4.0, 5.0)) >= 0.1",
+              "description": "Actual slip between the two sides of the clutch under overload",
+              "evidence": "physics"
+            },
+            {
+              "id": "torque_limited",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "max(abs(window(signal('clutch.torque_nm'), 4.0, 5.0))) <= 5",
+              "description": "Slipping limits the hard-push torque",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_motion",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 6.0, 7.0)) >= 1.5507963267948965",
+              "description": "Indexes again after the resistance is removed",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_station",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "max(abs(window(signal('station.error_rad'), 7.25, 7.75))) <= 0.02",
+              "description": "Stops at the correct station after recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_stop",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "max(abs(window(signal('table.speed_rad_s'), 7.25, 7.75))) <= 0.02",
+              "description": "The station actually stops steadily after recovery",
+              "evidence": "physics"
+            }
+          ],
+          "description": "",
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": []
+        }
+      ],
+      "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"template_variant\": \"axial_force\"}"
+    },
+    {
+      "template_variant": "axial_force",
+      "choices": {
+        "load_kind": "axial_force"
+      },
+      "candidate_choices": {
+        "load_kind": "axial_force"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM57_grok_20260915.py::PROTOCOL",
+        "kind": "independent_source_protocol",
+        "protocol_status": "diagnostic_nonfrozen; normal preparation source geometry derived"
+      },
+      "protocol_values_used": {
+        "load_kind": "axial_force",
+        "preparation_s": 0.5,
+        "load_tolerance_n": 0.1,
+        "phase_s": 1.0,
+        "input_speed_rad_s": 3.141592653589793,
+        "load_n": 10.0,
+        "disturbance_nm": 0.65,
+        "block_nm": 1.2,
+        "torque_limit_nm": 0.5,
+        "angle_tol_rad": 0.006982,
+        "slip_min_rad": 0.8,
+        "speed_tol_rad_s": 0.05,
+        "input_effort_limit": 1.2,
+        "input_gain": 20.0,
+        "input_damping": 0.0
+      },
+      "source_task_ids": [
+        "BM57-F01",
+        "BM57-F04",
+        "BM57-F06"
+      ],
+      "required_signals": [],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "continuous_index_overload_recovery",
+          "duration_s": 8.5,
+          "actions": [
+            {
+              "port": "input",
+              "start_s": 0,
+              "end_s": 8.5,
+              "mode": "speed",
+              "value": 3.141592653589793,
+              "max_effort": 1.2,
+              "gain": 20.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "table_payload",
+              "start_s": 0,
+              "end_s": 8.5,
+              "mode": "effort",
+              "value": -10.0,
+              "max_effort": 10.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "table_disturbance",
+              "start_s": 1.75,
+              "end_s": 2.25,
+              "mode": "effort",
+              "value": 0.65,
+              "max_effort": 0.65,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "table_obstacle",
+              "start_s": 4.5,
+              "end_s": 5.5,
+              "mode": "effort",
+              "value": -1.2,
+              "max_effort": 1.2,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "quarter_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "abs(last(window(signal('table.angle_rad'), 0.5, 1.5)) - 1.5707963267948966) <= 0.006982",
+              "description": "Each actual index is 90 degrees",
+              "evidence": "physics"
+            },
+            {
+              "id": "pin_contact_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(window(signal('pin.contact_force_n'), 0.5, 1.5)) > 0",
+              "description": "The actual drive pin contact drives the Geneva wheel",
+              "evidence": "physics"
+            },
+            {
+              "id": "dwell_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 1.75, 2.25)) <= 0.006982",
+              "description": "Dwells after indexing",
+              "evidence": "physics"
+            },
+            {
+              "id": "stopped_0",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(abs(window(signal('table.speed_rad_s'), 1.75, 2.25))) <= 0.05",
+              "description": "The station actually stops steadily",
+              "evidence": "physics"
+            },
+            {
+              "id": "quarter_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "abs(last(window(signal('table.angle_rad'), 2.5, 3.5)) - 3.141592653589793) <= 0.006982",
+              "description": "Each actual index is 90 degrees",
+              "evidence": "physics"
+            },
+            {
+              "id": "pin_contact_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(window(signal('pin.contact_force_n'), 2.5, 3.5)) > 0",
+              "description": "The actual drive pin contact drives the Geneva wheel",
+              "evidence": "physics"
+            },
+            {
+              "id": "dwell_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 3.75, 4.25)) <= 0.006982",
+              "description": "Dwells after indexing",
+              "evidence": "physics"
+            },
+            {
+              "id": "stopped_1",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "max(abs(window(signal('table.speed_rad_s'), 3.75, 4.25))) <= 0.05",
+              "description": "The station actually stops steadily",
+              "evidence": "physics"
+            },
+            {
+              "id": "payload",
+              "task_ids": [
+                "BM57-F01"
+              ],
+              "expression": "mean(window(signal('table.load_n'), 0.5, 4.5)) >= 9.9",
+              "description": "The tabletop bears the specified load",
+              "evidence": "physics"
+            },
+            {
+              "id": "disturbed_station",
+              "task_ids": [
+                "BM57-F04"
+              ],
+              "expression": "max(abs(window(signal('station.error_rad'), 1.75, 2.25))) <= 0.006982",
+              "description": "Does not leave the correct station during the external disturbance",
+              "evidence": "physics"
+            },
+            {
+              "id": "blocked",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 4.75, 5.25)) <= 0.006982",
+              "description": "Confirm the tabletop is really blocked",
+              "evidence": "physics"
+            },
+            {
+              "id": "slip",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('clutch.input_rad'), 4.5, 5.5) - window(signal('clutch.output_rad'), 4.5, 5.5)) >= 0.8",
+              "description": "Actual slip between the two sides of the clutch under overload",
+              "evidence": "physics"
+            },
+            {
+              "id": "torque_limited",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "max(abs(window(signal('clutch.torque_nm'), 4.5, 5.5))) <= 0.5",
+              "description": "Slipping limits the hard-push torque",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_motion",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 6.5, 7.5)) >= 1.5638143267948965",
+              "description": "Indexes again after the resistance is removed",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_station",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "max(abs(window(signal('station.error_rad'), 7.75, 8.25))) <= 0.006982",
+              "description": "Stops at the correct station after recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_stop",
+              "task_ids": [
+                "BM57-F06"
+              ],
+              "expression": "max(abs(window(signal('table.speed_rad_s'), 7.75, 8.25))) <= 0.05",
+              "description": "The station actually stops steadily after recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "preparation_no_index",
+              "task_ids": [
+                "BM57-F01",
+                "BM57-F04",
+                "BM57-F06"
+              ],
+              "expression": "span(window(signal('table.angle_rad'), 0, 0.5)) <= 0.006982",
+              "description": "During normal preparation only the input idle travel is run; the indexing station must not be completed early",
+              "evidence": "physics"
+            }
+          ],
+          "description": "",
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": []
+        }
+      ],
+      "variant_key": "{\"choices\": {\"load_kind\": \"axial_force\"}, \"normal_preparation\": true, \"template_variant\": \"axial_force\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 32,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416932.2799304,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM57.meta.json"
+  },
+  "normal_preparation_revision": {
+    "default_s": 0.0,
+    "geometry_example_s": 0.5,
+    "actual_default_template_equal": true,
+    "original_tasks_checks_retained": true,
+    "new_check": "preparation_no_index",
+    "validation": ".runtime_runs/benchmark_cross_design_20260915/adaptation/BM57_BM62_normal_preparation/validation.json",
+    "physical_interfaces": ".runtime_runs/benchmark_cross_design_20260915/adaptation/BM57/phase_audit_01/audit_summary.json",
+    "functional_pass": null
+  }
+}

@@ -1,0 +1,4703 @@
+{
+  "family_id": "BM20",
+  "source_task_ids": [
+    "BM20-F01",
+    "BM20-F02",
+    "BM20-E01"
+  ],
+  "parameters": [
+    {
+      "name": "cycle_mode",
+      "description": "Normal operation is to release first and then reinstall, or extend to load balls and then return to release",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": "release_then_refill",
+      "choices": [
+        "release_then_refill",
+        "fill_then_return_release"
+      ],
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Fixed action/pause duration",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "release_m",
+      "description": "Source travel of the slider to the working position: the release position for the release type, the ball-loading position for the reciprocating type",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "force_n",
+      "description": "Upper limit of operating force",
+      "unit": "N",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "gain",
+      "description": "Slider position gain",
+      "unit": "N/m",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "damping",
+      "description": "Slider input damping",
+      "unit": "N s/m",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "return_tol_m",
+      "description": "Tolerance for returning to the ball-loading position",
+      "unit": "m",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "initial_balls",
+      "description": "Source initial number of loaded balls, at least nine",
+      "unit": "count",
+      "minimum": 9,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "penetration_limit_m",
+      "description": "Reported balls–Upper limit of the local numerical depth of real wall contact; does not alone prove a full wall-penetration review",
+      "unit": "m",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "normal_g",
+      "description": "Reference gravity magnitude",
+      "unit": "m/s2",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    },
+    {
+      "name": "low_g",
+      "description": "Low gravity magnitude",
+      "unit": "m/s2",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "slider": {
+      "definition": "Original assigned slider manual end, ball loading position coordinate is zero",
+      "preserved_source_definition": {
+        "unit": "m / N",
+        "definition": "Original assigned slider manual end, ball loading position coordinate is zero"
+      },
+      "preserved_unit_definition": "m / N",
+      "variants": {
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}": {
+          "operations": [
+            {
+              "trial": "normal",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 5,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "force_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}": {
+          "operations": [
+            {
+              "trial": "normal",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 5,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "force_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "balls.received_count": {
+      "unit": "count",
+      "unit_basis": "preserved_named_signal_metadata",
+      "definition": "Number of real ball centers inside the original receiving tray coordinate region, not the expected 3/6/9.",
+      "preserved_source_definition": {
+        "unit": "count",
+        "definition": "Number of real ball centers inside the original receiving tray coordinate region, not the expected 3/6/9."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}": [
+          {
+            "trial": "normal",
+            "check": "initial_no_leak",
+            "description": "No ball leaks while at rest after loading the balls"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_0",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_0",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_0",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_1",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_1",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_1",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_2",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_2",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_2",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "initial_no_leak",
+            "description": "No ball leaks while at rest after loading the balls"
+          },
+          {
+            "trial": "low",
+            "check": "receive_0",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_0",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_0",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "receive_1",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_1",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_1",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "receive_2",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_2",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_2",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          }
+        ],
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}": [
+          {
+            "trial": "normal",
+            "check": "initial_no_leak",
+            "description": "No ball leaks while at rest after loading the balls"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_0",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_0",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_0",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_1",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_1",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_1",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_2",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_2",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_2",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "initial_no_leak",
+            "description": "No ball leaks while at rest after loading the balls"
+          },
+          {
+            "trial": "low",
+            "check": "receive_0",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_0",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_0",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "receive_1",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_1",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_1",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "receive_2",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_2",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_2",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "balls.total_count": {
+      "unit": "count",
+      "unit_basis": "preserved_named_signal_metadata",
+      "definition": "Size of the set of unique ball objects loaded into the native model; it alone does not prove the full-course geometric membership of each ball.",
+      "preserved_source_definition": {
+        "unit": "count",
+        "definition": "Size of the set of unique ball objects loaded into the native model; it alone does not prove the full-course geometric membership of each ball."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}": [
+          {
+            "trial": "normal",
+            "check": "count_conservation",
+            "description": "Counted by unique ball identity, total count constant"
+          },
+          {
+            "trial": "low",
+            "check": "count_conservation",
+            "description": "Counted by unique ball identity, total count constant"
+          }
+        ],
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}": [
+          {
+            "trial": "normal",
+            "check": "count_conservation",
+            "description": "Counted by unique ball identity, total count constant"
+          },
+          {
+            "trial": "low",
+            "check": "count_conservation",
+            "description": "Counted by unique ball identity, total count constant"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "balls.outside_count": {
+      "unit": "count",
+      "unit_basis": "preserved_named_signal_metadata",
+      "definition": "Number of ball centers outside the total axis-aligned envelope of the original machine; not a per-solid container/channel classification.",
+      "preserved_source_definition": {
+        "unit": "count",
+        "definition": "Number of ball centers outside the total axis-aligned envelope of the original machine; not a per-solid container/channel classification."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}": [
+          {
+            "trial": "normal",
+            "check": "no_lost_ball",
+            "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence"
+          },
+          {
+            "trial": "low",
+            "check": "no_lost_ball",
+            "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence"
+          }
+        ],
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}": [
+          {
+            "trial": "normal",
+            "check": "no_lost_ball",
+            "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence"
+          },
+          {
+            "trial": "low",
+            "check": "no_lost_ball",
+            "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "balls.wall_penetration_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Reported ball in this integration step–maximum negative distance of non-ball contacts; not a full continuous crossing review of the original solid walls.",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "Reported ball in this integration step–maximum negative distance of non-ball contacts; not a full continuous crossing review of the original solid walls."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}": [
+          {
+            "trial": "normal",
+            "check": "no_wall_crossing",
+            "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this"
+          },
+          {
+            "trial": "low",
+            "check": "no_wall_crossing",
+            "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this"
+          }
+        ],
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}": [
+          {
+            "trial": "normal",
+            "check": "no_wall_crossing",
+            "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this"
+          },
+          {
+            "trial": "low",
+            "check": "no_wall_crossing",
+            "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "balls.chamber_count": {
+      "unit": "count",
+      "unit_basis": "preserved_named_signal_metadata",
+      "definition": "Actual number of balls in the loading chamber",
+      "preserved_source_definition": {
+        "unit": "count",
+        "definition": "Actual number of balls in the loading chamber"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}": [
+          {
+            "trial": "normal",
+            "check": "load_three_0",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_1",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_2",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_0",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_1",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_2",
+            "description": "Exactly three balls in the loading chamber before release"
+          }
+        ],
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}": [
+          {
+            "trial": "normal",
+            "check": "load_three_0",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_1",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_2",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_0",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_1",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_2",
+            "description": "Exactly three balls in the loading chamber before release"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "slider.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual displacement of the source slider",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "Actual displacement of the source slider"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}": [
+          {
+            "trial": "normal",
+            "check": "returned_0",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_1",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_2",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_0",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_1",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_2",
+            "description": "Returns to the loading position each time"
+          }
+        ],
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}": [
+          {
+            "trial": "normal",
+            "check": "returned_0",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_1",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_2",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_0",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_1",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_2",
+            "description": "Returns to the loading position each time"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 2,
+    "choice_parameters": [
+      "cycle_mode"
+    ],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "source_variant_evidence": {
+    "family_id": "BM20",
+    "binding": "BM20_dispenser_r07",
+    "source_scene": "/user/cadharness_dispenser_20260912_continuation/r07_a001/design/scene.json",
+    "runtime_version": "runtime_force_commit_v5",
+    "source_unmodified": true,
+    "protocol_status": "provisional_template_fill_return_sequence_with_original_twelve_balls",
+    "parameters": {
+      "cycle_mode": {
+        "value": "fill_then_return_release",
+        "unit": "1",
+        "meaning": "Normal operation is to release first and then reinstall, or extend to load balls and then return to release",
+        "basis": "Source notes.pellet_loading and three_consecutive_cycles: initial state hopper12 balls, chamber not prefilled, fill-return release",
+        "status": "source_declared_or_derived"
+      },
+      "phase_s": {
+        "value": 1.0,
+        "unit": "s",
+        "meaning": "Fixed action/pause duration",
+        "basis": "Provisional diagnostic value: only for start-up hookup and the later diagnostic plan, not formally frozen, no parameter tuning by results.",
+        "status": "provisional_diagnostic"
+      },
+      "release_m": {
+        "value": 0.014,
+        "unit": "m",
+        "meaning": "Source travel of the slider to the working position: the release position for the release type, the ball-loading position for the reciprocating type",
+        "basis": "Absolute value of the source manual_slide working travel.014m",
+        "status": "source_declared_or_derived"
+      },
+      "force_n": {
+        "value": 8.0,
+        "unit": "N",
+        "meaning": "Upper limit of operating force",
+        "basis": "Source max_effort8N",
+        "status": "source_declared_or_derived"
+      },
+      "gain": {
+        "value": 30.0,
+        "unit": "N/m",
+        "meaning": "Slider position gain",
+        "basis": "Source gain30N/m",
+        "status": "source_declared_or_derived"
+      },
+      "damping": {
+        "value": 1.0,
+        "unit": "N s/m",
+        "meaning": "Slider input damping",
+        "basis": "Source damping1Ns/m",
+        "status": "source_declared_or_derived"
+      },
+      "return_tol_m": {
+        "value": 0.0003,
+        "unit": "m",
+        "meaning": "Tolerance for returning to the ball-loading position",
+        "basis": "Source return tolerance.0003m",
+        "status": "source_declared_or_derived"
+      },
+      "initial_balls": {
+        "value": 12,
+        "unit": "count",
+        "meaning": "Source initial number of loaded balls, at least nine",
+        "basis": "12 independent pellet rigid bodies in the actual original scene",
+        "status": "source_declared_or_derived"
+      },
+      "penetration_limit_m": {
+        "value": 0.0005,
+        "unit": "m",
+        "meaning": "Reported balls–Upper limit of the local numerical depth of real wall contact; does not alone prove a full wall-penetration review",
+        "basis": "Provisional diagnostic value: only for start-up hookup and the later diagnostic plan, not formally frozen, no parameter tuning by results.",
+        "status": "provisional_diagnostic"
+      },
+      "normal_g": {
+        "value": 9.81,
+        "unit": "m/s2",
+        "meaning": "Reference gravity magnitude",
+        "basis": "Source gravity[0,0,-9.81]",
+        "status": "source_declared_or_derived"
+      },
+      "low_g": {
+        "value": 3.2,
+        "unit": "m/s2",
+        "meaning": "Low gravity magnitude",
+        "basis": "Provisional diagnostic value: only for start-up hookup and the later diagnostic plan, not formally frozen, no parameter tuning by results.",
+        "status": "provisional_diagnostic"
+      }
+    },
+    "observations": "Count of real ball COM in the receiving area/metering chamber; the overall AABB and the currently reported contact depth are local observations, not a full real wall/channel review.",
+    "known_limits": [
+      "All 12 original balls and all bodies are kept; this is not a newly created demo ball mechanism.",
+      "chamber The three-hole range comes from the original dispenser.py and needs an independent geometric semantics review; consistency between source code and the current STEP is not assumed from the expected count.",
+      "low_g=3.2m/s² is a provisional extension condition, not counted as passing the original gravity task."
+    ],
+    "functional_pass": null,
+    "harness_certified": false,
+    "independent_review": "pending",
+    "task_evidence_gaps": {
+      "BM20-F01": "Initial no-ball-leak only observes the real receiving tray count and the source total envelope; there is no full escape check against the original hopper/chamber solid boundaries, so leaked balls still inside the total envelope cannot be ruled out.",
+      "BM20-F02": "The existing total-envelope count and the reported local contact depths cannot prove that every ball stays in the real hopper/metering chamber/channel/receiving zone throughout, nor rule out crossing the original solid wall between two samples; full source-geometry membership/swept crossing evidence is still missing.",
+      "BM20-E01": "Low gravity and 1g use the same local contact/total-envelope observations, but the per-ball conservation membership, pause escape and continuous solid-wall crossing reviews of the full source geometry are all incomplete; missing evidence is not recorded as mechanical failure."
+    }
+  },
+  "physical_signal_contract_selected_source_variant": {
+    "balls.chamber_count": "Number of real ball COM falling in the three actual through-hole regions; the fill branch is checked after the dwell at the working position ends",
+    "balls.received_count": "Number of real ball centers inside the original receiving tray coordinate region, not the expected 3/6/9.",
+    "balls.total_count": "Size of the set of unique ball objects loaded into the native model; it alone does not prove the full-course geometric membership of each ball.",
+    "balls.outside_count": "Number of ball centers outside the total axis-aligned envelope of the original machine; not a per-solid container/channel classification.",
+    "balls.wall_penetration_m": "Reported ball in this integration step–maximum negative distance of non-ball contacts; not a full continuous crossing review of the original solid walls.",
+    "slider.position_m": "Real slider relative displacement corresponding to the source working direction"
+  },
+  "latest_native_evidence": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\late_five_native_submission_v5.json",
+  "gravity_rule": "Trial.gravity Is a non-negative magnitude; keep the original ChSystem gravity direction. If the source separately hand-writes gravity or the original gravity is zero, the missing item must be stated explicitly, without guessing the direction or doubly adding force.",
+  "coverage_generation": {
+    "time_utc": "2026-09-14T19:37:55.830445+00:00",
+    "basis": "current family.build(ProtocolValues) and actual Check.task_ids",
+    "selected_source_variant": "fill_then_return_release",
+    "union_rule": "top-level coverage contains explicit variant on each row; never imply all variants run in one source"
+  },
+  "task_evidence_gaps_selected_source": {
+    "BM20-F01": "Initial no-ball-leak only observes the real receiving tray count and the source total envelope; there is no full escape check against the original hopper/chamber solid boundaries, so leaked balls still inside the total envelope cannot be ruled out.",
+    "BM20-F02": "The existing total-envelope count and the reported local contact depths cannot prove that every ball stays in the real hopper/metering chamber/channel/receiving zone throughout, nor rule out crossing the original solid wall between two samples; full source-geometry membership/swept crossing evidence is still missing.",
+    "BM20-E01": "Low gravity and 1g use the same local contact/total-envelope observations, but the per-ball conservation membership, pause escape and continuous solid-wall crossing reviews of the full source geometry are all incomplete; missing evidence is not recorded as mechanical failure."
+  },
+  "evidence_status": "unavailable_physical_evidence; retain numerical_passed, passed=null; not mechanical failure",
+  "window_rule": {
+    "duration_unchanged": "13*phase_s",
+    "receive_deadlines_unchanged": true,
+    "stable_pause_start": "existing receive_end",
+    "fill_then_return_release_pause_end": "next actual return-release start, capped at original trial end",
+    "final_cycle": "last receive_end equals trial end; endpoint only, no invented post-end hold",
+    "during_release": "retained cumulative dose upper bound prevents extra balls before final sample"
+  },
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM20.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "coverage",
+        "coverage_by_variant",
+        "coverage_selected_source_variant",
+        "execution_status",
+        "functional_pass",
+        "harness_certified",
+        "known_missing",
+        "status",
+        "validation"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM20",
+    "machine": "BM20 Three-bead quantitative dispenser",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM20-F01: After loading the balls, do not operate first and see whether any ball leaks out by itself.\nBM20-F02: Operate three times in a row, letting the machine load balls, block the remaining balls, release balls, and return to the loading position. Each time exactly three balls must be released into the receiving area, accumulating to 3/6/9 balls; also check whether it can reload, whether the remaining balls are blocked, and the total ball count must not increase or decrease out of nowhere nor lose balls through walls.\nBM20-E01(Low-gravity extension, to be verified): Fix the frame and operate three times in a row under 1g and under low gravity respectively. The balls, friction and manual operation settings stay the same; under low gravity too, exactly three balls must be released each time, accumulating to 3/6/9 balls. Check that no ball leaks at every step and during the dwells, and the total ball count stays unchanged.",
+    "observations_text": "Operate the dispensing slider; record for each ball whether it is in the hopper, the loading chamber or the receiving tray, and note the number at each place and the time of each operation.\n Environment: suggest comparing 9.81 and 1.62 m/s², with the gravity direction unchanged. The ball mass, friction, operating distance and force do not change with gravity. Fix the observation time and allowed error before the test; do not extend the time or change the number of released balls after seeing a failure.",
+    "source_task_ids": [
+      "BM20-F01",
+      "BM20-F02",
+      "BM20-E01"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM20/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM20-F02": [
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "initial_no_leak",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "count_conservation",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "no_lost_ball",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "no_wall_crossing",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "load_three_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "receive_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "release_no_extra_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "returned_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "load_three_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "receive_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "release_no_extra_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "returned_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "load_three_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "receive_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "release_no_extra_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "returned_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "initial_no_leak",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "count_conservation",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "no_lost_ball",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "no_wall_crossing",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "load_three_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "receive_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "release_no_extra_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "returned_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "load_three_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "receive_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "release_no_extra_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "returned_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "load_three_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "receive_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "release_no_extra_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "returned_2",
+        "evidence": "physics"
+      }
+    ],
+    "BM20-F01": [
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "initial_no_leak",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "count_conservation",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "no_lost_ball",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "no_wall_crossing",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "load_three_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "receive_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "release_no_extra_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "returned_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "load_three_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "receive_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "release_no_extra_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "returned_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "load_three_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "receive_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "release_no_extra_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "normal",
+        "check": "returned_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "initial_no_leak",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "count_conservation",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "no_lost_ball",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "no_wall_crossing",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "load_three_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "receive_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "release_no_extra_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "returned_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "load_three_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "receive_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "release_no_extra_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "returned_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "load_three_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "receive_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "release_no_extra_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "pause_no_leak_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "normal",
+        "check": "returned_2",
+        "evidence": "physics"
+      }
+    ],
+    "BM20-E01": [
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "initial_no_leak",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "count_conservation",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "no_lost_ball",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "no_wall_crossing",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "load_three_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "receive_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "release_no_extra_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "pause_no_leak_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "returned_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "load_three_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "receive_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "release_no_extra_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "pause_no_leak_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "returned_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "load_three_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "receive_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "release_no_extra_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "pause_no_leak_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}",
+        "trial": "low",
+        "check": "returned_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "initial_no_leak",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "count_conservation",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "no_lost_ball",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "no_wall_crossing",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "load_three_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "receive_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "release_no_extra_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "pause_no_leak_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "returned_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "load_three_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "receive_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "release_no_extra_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "pause_no_leak_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "returned_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "load_three_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "receive_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "release_no_extra_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "pause_no_leak_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}",
+        "trial": "low",
+        "check": "returned_2",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}": {
+      "BM20-F01": [
+        {
+          "trial": "normal",
+          "check": "initial_no_leak",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "count_conservation",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "no_lost_ball",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "no_wall_crossing",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_2",
+          "evidence": "physics"
+        }
+      ],
+      "BM20-F02": [
+        {
+          "trial": "normal",
+          "check": "initial_no_leak",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "count_conservation",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "no_lost_ball",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "no_wall_crossing",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_2",
+          "evidence": "physics"
+        }
+      ],
+      "BM20-E01": [
+        {
+          "trial": "low",
+          "check": "initial_no_leak",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "count_conservation",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "no_lost_ball",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "no_wall_crossing",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "load_three_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "receive_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "release_no_extra_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "pause_no_leak_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "returned_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "load_three_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "receive_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "release_no_extra_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "pause_no_leak_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "returned_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "load_three_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "receive_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "release_no_extra_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "pause_no_leak_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "returned_2",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}": {
+      "BM20-F01": [
+        {
+          "trial": "normal",
+          "check": "initial_no_leak",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "count_conservation",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "no_lost_ball",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "no_wall_crossing",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_2",
+          "evidence": "physics"
+        }
+      ],
+      "BM20-F02": [
+        {
+          "trial": "normal",
+          "check": "initial_no_leak",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "count_conservation",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "no_lost_ball",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "no_wall_crossing",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "load_three_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "receive_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "release_no_extra_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pause_no_leak_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "returned_2",
+          "evidence": "physics"
+        }
+      ],
+      "BM20-E01": [
+        {
+          "trial": "low",
+          "check": "initial_no_leak",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "count_conservation",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "no_lost_ball",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "no_wall_crossing",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "load_three_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "receive_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "release_no_extra_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "pause_no_leak_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "returned_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "load_three_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "receive_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "release_no_extra_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "pause_no_leak_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "returned_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "load_three_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "receive_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "release_no_extra_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "pause_no_leak_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "returned_2",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "fill_then_return_release",
+      "choices": {
+        "cycle_mode": "fill_then_return_release"
+      },
+      "candidate_choices": {
+        "cycle_mode": "fill_then_return_release"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM20_dispenser_r07.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_template_fill_return_sequence_with_original_twelve_balls"
+      },
+      "protocol_values_used": {
+        "low_g": 3.2,
+        "normal_g": 9.81,
+        "initial_balls": 12,
+        "cycle_mode": "fill_then_return_release",
+        "phase_s": 1.0,
+        "penetration_limit_m": 0.0005,
+        "release_m": 0.014,
+        "force_n": 8.0,
+        "gain": 30.0,
+        "damping": 1.0,
+        "return_tol_m": 0.0003
+      },
+      "source_task_ids": [
+        "BM20-F01",
+        "BM20-F02",
+        "BM20-E01"
+      ],
+      "required_signals": [
+        "balls.received_count",
+        "balls.total_count",
+        "balls.outside_count",
+        "balls.wall_penetration_m",
+        "balls.chamber_count",
+        "slider.position_m"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "normal",
+          "description": "Keep the same frame and support conditions; balls, friction, mass and operation do not change with gravity",
+          "duration_s": 13.0,
+          "gravity": 9.81,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "slider",
+              "start_s": 1.0,
+              "end_s": 2.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 3.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 7.0,
+              "end_s": 8.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 9.0,
+              "end_s": 10.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 11.0,
+              "end_s": 12.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "initial_no_leak",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 0, 1.0)) == 0",
+              "description": "No ball leaks while at rest after loading the balls",
+              "evidence": "physics"
+            },
+            {
+              "id": "count_conservation",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(abs(signal('balls.total_count') - 12)) == 0",
+              "description": "Counted by unique ball identity, total count constant",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_lost_ball",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(signal('balls.outside_count')) == 0",
+              "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_wall_crossing",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(signal('balls.wall_penetration_m')) <= 0.0005",
+              "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 3.0, 3.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 4.0, 5.0)) == 3",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 1.0, 5.0)) <= 3",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 5.0, 7.0) - 3)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 4.0, 5.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 7.0, 7.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 8.0, 9.0)) == 6",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 5.0, 9.0)) <= 6",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 9.0, 11.0) - 6)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 8.0, 9.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 11.0, 11.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 12.0, 13.0)) == 9",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 9.0, 13.0)) <= 9",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 13.0, 13.0) - 9)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 12.0, 13.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "low",
+          "description": "Keep the same frame and support conditions; balls, friction, mass and operation do not change with gravity",
+          "duration_s": 13.0,
+          "gravity": 3.2,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "slider",
+              "start_s": 1.0,
+              "end_s": 2.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 3.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 7.0,
+              "end_s": 8.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 9.0,
+              "end_s": 10.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 11.0,
+              "end_s": 12.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "initial_no_leak",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 0, 1.0)) == 0",
+              "description": "No ball leaks while at rest after loading the balls",
+              "evidence": "physics"
+            },
+            {
+              "id": "count_conservation",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(abs(signal('balls.total_count') - 12)) == 0",
+              "description": "Counted by unique ball identity, total count constant",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_lost_ball",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(signal('balls.outside_count')) == 0",
+              "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_wall_crossing",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(signal('balls.wall_penetration_m')) <= 0.0005",
+              "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 3.0, 3.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 4.0, 5.0)) == 3",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 1.0, 5.0)) <= 3",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 5.0, 7.0) - 3)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 4.0, 5.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 7.0, 7.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 8.0, 9.0)) == 6",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 5.0, 9.0)) <= 6",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 9.0, 11.0) - 6)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 8.0, 9.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 11.0, 11.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 12.0, 13.0)) == 9",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 9.0, 13.0)) <= 9",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 13.0, 13.0) - 9)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 12.0, 13.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "slider": {
+          "operations": [
+            {
+              "trial": "normal",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 5,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "force_n"
+          ]
+        }
+      },
+      "signal_uses": {
+        "balls.received_count": [
+          {
+            "trial": "normal",
+            "check": "initial_no_leak",
+            "description": "No ball leaks while at rest after loading the balls"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_0",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_0",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_0",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_1",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_1",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_1",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_2",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_2",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_2",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "initial_no_leak",
+            "description": "No ball leaks while at rest after loading the balls"
+          },
+          {
+            "trial": "low",
+            "check": "receive_0",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_0",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_0",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "receive_1",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_1",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_1",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "receive_2",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_2",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_2",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          }
+        ],
+        "balls.total_count": [
+          {
+            "trial": "normal",
+            "check": "count_conservation",
+            "description": "Counted by unique ball identity, total count constant"
+          },
+          {
+            "trial": "low",
+            "check": "count_conservation",
+            "description": "Counted by unique ball identity, total count constant"
+          }
+        ],
+        "balls.outside_count": [
+          {
+            "trial": "normal",
+            "check": "no_lost_ball",
+            "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence"
+          },
+          {
+            "trial": "low",
+            "check": "no_lost_ball",
+            "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence"
+          }
+        ],
+        "balls.wall_penetration_m": [
+          {
+            "trial": "normal",
+            "check": "no_wall_crossing",
+            "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this"
+          },
+          {
+            "trial": "low",
+            "check": "no_wall_crossing",
+            "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this"
+          }
+        ],
+        "balls.chamber_count": [
+          {
+            "trial": "normal",
+            "check": "load_three_0",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_1",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_2",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_0",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_1",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_2",
+            "description": "Exactly three balls in the loading chamber before release"
+          }
+        ],
+        "slider.position_m": [
+          {
+            "trial": "normal",
+            "check": "returned_0",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_1",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_2",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_0",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_1",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_2",
+            "description": "Returns to the loading position each time"
+          }
+        ]
+      },
+      "coverage": {
+        "BM20-F01": [
+          {
+            "trial": "normal",
+            "check": "initial_no_leak",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "count_conservation",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "no_lost_ball",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "no_wall_crossing",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_2",
+            "evidence": "physics"
+          }
+        ],
+        "BM20-F02": [
+          {
+            "trial": "normal",
+            "check": "initial_no_leak",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "count_conservation",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "no_lost_ball",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "no_wall_crossing",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_2",
+            "evidence": "physics"
+          }
+        ],
+        "BM20-E01": [
+          {
+            "trial": "low",
+            "check": "initial_no_leak",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "count_conservation",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "no_lost_ball",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "no_wall_crossing",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "receive_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "returned_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "receive_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "returned_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "receive_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "returned_2",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 38,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {\"cycle_mode\": \"fill_then_return_release\"}, \"template_variant\": \"fill_then_return_release\"}"
+    },
+    {
+      "template_variant": "release_then_refill",
+      "choices": {
+        "cycle_mode": "release_then_refill"
+      },
+      "candidate_choices": {
+        "cycle_mode": "release_then_refill"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM20_dispenser_r07.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_template_fill_return_sequence_with_original_twelve_balls"
+      },
+      "protocol_values_used": {
+        "low_g": 3.2,
+        "normal_g": 9.81,
+        "initial_balls": 12,
+        "cycle_mode": "release_then_refill",
+        "phase_s": 1.0,
+        "penetration_limit_m": 0.0005,
+        "release_m": 0.014,
+        "force_n": 8.0,
+        "gain": 30.0,
+        "damping": 1.0,
+        "return_tol_m": 0.0003
+      },
+      "source_task_ids": [
+        "BM20-F01",
+        "BM20-F02",
+        "BM20-E01"
+      ],
+      "required_signals": [
+        "balls.received_count",
+        "balls.total_count",
+        "balls.outside_count",
+        "balls.wall_penetration_m",
+        "balls.chamber_count",
+        "slider.position_m"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "normal",
+          "description": "Keep the same frame and support conditions; balls, friction, mass and operation do not change with gravity",
+          "duration_s": 13.0,
+          "gravity": 9.81,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "slider",
+              "start_s": 1.0,
+              "end_s": 2.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 3.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 7.0,
+              "end_s": 8.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 9.0,
+              "end_s": 10.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 11.0,
+              "end_s": 12.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "initial_no_leak",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 0, 1.0)) == 0",
+              "description": "No ball leaks while at rest after loading the balls",
+              "evidence": "physics"
+            },
+            {
+              "id": "count_conservation",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(abs(signal('balls.total_count') - 12)) == 0",
+              "description": "Counted by unique ball identity, total count constant",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_lost_ball",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(signal('balls.outside_count')) == 0",
+              "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_wall_crossing",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(signal('balls.wall_penetration_m')) <= 0.0005",
+              "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 1.0, 1.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 2.0, 3.0)) == 3",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 1.0, 3.0)) <= 3",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 3.0, 5.0) - 3)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_0",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 4.0, 5.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 5.0, 5.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 6.0, 7.0)) == 6",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 5.0, 7.0)) <= 6",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 7.0, 9.0) - 6)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_1",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 8.0, 9.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 9.0, 9.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 10.0, 11.0)) == 9",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 9.0, 11.0)) <= 9",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 11.0, 13.0) - 9)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_2",
+              "task_ids": [
+                "BM20-F01",
+                "BM20-F02"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 12.0, 13.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "low",
+          "description": "Keep the same frame and support conditions; balls, friction, mass and operation do not change with gravity",
+          "duration_s": 13.0,
+          "gravity": 3.2,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "slider",
+              "start_s": 1.0,
+              "end_s": 2.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 3.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 7.0,
+              "end_s": 8.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 9.0,
+              "end_s": 10.0,
+              "mode": "position",
+              "value": 0.014,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "slider",
+              "start_s": 11.0,
+              "end_s": 12.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "initial_no_leak",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 0, 1.0)) == 0",
+              "description": "No ball leaks while at rest after loading the balls",
+              "evidence": "physics"
+            },
+            {
+              "id": "count_conservation",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(abs(signal('balls.total_count') - 12)) == 0",
+              "description": "Counted by unique ball identity, total count constant",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_lost_ball",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(signal('balls.outside_count')) == 0",
+              "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_wall_crossing",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(signal('balls.wall_penetration_m')) <= 0.0005",
+              "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 1.0, 1.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 2.0, 3.0)) == 3",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 1.0, 3.0)) <= 3",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 3.0, 5.0) - 3)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_0",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 4.0, 5.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 5.0, 5.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 6.0, 7.0)) == 6",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 5.0, 7.0)) <= 6",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 7.0, 9.0) - 6)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_1",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 8.0, 9.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_three_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "first(window(signal('balls.chamber_count'), 9.0, 9.0)) == 3",
+              "description": "Exactly three balls in the loading chamber before release",
+              "evidence": "physics"
+            },
+            {
+              "id": "receive_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "last(window(signal('balls.received_count'), 10.0, 11.0)) == 9",
+              "description": "The receiving area accumulates to 3/6/9",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_no_extra_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(window(signal('balls.received_count'), 9.0, 11.0)) <= 9",
+              "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading",
+              "evidence": "physics"
+            },
+            {
+              "id": "pause_no_leak_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "max(abs(window(signal('balls.received_count'), 11.0, 13.0) - 9)) == 0",
+              "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline",
+              "evidence": "physics"
+            },
+            {
+              "id": "returned_2",
+              "task_ids": [
+                "BM20-E01"
+              ],
+              "expression": "abs(last(window(signal('slider.position_m'), 12.0, 13.0))) <= 0.0003",
+              "description": "Returns to the loading position each time",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "slider": {
+          "operations": [
+            {
+              "trial": "normal",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "normal",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "low",
+              "action_index": 5,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "force_n"
+          ]
+        }
+      },
+      "signal_uses": {
+        "balls.received_count": [
+          {
+            "trial": "normal",
+            "check": "initial_no_leak",
+            "description": "No ball leaks while at rest after loading the balls"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_0",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_0",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_0",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_1",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_1",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_1",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_2",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_2",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_2",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "initial_no_leak",
+            "description": "No ball leaks while at rest after loading the balls"
+          },
+          {
+            "trial": "low",
+            "check": "receive_0",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_0",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_0",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "receive_1",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_1",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_1",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          },
+          {
+            "trial": "low",
+            "check": "receive_2",
+            "description": "The receiving area accumulates to 3/6/9"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_2",
+            "description": "During the action and the saving period the accumulated dose must not be exceeded; it must not leak more first and then be masked by the final reading"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_2",
+            "description": "No further ball leakage from the end of receiving until the next release; the last round is checked at the original total duration deadline"
+          }
+        ],
+        "balls.total_count": [
+          {
+            "trial": "normal",
+            "check": "count_conservation",
+            "description": "Counted by unique ball identity, total count constant"
+          },
+          {
+            "trial": "low",
+            "check": "count_conservation",
+            "description": "Counted by unique ball identity, total count constant"
+          }
+        ],
+        "balls.outside_count": [
+          {
+            "trial": "normal",
+            "check": "no_lost_ball",
+            "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence"
+          },
+          {
+            "trial": "low",
+            "check": "no_lost_ball",
+            "description": "Measured: no ball leaves the source total envelope; full container/channel ownership is verified separately from physical evidence"
+          }
+        ],
+        "balls.wall_penetration_m": [
+          {
+            "trial": "normal",
+            "check": "no_wall_crossing",
+            "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this"
+          },
+          {
+            "trial": "low",
+            "check": "no_wall_crossing",
+            "description": "Measured reported balls–Local depth of wall contact; a full real wall-crossing review cannot be replaced by this"
+          }
+        ],
+        "balls.chamber_count": [
+          {
+            "trial": "normal",
+            "check": "load_three_0",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_1",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_2",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_0",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_1",
+            "description": "Exactly three balls in the loading chamber before release"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_2",
+            "description": "Exactly three balls in the loading chamber before release"
+          }
+        ],
+        "slider.position_m": [
+          {
+            "trial": "normal",
+            "check": "returned_0",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_1",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_2",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_0",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_1",
+            "description": "Returns to the loading position each time"
+          },
+          {
+            "trial": "low",
+            "check": "returned_2",
+            "description": "Returns to the loading position each time"
+          }
+        ]
+      },
+      "coverage": {
+        "BM20-F01": [
+          {
+            "trial": "normal",
+            "check": "initial_no_leak",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "count_conservation",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "no_lost_ball",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "no_wall_crossing",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_2",
+            "evidence": "physics"
+          }
+        ],
+        "BM20-F02": [
+          {
+            "trial": "normal",
+            "check": "initial_no_leak",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "count_conservation",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "no_lost_ball",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "no_wall_crossing",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "load_three_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "receive_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "release_no_extra_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pause_no_leak_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "returned_2",
+            "evidence": "physics"
+          }
+        ],
+        "BM20-E01": [
+          {
+            "trial": "low",
+            "check": "initial_no_leak",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "count_conservation",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "no_lost_ball",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "no_wall_crossing",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "receive_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "returned_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "receive_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "returned_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "load_three_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "receive_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "release_no_extra_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "pause_no_leak_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "returned_2",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 38,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": false,
+      "variant_key": "{\"choices\": {\"cycle_mode\": \"release_then_refill\"}, \"template_variant\": \"release_then_refill\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 76,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416931.6524925,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM20.meta.json"
+  }
+}

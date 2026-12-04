@@ -1,0 +1,1951 @@
+{
+  "family_id": "BM56",
+  "description": "Full-travel ratchet crimping tool: loaded half-travel holding, release at the end, natural reopening and repetition",
+  "source_task_ids": [
+    "BM56-F01",
+    "BM56-F03",
+    "BM56-F08"
+  ],
+  "source_requirement": {
+    "family_id": "BM56",
+    "machine": "BM56 Full-travel ratchet crimping tool",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM56-F01: make the crimping head bear the specified resistance, then squeeze the handle. Check that the pressing distance and the clamping force meet the requirement; after pressing to the actual end of travel it should release automatically and open fully by itself, with the pawl re-engaged, ready for the next crimp.\nBM56-F03: release after pressing only halfway and check whether the tool is still held and cannot open early; after squeezing again it should be able to complete the remaining travel.\nBM56-F08: repeat the full loaded crimp continuously; check that every time it prevents backsliding midway and releases automatically at the end.",
+    "observations_text": "Operate the real handle; record the crimping head travel distance, the clamping force and the pawl state. This only tests the mechanism and does not mean the metal crimp forming or the electrical connection quality is acceptable.",
+    "source_task_ids": [
+      "BM56-F01",
+      "BM56-F03",
+      "BM56-F08"
+    ],
+    "user_overrides": []
+  },
+  "parameters": [
+    {
+      "name": "load_tolerance_n",
+      "description": "Allowed deviation of the measured value of the specified load; frozen by the load and measurement protocol",
+      "unit": "N",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Duration of one operation/observation phase; frozen per normal operation before the run",
+      "unit": "s",
+      "minimum": 0.01,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.01,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "half_handle_rad",
+      "description": "Normal handle angle that reaches about half travel",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.3,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "full_handle_rad",
+      "description": "Handle target for a full squeeze",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.6,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "load_n",
+      "description": "Specified reverse load on the crimping head",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 5,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "stroke_m",
+      "description": "Minimum travel of a full crimp",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "half_stroke_m",
+      "description": "Minimum pressing amount at half travel",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.004,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "force_min_n",
+      "description": "Minimum clamping force",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 5,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "backslide_m",
+      "description": "Allowed backsliding after release at half travel",
+      "unit": "m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.0002,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "open_tol_m",
+      "description": "Allowed error from the opening zero after natural reopening",
+      "unit": "m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.0002,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "cycles",
+      "description": "Number of loaded repeats, integer, at least 2",
+      "unit": "1",
+      "minimum": 2,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 2,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 2,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "handle_effort_limit",
+      "description": "Normal operation upper limit: real squeeze handle",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "handle_gain",
+      "description": "Position control gain: real squeeze handle",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "handle_damping",
+      "description": "Velocity damping: real squeeze handle",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "handle": {
+      "definition": "Real squeeze handle",
+      "preserved_source_definition": {
+        "name": "handle",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "modes": [
+          "position"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "Real squeeze handle",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 4,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "jaw_load": {
+      "definition": "Real test load on the crimping head opposite to the pressing direction",
+      "preserved_source_definition": {
+        "name": "jaw_load",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "modes": [
+          "effort"
+        ],
+        "coordinate_unit": "m",
+        "effort_unit": "N",
+        "definition": "Real test load on the crimping head opposite to the pressing direction",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 2,
+              "mode": "effort"
+            },
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 5,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "load_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "jaw.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Pressing amount of the crimping head relative to the frame, fully open is 0",
+      "preserved_source_definition": {
+        "name": "jaw.position_m",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "m",
+        "physical_definition": "Pressing amount of the crimping head relative to the frame, fully open is 0",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_travel_0",
+            "description": "First reach a nonzero half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_not_full_0",
+            "description": "The holding test takes place before the actual end of travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "hold_0",
+            "description": "Still held after release at half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "full_travel_0",
+            "description": "Keep squeezing to reach the full travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "reopen_0",
+            "description": "Opens fully by itself after the squeeze is removed"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_travel_1",
+            "description": "First reach a nonzero half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_not_full_1",
+            "description": "The holding test takes place before the actual end of travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "hold_1",
+            "description": "Still held after release at half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "full_travel_1",
+            "description": "Keep squeezing to reach the full travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "reopen_1",
+            "description": "Opens fully by itself after the squeeze is removed"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "guard.engaged": {
+      "unit": "1",
+      "unit_basis": "preserved_named_signal_metadata",
+      "definition": "Actual contact/engagement state of the pawl, 0 disengaged, 1 engaged",
+      "preserved_source_definition": {
+        "name": "guard.engaged",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "1",
+        "physical_definition": "Actual contact/engagement state of the pawl, 0 disengaged, 1 engaged",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "guard_hold_0",
+            "description": "The pawl stays engaged throughout half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "rearm_0",
+            "description": "Pawl returns to its seat"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "guard_hold_1",
+            "description": "The pawl stays engaged throughout half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "rearm_1",
+            "description": "Pawl returns to its seat"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "jaw.force_n": {
+      "unit": "N",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Clamping force of the specified contact pair between the crimping head and the specimen",
+      "preserved_source_definition": {
+        "name": "jaw.force_n",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "N",
+        "physical_definition": "Clamping force of the specified contact pair between the crimping head and the specimen",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "force_0",
+            "description": "Actual clamping force meets the requirement"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "force_1",
+            "description": "Actual clamping force meets the requirement"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "jaw.load_n": {
+      "unit": "N",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Absolute value of the actual reverse load",
+      "preserved_source_definition": {
+        "name": "jaw.load_n",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "N",
+        "physical_definition": "Absolute value of the actual reverse load",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "load_0",
+            "description": "Verify the crimping load"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "load_1",
+            "description": "Verify the crimping load"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "clutch.released": {
+      "unit": "1",
+      "unit_basis": "preserved_named_signal_metadata",
+      "definition": "Automatic release state at the end of travel, 0 not released, 1 released",
+      "preserved_source_definition": {
+        "name": "clutch.released",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "1",
+        "physical_definition": "Automatic release state at the end of travel, 0 not released, 1 released",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "release_0",
+            "description": "Automatic release at the actual end of travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "release_1",
+            "description": "Automatic release at the actual end of travel"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 1,
+    "choice_parameters": [],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "capability_requests": [],
+  "diagnostic_protocol_path": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\diagnostic_protocols.json",
+  "revision_backup": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\revisions\\before_repair_20260914",
+  "native_binding": {
+    "path": "F:\\works\\cad-harness\\benchmark_templates\\bindings\\BM56_astra_source.py",
+    "state": "smoke_completed",
+    "duration_s": 0.01,
+    "steps": 10,
+    "independent_review": "pending",
+    "functional_pass": null,
+    "harness_certified": false,
+    "evidence": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\native_startup_evidence\\BM56_startup_01\\summary.json"
+  },
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM56.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "harness_certified",
+        "known_missing",
+        "physical_simulation",
+        "status",
+        "validation",
+        "variants"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM56",
+    "machine": "BM56 Full-travel ratchet crimping tool",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM56-F01: make the crimping head bear the specified resistance, then squeeze the handle. Check that the pressing distance and the clamping force meet the requirement; after pressing to the actual end of travel it should release automatically and open fully by itself, with the pawl re-engaged, ready for the next crimp.\nBM56-F03: release after pressing only halfway and check whether the tool is still held and cannot open early; after squeezing again it should be able to complete the remaining travel.\nBM56-F08: repeat the full loaded crimp continuously; check that every time it prevents backsliding midway and releases automatically at the end.",
+    "observations_text": "Operate the real handle; record the crimping head travel distance, the clamping force and the pawl state. This only tests the mechanism and does not mean the metal crimp forming or the electrical connection quality is acceptable.",
+    "source_task_ids": [
+      "BM56-F01",
+      "BM56-F03",
+      "BM56-F08"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM56/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM56-F01": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "full_travel_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "force_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "load_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "release_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "reopen_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "rearm_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "full_travel_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "force_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "load_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "release_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "reopen_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "rearm_1",
+        "evidence": "physics"
+      }
+    ],
+    "BM56-F03": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "half_travel_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "half_not_full_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "hold_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "guard_hold_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "half_travel_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "half_not_full_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "hold_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "guard_hold_1",
+        "evidence": "physics"
+      }
+    ],
+    "BM56-F08": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "half_travel_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "half_not_full_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "hold_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "full_travel_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "force_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "load_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "release_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "reopen_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "rearm_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "half_travel_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "half_not_full_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "hold_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "full_travel_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "force_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "load_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "release_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "reopen_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_repeated_press",
+        "check": "rearm_1",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {}, \"template_variant\": \"default\"}": {
+      "BM56-F01": [
+        {
+          "trial": "loaded_repeated_press",
+          "check": "full_travel_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "force_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "load_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "release_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "reopen_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "rearm_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "full_travel_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "force_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "load_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "release_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "reopen_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "rearm_1",
+          "evidence": "physics"
+        }
+      ],
+      "BM56-F03": [
+        {
+          "trial": "loaded_repeated_press",
+          "check": "half_travel_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "half_not_full_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "hold_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "guard_hold_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "half_travel_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "half_not_full_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "hold_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "guard_hold_1",
+          "evidence": "physics"
+        }
+      ],
+      "BM56-F08": [
+        {
+          "trial": "loaded_repeated_press",
+          "check": "half_travel_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "half_not_full_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "hold_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "full_travel_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "force_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "load_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "release_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "reopen_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "rearm_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "half_travel_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "half_not_full_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "hold_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "full_travel_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "force_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "load_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "release_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "reopen_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_repeated_press",
+          "check": "rearm_1",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "default",
+      "choices": {},
+      "candidate_choices": {},
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM56_astra_source.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_startup_only_not_frozen"
+      },
+      "protocol_values_used": {
+        "load_tolerance_n": 0.01,
+        "phase_s": 1.0,
+        "half_handle_rad": -0.255,
+        "full_handle_rad": -0.6,
+        "load_n": 5.0,
+        "stroke_m": 0.0096,
+        "half_stroke_m": 0.0035,
+        "force_min_n": 800.0,
+        "backslide_m": 0.00025,
+        "open_tol_m": 0.0006,
+        "cycles": 2,
+        "handle_effort_limit": 14.0,
+        "handle_gain": 4000.0,
+        "handle_damping": 8.0
+      },
+      "source_task_ids": [
+        "BM56-F01",
+        "BM56-F03",
+        "BM56-F08"
+      ],
+      "required_signals": [],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "loaded_repeated_press",
+          "description": "",
+          "duration_s": 8.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "handle",
+              "start_s": 0.0,
+              "end_s": 1.0,
+              "mode": "position",
+              "value": -0.255,
+              "max_effort": 14.0,
+              "gain": 4000.0,
+              "damping": 8.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 2.0,
+              "end_s": 3.0,
+              "mode": "position",
+              "value": -0.6,
+              "max_effort": 14.0,
+              "gain": 4000.0,
+              "damping": 8.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "jaw_load",
+              "start_s": 0.0,
+              "end_s": 3.0,
+              "mode": "effort",
+              "value": -5.0,
+              "max_effort": 5.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "position",
+              "value": -0.255,
+              "max_effort": 14.0,
+              "gain": 4000.0,
+              "damping": 8.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 6.0,
+              "end_s": 7.0,
+              "mode": "position",
+              "value": -0.6,
+              "max_effort": 14.0,
+              "gain": 4000.0,
+              "damping": 8.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "jaw_load",
+              "start_s": 4.0,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": -5.0,
+              "max_effort": 5.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "half_travel_0",
+              "task_ids": [
+                "BM56-F03",
+                "BM56-F08"
+              ],
+              "expression": "last(window(signal('jaw.position_m'), 0.0, 1.0)) >= 0.0035",
+              "description": "First reach a nonzero half travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "half_not_full_0",
+              "task_ids": [
+                "BM56-F03",
+                "BM56-F08"
+              ],
+              "expression": "last(window(signal('jaw.position_m'), 0.0, 1.0)) < 0.0096",
+              "description": "The holding test takes place before the actual end of travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "hold_0",
+              "task_ids": [
+                "BM56-F03",
+                "BM56-F08"
+              ],
+              "expression": "max(first(window(signal('jaw.position_m'), 1.0, 2.0)) - window(signal('jaw.position_m'), 1.0, 2.0)) <= 0.00025",
+              "description": "Still held after release at half travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "guard_hold_0",
+              "task_ids": [
+                "BM56-F03"
+              ],
+              "expression": "min(window(signal('guard.engaged'), 1.0, 2.0)) >= 1",
+              "description": "The pawl stays engaged throughout half travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "full_travel_0",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "max(window(signal('jaw.position_m'), 2.0, 3.0)) >= 0.0096",
+              "description": "Keep squeezing to reach the full travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "force_0",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "max(window(signal('jaw.force_n'), 2.0, 3.0)) >= 800.0",
+              "description": "Actual clamping force meets the requirement",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_0",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "mean(window(signal('jaw.load_n'), 0.0, 3.0)) >= 4.99",
+              "description": "Verify the crimping load",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_0",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "max(window(signal('clutch.released'), 2.0, 4.0)) >= 1",
+              "description": "Automatic release at the actual end of travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "reopen_0",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "abs(last(window(signal('jaw.position_m'), 3.0, 4.0))) <= 0.0006",
+              "description": "Opens fully by itself after the squeeze is removed",
+              "evidence": "physics"
+            },
+            {
+              "id": "rearm_0",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "last(window(signal('guard.engaged'), 3.0, 4.0)) >= 1",
+              "description": "Pawl returns to its seat",
+              "evidence": "physics"
+            },
+            {
+              "id": "half_travel_1",
+              "task_ids": [
+                "BM56-F03",
+                "BM56-F08"
+              ],
+              "expression": "last(window(signal('jaw.position_m'), 4.0, 5.0)) >= 0.0035",
+              "description": "First reach a nonzero half travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "half_not_full_1",
+              "task_ids": [
+                "BM56-F03",
+                "BM56-F08"
+              ],
+              "expression": "last(window(signal('jaw.position_m'), 4.0, 5.0)) < 0.0096",
+              "description": "The holding test takes place before the actual end of travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "hold_1",
+              "task_ids": [
+                "BM56-F03",
+                "BM56-F08"
+              ],
+              "expression": "max(first(window(signal('jaw.position_m'), 5.0, 6.0)) - window(signal('jaw.position_m'), 5.0, 6.0)) <= 0.00025",
+              "description": "Still held after release at half travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "guard_hold_1",
+              "task_ids": [
+                "BM56-F03"
+              ],
+              "expression": "min(window(signal('guard.engaged'), 5.0, 6.0)) >= 1",
+              "description": "The pawl stays engaged throughout half travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "full_travel_1",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "max(window(signal('jaw.position_m'), 6.0, 7.0)) >= 0.0096",
+              "description": "Keep squeezing to reach the full travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "force_1",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "max(window(signal('jaw.force_n'), 6.0, 7.0)) >= 800.0",
+              "description": "Actual clamping force meets the requirement",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_1",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "mean(window(signal('jaw.load_n'), 4.0, 7.0)) >= 4.99",
+              "description": "Verify the crimping load",
+              "evidence": "physics"
+            },
+            {
+              "id": "release_1",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "max(window(signal('clutch.released'), 6.0, 8.0)) >= 1",
+              "description": "Automatic release at the actual end of travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "reopen_1",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "abs(last(window(signal('jaw.position_m'), 7.0, 8.0))) <= 0.0006",
+              "description": "Opens fully by itself after the squeeze is removed",
+              "evidence": "physics"
+            },
+            {
+              "id": "rearm_1",
+              "task_ids": [
+                "BM56-F01",
+                "BM56-F08"
+              ],
+              "expression": "last(window(signal('guard.engaged'), 7.0, 8.0)) >= 1",
+              "description": "Pawl returns to its seat",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "handle": {
+          "operations": [
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 4,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ]
+        },
+        "jaw_load": {
+          "operations": [
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 2,
+              "mode": "effort"
+            },
+            {
+              "trial": "loaded_repeated_press",
+              "action_index": 5,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "load_n"
+          ]
+        }
+      },
+      "signal_uses": {
+        "jaw.position_m": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_travel_0",
+            "description": "First reach a nonzero half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_not_full_0",
+            "description": "The holding test takes place before the actual end of travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "hold_0",
+            "description": "Still held after release at half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "full_travel_0",
+            "description": "Keep squeezing to reach the full travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "reopen_0",
+            "description": "Opens fully by itself after the squeeze is removed"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_travel_1",
+            "description": "First reach a nonzero half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_not_full_1",
+            "description": "The holding test takes place before the actual end of travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "hold_1",
+            "description": "Still held after release at half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "full_travel_1",
+            "description": "Keep squeezing to reach the full travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "reopen_1",
+            "description": "Opens fully by itself after the squeeze is removed"
+          }
+        ],
+        "guard.engaged": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "guard_hold_0",
+            "description": "The pawl stays engaged throughout half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "rearm_0",
+            "description": "Pawl returns to its seat"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "guard_hold_1",
+            "description": "The pawl stays engaged throughout half travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "rearm_1",
+            "description": "Pawl returns to its seat"
+          }
+        ],
+        "jaw.force_n": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "force_0",
+            "description": "Actual clamping force meets the requirement"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "force_1",
+            "description": "Actual clamping force meets the requirement"
+          }
+        ],
+        "jaw.load_n": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "load_0",
+            "description": "Verify the crimping load"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "load_1",
+            "description": "Verify the crimping load"
+          }
+        ],
+        "clutch.released": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "release_0",
+            "description": "Automatic release at the actual end of travel"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "release_1",
+            "description": "Automatic release at the actual end of travel"
+          }
+        ]
+      },
+      "coverage": {
+        "BM56-F01": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "full_travel_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "force_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "load_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "release_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "reopen_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "rearm_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "full_travel_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "force_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "load_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "release_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "reopen_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "rearm_1",
+            "evidence": "physics"
+          }
+        ],
+        "BM56-F03": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_travel_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_not_full_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "hold_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "guard_hold_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_travel_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_not_full_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "hold_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "guard_hold_1",
+            "evidence": "physics"
+          }
+        ],
+        "BM56-F08": [
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_travel_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_not_full_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "hold_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "full_travel_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "force_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "load_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "release_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "reopen_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "rearm_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_travel_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "half_not_full_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "hold_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "full_travel_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "force_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "load_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "release_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "reopen_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_repeated_press",
+            "check": "rearm_1",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 20,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 1,
+    "physics_expressions_evaluated": 20,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416932.2282963,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM56.meta.json"
+  }
+}

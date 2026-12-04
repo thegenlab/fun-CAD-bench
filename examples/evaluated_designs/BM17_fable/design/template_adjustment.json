@@ -1,0 +1,22 @@
+{
+  "schema_version": "bm17_template_adjustment_v1",
+  "family": "BM17",
+  "parameters": {
+    "nominal_stroke_m": 0.04,
+    "stroke_m": 0.039,
+    "return_tol_m": 0.001,
+    "endpoint_neighborhood_m": 0.004,
+    "cycle_s": 1.0,
+    "startup_s": 1.0,
+    "stall_speed_m_s": 0.004,
+    "stall_limit_s": 0.2,
+    "drive_torque_nm": 2.0,
+    "loaded_drive_torque_nm": 4.0,
+    "speed_gain": 4.0,
+    "damping": 0.05,
+    "load_mode": "constant_force",
+    "resistance_n": 30.0,
+    "retention_limit_m": 0.001
+  },
+  "reason": "Constructor's target parameter set for this design (initial values, not a relaxation of an earlier binding). Geometry-derived: crank radius 20 mm and rod length 80 mm (model.py CRANK_R, ROD_L) give a 40.0 mm nominal stroke; the piston must travel at least 39 mm per leg and return within 1 mm, which the ideal crank-slider satisfies with ~1e-6 m repeatability in development runs (measured span 0.04000 m). The 4 mm endpoint neighbourhood excludes only the dead-centre reversals (piston speed falls below the 0.004 m/s stall threshold, 10% of the 0.04 m/s mean stroke speed, only within ~0.01 mm of each dead centre). Normal operation: 60 rpm (cycle_s = 1.0 s) hand/motor crank speed; the flywheel (I_zz = 5.0e-3 kg m^2 from the source STEP) brings the crank to speed in about 20 ms, so a 1.0 s startup window is ample. Controller: speed_gain 4.0 N m s/rad with damping 0.05 gives gain*dt/I = 0.8 < 2 at the 1 ms template step (stable explicit control) and <2% speed droop under load; drive torque limits 2.0 N m unloaded and 4.0 N m loaded exceed the 0.6 N m peak crank torque of the 30 N load (F*R = 30 N x 0.02 m) with margin for inertia and gravity. Load: constant_force mode, -30 N on the piston along world -X (toward the crank), i.e. a discharge-side pressure of ~42 kPa on the 7.07 cm^2 piston face resisting the delivery stroke toward the head; the return (suction) stroke is assisted, as the template permits for this mode. Retention limit 1 mm: all bearings have 0.3 mm radial clearance, so a 1 mm separation would mean a real loss of connection. Development tests unloaded_cycles and loaded_cycles in scene.json use these numbers and passed the Slim native physics (3 full cycles each, zero contacts, all four connections active)."
+}

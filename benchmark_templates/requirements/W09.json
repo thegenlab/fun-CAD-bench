@@ -1,0 +1,14 @@
+{
+  "family_id": "W09",
+  "machine": "W09 Baby stroller",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "W09-F01: put on the specified load, push the stroller forward and steer it; check whether the wheels work normally, whether the seat cabin and the frame can bear the load, and whether the cargo area is stable.\nW09-F05: operate the brake and check whether the wheels or the whole stroller can be held; after the brake is released it should resume rolling.\nW09-F07: if there is a folding function, unlock, fold and unfold again in the normal way, and check whether it can lock properly again after unfolding.",
+  "observations_text": "Operate the push handle, the steering, the brake and the folding part; record the body position/tilt, the wheel rotation, the load, and how far it still moved after braking.",
+  "source_task_ids": [
+    "W09-F01",
+    "W09-F05",
+    "W09-F07"
+  ],
+  "user_overrides": []
+}

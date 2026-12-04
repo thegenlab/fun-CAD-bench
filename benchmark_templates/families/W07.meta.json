@@ -1,0 +1,3369 @@
+{
+  "family_id": "W07",
+  "description": "Reverse-lockable releasable reduction winch: loaded winding, release and reverse torque, controlled rope payout and re-engagement",
+  "source_task_ids": [
+    "W07-F01",
+    "W07-F04",
+    "W07-F06"
+  ],
+  "source_requirement": {
+    "family_id": "W07",
+    "machine": "W07 Reverse-lock and releasable reduction winch",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "W07-F01: crank the handle under the specified load to wind in the rope; check whether the load can be lifted, and whether the reduction ratio, speed and torque relations between the input and the drum meet the requirements.\nW07-F04: stop cranking, then apply a reverse-rotating force to the drum; check whether the load is held and the rope does not pay out by itself.\nW07-F06: release the reverse lock in the normal way so the rope pays out in a controlled manner; after re-engagement, check whether it can lock against reversal and wind in again.",
+    "observations_text": "Operate the handle and the release part; record how much the handle/drum turned, how far the load moved, whether it slips down after stopping, and whether the release and re-locking succeed.",
+    "source_task_ids": [
+      "W07-F01",
+      "W07-F04",
+      "W07-F06"
+    ],
+    "user_overrides": []
+  },
+  "parameters": [
+    {
+      "name": "load_mode",
+      "description": "Real mass gravity or another specified external force load; applying gravity twice is forbidden",
+      "unit": "1",
+      "type": "enum",
+      "choices": [
+        "gravity_mass",
+        "external_force"
+      ],
+      "default": "external_force",
+      "owner": "protocol",
+      "minimum": null,
+      "maximum": null,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "load_tolerance_n",
+      "description": "Allowed deviation of the measured value of the specified load; frozen by the load and measurement protocol",
+      "unit": "N",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Duration of one operation/observation phase; frozen per normal operation before the run",
+      "unit": "s",
+      "minimum": 0.01,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.01,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "handle_turn_rad",
+      "description": "Target rotation angle of the normal rope-winding handle",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 6,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "release_open_rad",
+      "description": "Normal angle of the part that releases the reverse lock",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.5,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "release_closed_rad",
+      "description": "Re-engagement angle of the reverse lock",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "load_n",
+      "description": "Load gravity or an equivalent downward force",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 5,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "reverse_nm",
+      "description": "Reverse torque applied to the drum when cranking stops",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "lift_min_m",
+      "description": "Minimum lift for the first and the re-winding",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "hold_tol_m",
+      "description": "Allowed load slip/rope payout while the reverse lock holds",
+      "unit": "m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.0002,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "payout_min_m",
+      "description": "Minimum descent in the controlled rope payout",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.005,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "payout_speed_max_m_s",
+      "description": "Upper bound of the rope payout speed",
+      "unit": "m/s",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.1,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "ratio",
+      "description": "Design reduction ratio of input rotation angle to drum rotation angle",
+      "unit": "1",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "ratio_tol_rad",
+      "description": "Tolerance of the difference between the input angle and the reduction ratio times the drum angle",
+      "unit": "rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.1,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "speed_ratio_tol_rad_s",
+      "description": "Tolerance of the difference between the input speed and the reduction ratio times the drum speed",
+      "unit": "rad/s",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.1,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "torque_gain_min",
+      "description": "Lowest relation of loaded steady-state drum torque to handle torque",
+      "unit": "1",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 5,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "torque_gain_max",
+      "description": "Highest relation of loaded steady-state drum torque to handle torque",
+      "unit": "1",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 12,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "handle_effort_limit",
+      "description": "Normal operation upper limit: real crank",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "handle_gain",
+      "description": "Position control gain: real crank",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "handle_damping",
+      "description": "Velocity damping: real crank",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "release_effort_limit",
+      "description": "Normal operation upper limit: normal reverse-lock release operation",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "release_gain",
+      "description": "Position control gain: normal reverse-lock release operation",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    },
+    {
+      "name": "release_damping",
+      "description": "Velocity damping: normal reverse-lock release operation",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "handle": {
+      "definition": "Real crank",
+      "preserved_source_definition": {
+        "name": "handle",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "modes": [
+          "position"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "Real crank",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 7,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "drum_reverse": {
+      "definition": "External reverse torque acting on the drum when the crank is stopped",
+      "preserved_source_definition": {
+        "name": "drum_reverse",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "modes": [
+          "effort"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "External reverse torque acting on the drum when the crank is stopped",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 5,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 7,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "reverse_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 2,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 6,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 8,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "reverse_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "release": {
+      "definition": "Normal reverse-lock release operation",
+      "preserved_source_definition": {
+        "name": "release",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "modes": [
+          "position"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "Normal reverse-lock release operation",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 4,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "release_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 5,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "release_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "load": {
+      "definition": "Downward external force of the load lifted by the winch",
+      "preserved_source_definition": {
+        "name": "load",
+        "required": true,
+        "variants": [
+          "external_force"
+        ],
+        "modes": [
+          "effort"
+        ],
+        "coordinate_unit": "m",
+        "effort_unit": "N",
+        "definition": "Downward external force of the load lifted by the winch",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application.",
+        "required_when": "load_mode == 'external_force'"
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 0,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "load_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "load.force_n": {
+      "unit": "N",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Absolute value of the actual downward force of the load",
+      "preserved_source_definition": {
+        "name": "load.force_n",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "N",
+        "physical_definition": "Absolute value of the actual downward force of the load",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "load",
+            "description": "Real loaded lifting"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "load",
+            "description": "Real loaded lifting"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "handle.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Continuous rotation angle of the input handle",
+      "preserved_source_definition": {
+        "name": "handle.angle_rad",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "rad",
+        "physical_definition": "Continuous rotation angle of the input handle",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "description": "Real reduction relation between the input and the drum"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "description": "Real reduction relation between the input and the drum"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "drum.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual continuous rotation angle of the drum, winding in is positive",
+      "preserved_source_definition": {
+        "name": "drum.angle_rad",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "rad",
+        "physical_definition": "Actual continuous rotation angle of the drum, winding in is positive",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "description": "Real reduction relation between the input and the drum"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "description": "Real reduction relation between the input and the drum"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "drum.speed_rad_s": {
+      "unit": "rad/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual speed of the drum",
+      "preserved_source_definition": {
+        "name": "drum.speed_rad_s",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "rad/s",
+        "physical_definition": "Actual speed of the drum",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "description": "Actual speed relation"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "description": "Actual speed relation"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "handle.speed_rad_s": {
+      "unit": "rad/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual speed of the input handle",
+      "preserved_source_definition": {
+        "name": "handle.speed_rad_s",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "rad/s",
+        "physical_definition": "Actual speed of the input handle",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "description": "Actual speed relation"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "description": "Actual speed relation"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "drum.torque_nm": {
+      "unit": "N m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real output torque the drum transmits to the rope",
+      "preserved_source_definition": {
+        "name": "drum.torque_nm",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "N m",
+        "physical_definition": "Real output torque the drum transmits to the rope",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "description": "Actual output torque meets the lower bound of reduction torque amplification"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "description": "Actual output torque meets the protocol upper bound"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "description": "Actual output torque meets the lower bound of reduction torque amplification"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "description": "Actual output torque meets the protocol upper bound"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "handle.torque_nm": {
+      "unit": "N m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real input torque transmitted to the handle",
+      "preserved_source_definition": {
+        "name": "handle.torque_nm",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "N m",
+        "physical_definition": "Real input torque transmitted to the handle",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "description": "Actual output torque meets the lower bound of reduction torque amplification"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "description": "Actual output torque meets the protocol upper bound"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "description": "Actual output torque meets the lower bound of reduction torque amplification"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "description": "Actual output torque meets the protocol upper bound"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "pawl.engaged": {
+      "unit": "1",
+      "unit_basis": "preserved_named_signal_metadata",
+      "definition": "The source reverse-lock part is actually engaged 0/1",
+      "preserved_source_definition": {
+        "name": "pawl.engaged",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "1",
+        "physical_definition": "The source reverse-lock part is actually engaged 0/1",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "released",
+            "description": "The reverse lock is actually released by normal operation"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_0",
+            "description": "The reverse lock engages through the source mechanism"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_1",
+            "description": "The reverse lock engages through the source mechanism"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_2",
+            "description": "The reverse lock engages through the source mechanism"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "released",
+            "description": "The reverse lock is actually released by normal operation"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_0",
+            "description": "The reverse lock engages through the source mechanism"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_1",
+            "description": "The reverse lock engages through the source mechanism"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_2",
+            "description": "The reverse lock engages through the source mechanism"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "load.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Load position along the vertical upward direction",
+      "preserved_source_definition": {
+        "name": "load.position_m",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "m",
+        "physical_definition": "Load position along the vertical upward direction",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "description": "The load descends in a controlled manner after release"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_0",
+            "description": "Winds in again after the first lift or after re-engagement"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_1",
+            "description": "Winds in again after the first lift or after re-engagement"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_0",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_1",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_2",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "description": "The load descends in a controlled manner after release"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_0",
+            "description": "Winds in again after the first lift or after re-engagement"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_1",
+            "description": "Winds in again after the first lift or after re-engagement"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_0",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_1",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_2",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "load.speed_m_s": {
+      "unit": "m/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual upward speed of the load",
+      "preserved_source_definition": {
+        "name": "load.speed_m_s",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "m/s",
+        "physical_definition": "Actual upward speed of the load",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_speed",
+            "description": "The rope payout speed is controlled"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_speed",
+            "description": "The rope payout speed is controlled"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "rope.payout_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual rope payout length, payout is positive",
+      "preserved_source_definition": {
+        "name": "rope.payout_m",
+        "required": true,
+        "variants": [
+          "external_force",
+          "gravity_mass"
+        ],
+        "unit": "m",
+        "physical_definition": "Actual rope payout length, payout is positive",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_0",
+            "description": "The rope does not pay out by itself"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_1",
+            "description": "The rope does not pay out by itself"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_2",
+            "description": "The rope does not pay out by itself"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_0",
+            "description": "The rope does not pay out by itself"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_1",
+            "description": "The rope does not pay out by itself"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_2",
+            "description": "The rope does not pay out by itself"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 2,
+    "choice_parameters": [
+      "load_mode"
+    ],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "capability_requests": [],
+  "diagnostic_protocol_path": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\diagnostic_protocols.json",
+  "revision_backup": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\revisions\\before_repair_20260914",
+  "load_mode_review": {
+    "gravity_mass": "The gravity of the native counterweight mass is always present; no load Action is applied, and load.force_n reads the actual mass and system gravity or an explicit tension",
+    "external_force": "Keep the original load Action; all functional criteria are unchanged",
+    "authorization": "main_agent explicit instruction",
+    "backup": ".runtime_runs\\benchmark_template_full_20260914\\group3_independent_review\\W07_before_mass_mode"
+  },
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/W07.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "harness_certified",
+        "known_missing",
+        "physical_simulation",
+        "status",
+        "validation",
+        "variants"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "W07",
+    "machine": "W07 Reverse-lock and releasable reduction winch",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "W07-F01: crank the handle under the specified load to wind in the rope; check whether the load can be lifted, and whether the reduction ratio, speed and torque relations between the input and the drum meet the requirements.\nW07-F04: stop cranking, then apply a reverse-rotating force to the drum; check whether the load is held and the rope does not pay out by itself.\nW07-F06: release the reverse lock in the normal way so the rope pays out in a controlled manner; after re-engagement, check whether it can lock against reversal and wind in again.",
+    "observations_text": "Operate the handle and the release part; record how much the handle/drum turned, how far the load moved, whether it slips down after stopping, and whether the release and re-locking succeed.",
+    "source_task_ids": [
+      "W07-F01",
+      "W07-F04",
+      "W07-F06"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/W07/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "W07-F06": [
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "released",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "payout",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "payout_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "lift_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "hold_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "rope_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "pawl_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "hold_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "rope_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "pawl_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "released",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "payout",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "payout_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "lift_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "hold_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "rope_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "pawl_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "hold_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "rope_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "pawl_2",
+        "evidence": "physics"
+      }
+    ],
+    "W07-F04": [
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "hold_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "rope_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "pawl_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "hold_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "rope_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "pawl_0",
+        "evidence": "physics"
+      }
+    ],
+    "W07-F01": [
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "angle_ratio",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "speed_ratio",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "torque_lower",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "torque_upper",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "lift_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "angle_ratio",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "speed_ratio",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "torque_lower",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "torque_upper",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "lift_0",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}": {
+      "W07-F01": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "angle_ratio",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "speed_ratio",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "torque_lower",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "torque_upper",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "lift_0",
+          "evidence": "physics"
+        }
+      ],
+      "W07-F04": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "hold_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "rope_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "pawl_0",
+          "evidence": "physics"
+        }
+      ],
+      "W07-F06": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "released",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "payout",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "payout_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "lift_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "hold_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "rope_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "pawl_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "hold_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "rope_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "pawl_2",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}": {
+      "W07-F01": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "angle_ratio",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "speed_ratio",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "torque_lower",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "torque_upper",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "lift_0",
+          "evidence": "physics"
+        }
+      ],
+      "W07-F04": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "hold_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "rope_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "pawl_0",
+          "evidence": "physics"
+        }
+      ],
+      "W07-F06": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "released",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "payout",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "payout_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "lift_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "hold_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "rope_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "pawl_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "hold_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "rope_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "pawl_2",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "gravity_mass",
+      "choices": {
+        "load_mode": "gravity_mass"
+      },
+      "candidate_choices": {
+        "load_mode": "gravity_mass"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/W07_reference.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "new_reference_nominal_startup_not_frozen_acceptance"
+      },
+      "protocol_values_used": {
+        "load_mode": "gravity_mass",
+        "load_tolerance_n": 0.01,
+        "phase_s": 1.0,
+        "handle_turn_rad": 6.28,
+        "release_open_rad": 0.5,
+        "release_closed_rad": 0.0,
+        "load_n": 9.81,
+        "reverse_nm": 0.1,
+        "lift_min_m": 0.015,
+        "hold_tol_m": 0.001,
+        "payout_min_m": 0.01,
+        "payout_speed_max_m_s": 0.1,
+        "ratio": 4.0,
+        "ratio_tol_rad": 0.03,
+        "speed_ratio_tol_rad_s": 0.05,
+        "torque_gain_min": 3.8,
+        "torque_gain_max": 4.2,
+        "handle_effort_limit": 0.3,
+        "handle_gain": 0.1,
+        "handle_damping": 0.002,
+        "release_effort_limit": 0.2,
+        "release_gain": 0.3,
+        "release_damping": 0.01
+      },
+      "source_task_ids": [
+        "W07-F01",
+        "W07-F04",
+        "W07-F06"
+      ],
+      "required_signals": [],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "wind_hold_release_reengage",
+          "description": "",
+          "duration_s": 7.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "handle",
+              "start_s": 0,
+              "end_s": 1.0,
+              "mode": "position",
+              "value": 6.28,
+              "max_effort": 0.3,
+              "gain": 0.1,
+              "damping": 0.002,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "drum_reverse",
+              "start_s": 1.0,
+              "end_s": 2.0,
+              "mode": "effort",
+              "value": -0.1,
+              "max_effort": 0.1,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "release",
+              "start_s": 2.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0.5,
+              "max_effort": 0.2,
+              "gain": 0.3,
+              "damping": 0.01,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 2.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 0.3,
+              "gain": 0.1,
+              "damping": 0.002,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "release",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.2,
+              "gain": 0.3,
+              "damping": 0.01,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "drum_reverse",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "effort",
+              "value": -0.1,
+              "max_effort": 0.1,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 6.28,
+              "max_effort": 0.3,
+              "gain": 0.1,
+              "damping": 0.002,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "drum_reverse",
+              "start_s": 6.0,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": -0.1,
+              "max_effort": 0.1,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "load",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "mean(window(signal('load.force_n'), 0, 1.0)) >= 9.8",
+              "description": "Real loaded lifting",
+              "evidence": "physics"
+            },
+            {
+              "id": "angle_ratio",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "abs(last(window(signal('handle.angle_rad'), 0, 1.0)) - first(window(signal('handle.angle_rad'), 0, 1.0)) - 4.0 * (last(window(signal('drum.angle_rad'), 0, 1.0)) - first(window(signal('drum.angle_rad'), 0, 1.0)))) <= 0.03",
+              "description": "Real reduction relation between the input and the drum",
+              "evidence": "physics"
+            },
+            {
+              "id": "speed_ratio",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "rms(window(signal('handle.speed_rad_s'), 0, 1.0) - 4.0 * window(signal('drum.speed_rad_s'), 0, 1.0)) <= 0.05",
+              "description": "Actual speed relation",
+              "evidence": "physics"
+            },
+            {
+              "id": "torque_lower",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "mean(abs(window(signal('drum.torque_nm'), 0.25, 0.75))) >= 3.8 * mean(abs(window(signal('handle.torque_nm'), 0.25, 0.75)))",
+              "description": "Actual output torque meets the lower bound of reduction torque amplification",
+              "evidence": "physics"
+            },
+            {
+              "id": "torque_upper",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "mean(abs(window(signal('drum.torque_nm'), 0.25, 0.75))) <= 4.2 * mean(abs(window(signal('handle.torque_nm'), 0.25, 0.75)))",
+              "description": "Actual output torque meets the protocol upper bound",
+              "evidence": "physics"
+            },
+            {
+              "id": "released",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "last(window(signal('pawl.engaged'), 2.0, 3.0)) <= 0",
+              "description": "The reverse lock is actually released by normal operation",
+              "evidence": "physics"
+            },
+            {
+              "id": "payout",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "first(window(signal('load.position_m'), 2.0, 4.0)) - last(window(signal('load.position_m'), 2.0, 4.0)) >= 0.01",
+              "description": "The load descends in a controlled manner after release",
+              "evidence": "physics"
+            },
+            {
+              "id": "payout_speed",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(abs(window(signal('load.speed_m_s'), 2.0, 4.0))) <= 0.1",
+              "description": "The rope payout speed is controlled",
+              "evidence": "physics"
+            },
+            {
+              "id": "lift_0",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "last(window(signal('load.position_m'), 0, 1.0)) - first(window(signal('load.position_m'), 0, 1.0)) >= 0.015",
+              "description": "Winds in again after the first lift or after re-engagement",
+              "evidence": "physics"
+            },
+            {
+              "id": "lift_1",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "last(window(signal('load.position_m'), 5.0, 6.0)) - first(window(signal('load.position_m'), 5.0, 6.0)) >= 0.015",
+              "description": "Winds in again after the first lift or after re-engagement",
+              "evidence": "physics"
+            },
+            {
+              "id": "hold_0",
+              "task_ids": [
+                "W07-F04"
+              ],
+              "expression": "max(first(window(signal('load.position_m'), 1.0, 2.0)) - window(signal('load.position_m'), 1.0, 2.0)) <= 0.001",
+              "description": "With no crank input the load does not slip down under the reverse force",
+              "evidence": "physics"
+            },
+            {
+              "id": "rope_0",
+              "task_ids": [
+                "W07-F04"
+              ],
+              "expression": "max(window(signal('rope.payout_m'), 1.0, 2.0) - first(window(signal('rope.payout_m'), 1.0, 2.0))) <= 0.001",
+              "description": "The rope does not pay out by itself",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_0",
+              "task_ids": [
+                "W07-F04"
+              ],
+              "expression": "min(window(signal('pawl.engaged'), 1.0, 2.0)) >= 1",
+              "description": "The reverse lock engages through the source mechanism",
+              "evidence": "physics"
+            },
+            {
+              "id": "hold_1",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(first(window(signal('load.position_m'), 4.25, 5.0)) - window(signal('load.position_m'), 4.25, 5.0)) <= 0.001",
+              "description": "With no crank input the load does not slip down under the reverse force",
+              "evidence": "physics"
+            },
+            {
+              "id": "rope_1",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(window(signal('rope.payout_m'), 4.25, 5.0) - first(window(signal('rope.payout_m'), 4.25, 5.0))) <= 0.001",
+              "description": "The rope does not pay out by itself",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_1",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "min(window(signal('pawl.engaged'), 4.25, 5.0)) >= 1",
+              "description": "The reverse lock engages through the source mechanism",
+              "evidence": "physics"
+            },
+            {
+              "id": "hold_2",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(first(window(signal('load.position_m'), 6.0, 7.0)) - window(signal('load.position_m'), 6.0, 7.0)) <= 0.001",
+              "description": "With no crank input the load does not slip down under the reverse force",
+              "evidence": "physics"
+            },
+            {
+              "id": "rope_2",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(window(signal('rope.payout_m'), 6.0, 7.0) - first(window(signal('rope.payout_m'), 6.0, 7.0))) <= 0.001",
+              "description": "The rope does not pay out by itself",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_2",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "min(window(signal('pawl.engaged'), 6.0, 7.0)) >= 1",
+              "description": "The reverse lock engages through the source mechanism",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "handle": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ]
+        },
+        "drum_reverse": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 5,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 7,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "reverse_nm"
+          ]
+        },
+        "release": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 4,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "release_effort_limit"
+          ]
+        }
+      },
+      "signal_uses": {
+        "load.force_n": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "load",
+            "description": "Real loaded lifting"
+          }
+        ],
+        "handle.angle_rad": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "description": "Real reduction relation between the input and the drum"
+          }
+        ],
+        "drum.angle_rad": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "description": "Real reduction relation between the input and the drum"
+          }
+        ],
+        "drum.speed_rad_s": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "description": "Actual speed relation"
+          }
+        ],
+        "handle.speed_rad_s": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "description": "Actual speed relation"
+          }
+        ],
+        "drum.torque_nm": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "description": "Actual output torque meets the lower bound of reduction torque amplification"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "description": "Actual output torque meets the protocol upper bound"
+          }
+        ],
+        "handle.torque_nm": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "description": "Actual output torque meets the lower bound of reduction torque amplification"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "description": "Actual output torque meets the protocol upper bound"
+          }
+        ],
+        "pawl.engaged": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "released",
+            "description": "The reverse lock is actually released by normal operation"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_0",
+            "description": "The reverse lock engages through the source mechanism"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_1",
+            "description": "The reverse lock engages through the source mechanism"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_2",
+            "description": "The reverse lock engages through the source mechanism"
+          }
+        ],
+        "load.position_m": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "description": "The load descends in a controlled manner after release"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_0",
+            "description": "Winds in again after the first lift or after re-engagement"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_1",
+            "description": "Winds in again after the first lift or after re-engagement"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_0",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_1",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_2",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          }
+        ],
+        "load.speed_m_s": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_speed",
+            "description": "The rope payout speed is controlled"
+          }
+        ],
+        "rope.payout_m": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_0",
+            "description": "The rope does not pay out by itself"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_1",
+            "description": "The rope does not pay out by itself"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_2",
+            "description": "The rope does not pay out by itself"
+          }
+        ]
+      },
+      "coverage": {
+        "W07-F01": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_0",
+            "evidence": "physics"
+          }
+        ],
+        "W07-F04": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_0",
+            "evidence": "physics"
+          }
+        ],
+        "W07-F06": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "released",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_2",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 19,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {\"load_mode\": \"gravity_mass\"}, \"template_variant\": \"gravity_mass\"}"
+    },
+    {
+      "template_variant": "external_force",
+      "choices": {
+        "load_mode": "external_force"
+      },
+      "candidate_choices": {
+        "load_mode": "external_force"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/W07_reference.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "new_reference_nominal_startup_not_frozen_acceptance"
+      },
+      "protocol_values_used": {
+        "load_mode": "external_force",
+        "load_tolerance_n": 0.01,
+        "phase_s": 1.0,
+        "handle_turn_rad": 6.28,
+        "release_open_rad": 0.5,
+        "release_closed_rad": 0.0,
+        "load_n": 9.81,
+        "reverse_nm": 0.1,
+        "lift_min_m": 0.015,
+        "hold_tol_m": 0.001,
+        "payout_min_m": 0.01,
+        "payout_speed_max_m_s": 0.1,
+        "ratio": 4.0,
+        "ratio_tol_rad": 0.03,
+        "speed_ratio_tol_rad_s": 0.05,
+        "torque_gain_min": 3.8,
+        "torque_gain_max": 4.2,
+        "handle_effort_limit": 0.3,
+        "handle_gain": 0.1,
+        "handle_damping": 0.002,
+        "release_effort_limit": 0.2,
+        "release_gain": 0.3,
+        "release_damping": 0.01
+      },
+      "source_task_ids": [
+        "W07-F01",
+        "W07-F04",
+        "W07-F06"
+      ],
+      "required_signals": [],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "wind_hold_release_reengage",
+          "description": "",
+          "duration_s": 7.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "load",
+              "start_s": 0,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": -9.81,
+              "max_effort": 9.81,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 0,
+              "end_s": 1.0,
+              "mode": "position",
+              "value": 6.28,
+              "max_effort": 0.3,
+              "gain": 0.1,
+              "damping": 0.002,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "drum_reverse",
+              "start_s": 1.0,
+              "end_s": 2.0,
+              "mode": "effort",
+              "value": -0.1,
+              "max_effort": 0.1,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "release",
+              "start_s": 2.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0.5,
+              "max_effort": 0.2,
+              "gain": 0.3,
+              "damping": 0.01,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 2.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 0.3,
+              "gain": 0.1,
+              "damping": 0.002,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "release",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.2,
+              "gain": 0.3,
+              "damping": 0.01,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "drum_reverse",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "effort",
+              "value": -0.1,
+              "max_effort": 0.1,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 6.28,
+              "max_effort": 0.3,
+              "gain": 0.1,
+              "damping": 0.002,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "drum_reverse",
+              "start_s": 6.0,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": -0.1,
+              "max_effort": 0.1,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "load",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "mean(window(signal('load.force_n'), 0, 1.0)) >= 9.8",
+              "description": "Real loaded lifting",
+              "evidence": "physics"
+            },
+            {
+              "id": "angle_ratio",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "abs(last(window(signal('handle.angle_rad'), 0, 1.0)) - first(window(signal('handle.angle_rad'), 0, 1.0)) - 4.0 * (last(window(signal('drum.angle_rad'), 0, 1.0)) - first(window(signal('drum.angle_rad'), 0, 1.0)))) <= 0.03",
+              "description": "Real reduction relation between the input and the drum",
+              "evidence": "physics"
+            },
+            {
+              "id": "speed_ratio",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "rms(window(signal('handle.speed_rad_s'), 0, 1.0) - 4.0 * window(signal('drum.speed_rad_s'), 0, 1.0)) <= 0.05",
+              "description": "Actual speed relation",
+              "evidence": "physics"
+            },
+            {
+              "id": "torque_lower",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "mean(abs(window(signal('drum.torque_nm'), 0.25, 0.75))) >= 3.8 * mean(abs(window(signal('handle.torque_nm'), 0.25, 0.75)))",
+              "description": "Actual output torque meets the lower bound of reduction torque amplification",
+              "evidence": "physics"
+            },
+            {
+              "id": "torque_upper",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "mean(abs(window(signal('drum.torque_nm'), 0.25, 0.75))) <= 4.2 * mean(abs(window(signal('handle.torque_nm'), 0.25, 0.75)))",
+              "description": "Actual output torque meets the protocol upper bound",
+              "evidence": "physics"
+            },
+            {
+              "id": "released",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "last(window(signal('pawl.engaged'), 2.0, 3.0)) <= 0",
+              "description": "The reverse lock is actually released by normal operation",
+              "evidence": "physics"
+            },
+            {
+              "id": "payout",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "first(window(signal('load.position_m'), 2.0, 4.0)) - last(window(signal('load.position_m'), 2.0, 4.0)) >= 0.01",
+              "description": "The load descends in a controlled manner after release",
+              "evidence": "physics"
+            },
+            {
+              "id": "payout_speed",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(abs(window(signal('load.speed_m_s'), 2.0, 4.0))) <= 0.1",
+              "description": "The rope payout speed is controlled",
+              "evidence": "physics"
+            },
+            {
+              "id": "lift_0",
+              "task_ids": [
+                "W07-F01"
+              ],
+              "expression": "last(window(signal('load.position_m'), 0, 1.0)) - first(window(signal('load.position_m'), 0, 1.0)) >= 0.015",
+              "description": "Winds in again after the first lift or after re-engagement",
+              "evidence": "physics"
+            },
+            {
+              "id": "lift_1",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "last(window(signal('load.position_m'), 5.0, 6.0)) - first(window(signal('load.position_m'), 5.0, 6.0)) >= 0.015",
+              "description": "Winds in again after the first lift or after re-engagement",
+              "evidence": "physics"
+            },
+            {
+              "id": "hold_0",
+              "task_ids": [
+                "W07-F04"
+              ],
+              "expression": "max(first(window(signal('load.position_m'), 1.0, 2.0)) - window(signal('load.position_m'), 1.0, 2.0)) <= 0.001",
+              "description": "With no crank input the load does not slip down under the reverse force",
+              "evidence": "physics"
+            },
+            {
+              "id": "rope_0",
+              "task_ids": [
+                "W07-F04"
+              ],
+              "expression": "max(window(signal('rope.payout_m'), 1.0, 2.0) - first(window(signal('rope.payout_m'), 1.0, 2.0))) <= 0.001",
+              "description": "The rope does not pay out by itself",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_0",
+              "task_ids": [
+                "W07-F04"
+              ],
+              "expression": "min(window(signal('pawl.engaged'), 1.0, 2.0)) >= 1",
+              "description": "The reverse lock engages through the source mechanism",
+              "evidence": "physics"
+            },
+            {
+              "id": "hold_1",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(first(window(signal('load.position_m'), 4.25, 5.0)) - window(signal('load.position_m'), 4.25, 5.0)) <= 0.001",
+              "description": "With no crank input the load does not slip down under the reverse force",
+              "evidence": "physics"
+            },
+            {
+              "id": "rope_1",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(window(signal('rope.payout_m'), 4.25, 5.0) - first(window(signal('rope.payout_m'), 4.25, 5.0))) <= 0.001",
+              "description": "The rope does not pay out by itself",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_1",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "min(window(signal('pawl.engaged'), 4.25, 5.0)) >= 1",
+              "description": "The reverse lock engages through the source mechanism",
+              "evidence": "physics"
+            },
+            {
+              "id": "hold_2",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(first(window(signal('load.position_m'), 6.0, 7.0)) - window(signal('load.position_m'), 6.0, 7.0)) <= 0.001",
+              "description": "With no crank input the load does not slip down under the reverse force",
+              "evidence": "physics"
+            },
+            {
+              "id": "rope_2",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "max(window(signal('rope.payout_m'), 6.0, 7.0) - first(window(signal('rope.payout_m'), 6.0, 7.0))) <= 0.001",
+              "description": "The rope does not pay out by itself",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_2",
+              "task_ids": [
+                "W07-F06"
+              ],
+              "expression": "min(window(signal('pawl.engaged'), 6.0, 7.0)) >= 1",
+              "description": "The reverse lock engages through the source mechanism",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "load": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 0,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "load_n"
+          ]
+        },
+        "handle": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 7,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ]
+        },
+        "drum_reverse": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 2,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 6,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 8,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "reverse_nm"
+          ]
+        },
+        "release": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 5,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "release_effort_limit"
+          ]
+        }
+      },
+      "signal_uses": {
+        "load.force_n": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "load",
+            "description": "Real loaded lifting"
+          }
+        ],
+        "handle.angle_rad": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "description": "Real reduction relation between the input and the drum"
+          }
+        ],
+        "drum.angle_rad": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "description": "Real reduction relation between the input and the drum"
+          }
+        ],
+        "drum.speed_rad_s": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "description": "Actual speed relation"
+          }
+        ],
+        "handle.speed_rad_s": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "description": "Actual speed relation"
+          }
+        ],
+        "drum.torque_nm": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "description": "Actual output torque meets the lower bound of reduction torque amplification"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "description": "Actual output torque meets the protocol upper bound"
+          }
+        ],
+        "handle.torque_nm": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "description": "Actual output torque meets the lower bound of reduction torque amplification"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "description": "Actual output torque meets the protocol upper bound"
+          }
+        ],
+        "pawl.engaged": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "released",
+            "description": "The reverse lock is actually released by normal operation"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_0",
+            "description": "The reverse lock engages through the source mechanism"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_1",
+            "description": "The reverse lock engages through the source mechanism"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_2",
+            "description": "The reverse lock engages through the source mechanism"
+          }
+        ],
+        "load.position_m": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "description": "The load descends in a controlled manner after release"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_0",
+            "description": "Winds in again after the first lift or after re-engagement"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_1",
+            "description": "Winds in again after the first lift or after re-engagement"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_0",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_1",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_2",
+            "description": "With no crank input the load does not slip down under the reverse force"
+          }
+        ],
+        "load.speed_m_s": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_speed",
+            "description": "The rope payout speed is controlled"
+          }
+        ],
+        "rope.payout_m": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_0",
+            "description": "The rope does not pay out by itself"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_1",
+            "description": "The rope does not pay out by itself"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_2",
+            "description": "The rope does not pay out by itself"
+          }
+        ]
+      },
+      "coverage": {
+        "W07-F01": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "angle_ratio",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "speed_ratio",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_lower",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "torque_upper",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_0",
+            "evidence": "physics"
+          }
+        ],
+        "W07-F04": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_0",
+            "evidence": "physics"
+          }
+        ],
+        "W07-F06": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "released",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "lift_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "hold_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rope_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "pawl_2",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 19,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": false,
+      "variant_key": "{\"choices\": {\"load_mode\": \"external_force\"}, \"template_variant\": \"external_force\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 38,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416932.5743287,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/W07.meta.json"
+  }
+}

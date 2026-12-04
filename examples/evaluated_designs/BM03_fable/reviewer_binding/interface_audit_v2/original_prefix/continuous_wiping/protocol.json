@@ -1,0 +1,28 @@
+{
+  "duration_s": 0.002,
+  "step_s": 0.001,
+  "preparation_end_s": 4.8,
+  "operations": [
+    {
+      "actuator": "input",
+      "start_s": 0,
+      "end_s": 4.8,
+      "mode": "speed",
+      "value": 4.71238898038469,
+      "max_effort": 0.3,
+      "gain": 0.05,
+      "damping": 0.0,
+      "min_effort": null,
+      "stop_at": null,
+      "stop_direction": 1,
+      "bias_effort": 0.0
+    }
+  ],
+  "scope": "Native whole-source loading/startup only; not functional PASS or Harness certification; source tests not executed by this benchmark loader",
+  "initial_state": "Original assembled geometry, declared fixed groups, source internal preload and gravity; t=0",
+  "functional_verdict": null,
+  "input_columns": {
+    "input.<port>": "requested generalized effort after operation limit",
+    "input_actual.<port>": "generalized effort actually applied by port after source hand-force mapping limit"
+  }
+}

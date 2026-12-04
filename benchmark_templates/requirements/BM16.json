@@ -1,0 +1,15 @@
+{
+  "family_id": "BM16",
+  "machine": "BM16 Toggle clamping / pressing mechanism (including locking pliers and press variants)",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM16-F01: Operate the handle to close the press block or jaws to the required position; for the self-locking variant, also check whether it can be pressed to the locked position.\nBM16-F03(self-locking variant): After release, push the press block or open the jaws with a force of the specified magnitude, and check whether it still holds and does not release by itself.\nBM16-F05: Unlock in the normal way for this variant, either lifting the handle or pressing the separate release trigger; check whether the press block or jaws can open, leaving room to pick and place the workpiece, and whether it can clamp again afterwards.\nBM16-F06(press variant): Give the press head the specified resistance, and press down and lift back the handle continuously; check whether the press distance and clamping force meet the requirement, whether the return is normal, and whether repeated operation shows any deflection, disengagement or jamming.",
+  "observations_text": "Operate the handle, press head or release trigger; record the closing distance, clamping/pressing force, the movement after release under load, and the return. First select one of clamp, self-locking pliers or press, then select the corresponding tasks; the same machine is not required to have both unlocking methods.",
+  "source_task_ids": [
+    "BM16-F01",
+    "BM16-F03",
+    "BM16-F05",
+    "BM16-F06"
+  ],
+  "user_overrides": []
+}

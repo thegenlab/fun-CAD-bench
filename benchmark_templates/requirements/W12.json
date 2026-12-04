@@ -1,0 +1,13 @@
+{
+  "family_id": "W12",
+  "machine": "W12 Interchangeable-tune music box",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "W12-F01: supply power or wind up normally, let the music box play and then stop; check the rotation direction and rhythm of the score part, whether the corresponding sounding parts are plucked in order, whether the sounding parts recover and can sound again, and whether it can stop normally.\nW12-F06: swap in the part of another tune in the normal way and seat it in place; check whether plucking follows the new score; listen to the physical unit to see whether the corresponding melody can be recognized.",
+  "observations_text": "Operate the power supply, stop and tune-change parts; record where the score has traveled, the plucking order and the action of the sounding parts; check the melody by listening to the physical unit.",
+  "source_task_ids": [
+    "W12-F01",
+    "W12-F06"
+  ],
+  "user_overrides": []
+}

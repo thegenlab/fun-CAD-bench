@@ -1,0 +1,13 @@
+{
+  "family_id": "BM24",
+  "machine": "BM24 Small bolt door",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM24-F01: Insert the bolt, then push the door in the normal door-opening way, and check whether the door is still locked.\nBM24-F02: Extract the bolt normally, then push the door to the required angle; during the whole process the door hinge axis and the bolt must not come off their supports or guides.",
+  "observations_text": "Operate the bolt and the door handle; record how far the bolt is extracted, how far the door opens, and how far the door is pushed open while locked.",
+  "source_task_ids": [
+    "BM24-F01",
+    "BM24-F02"
+  ],
+  "user_overrides": []
+}

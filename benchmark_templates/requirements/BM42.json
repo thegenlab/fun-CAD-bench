@@ -1,0 +1,12 @@
+{
+  "family_id": "BM42",
+  "machine": "BM42 Tabletop display turntable",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM42-F01: Use a finite manual force to turn the tabletop to 90°±3°, then reverse it continuously back to the original position, allowing a return deviation of +/-3°; throughout, the tabletop must not run eccentrically, and the tabletop and the main shaft must not slip off along the axis under gravity.",
+  "observations_text": "Operate the manual paddle of the tabletop; record the rotation angle, the error of returning to the original position, the eccentricity, and the distance slid along the axis.",
+  "source_task_ids": [
+    "BM42-F01"
+  ],
+  "user_overrides": []
+}

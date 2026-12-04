@@ -1,0 +1,14 @@
+{
+  "family_id": "BM59",
+  "machine": "BM59 Four-layer mechanical cube (Medium-02)",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM59-F01: rotate the outer layer to the aligned position and check whether the other layers are dragged off and whether the inner and outer blocks scatter.\nBM59-F02: rotate the inner layer alone and also check that it can rotate and align, with the other layers not dragged off and the blocks not scattering.\nBM59-F05: rotate the layers in continuously changing directions and check that the next action can follow once the previous one is completed.",
+  "observations_text": "Operate the specified layer; record the rotation angles of the inner and outer layers, how much the other layers are carried along, and whether the blocks stay connected. The outer layer being able to turn does not replace the inner layer test.",
+  "source_task_ids": [
+    "BM59-F01",
+    "BM59-F02",
+    "BM59-F05"
+  ],
+  "user_overrides": []
+}

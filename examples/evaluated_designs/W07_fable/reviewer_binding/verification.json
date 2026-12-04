@@ -1,0 +1,62 @@
+{
+  "protocol_matches_constructor": true,
+  "probes": [
+    {
+      "probe": "wind",
+      "status": "completed",
+      "steps": 4,
+      "error": null
+    },
+    {
+      "probe": "reverse",
+      "status": "completed",
+      "steps": 4,
+      "error": null
+    },
+    {
+      "probe": "release",
+      "status": "completed",
+      "steps": 4,
+      "error": null
+    },
+    {
+      "probe": "reengage",
+      "status": "completed",
+      "steps": 4,
+      "error": null
+    }
+  ],
+  "source_exports": [
+    {
+      "file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/W07/workspace/.runtime_runs/projects/f51h_0917_w07/runs/r03/design/body-001.step",
+      "sha256": "f6a8408b80be85f5544840bbfba57e440b664e3d3719ddc782b866c3afd77049",
+      "bytes": 1964976,
+      "prepared_solid_count": 2
+    },
+    {
+      "file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/W07/workspace/.runtime_runs/projects/f51h_0917_w07/runs/r03/design/body-002.step",
+      "sha256": "9f6df48b99b55cffa13c4e864413e31c450224384dd03149d0f11c4fdeb345cc",
+      "bytes": 156945,
+      "prepared_solid_count": 8
+    },
+    {
+      "file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/W07/workspace/.runtime_runs/projects/f51h_0917_w07/runs/r03/design/body-003.step",
+      "sha256": "b694c4ee26c66f8e7db5480307984fc3e5a9e560ae94d6c4c85b233b262cfea9",
+      "bytes": 858930,
+      "prepared_solid_count": 5
+    },
+    {
+      "file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/W07/workspace/.runtime_runs/projects/f51h_0917_w07/runs/r03/design/body-004.step",
+      "sha256": "a901ccfa0cded50ee75679fb14cb0f3faaed55e07f5d013bba92fa81c943aad5",
+      "bytes": 127252,
+      "prepared_solid_count": 1
+    },
+    {
+      "file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/W07/workspace/.runtime_runs/projects/f51h_0917_w07/runs/r03/design/winch_assembly.step",
+      "bytes": 3146495,
+      "sha256": "b9746492a2d540ca51b853d4b1926e08ec9a020c603e212e25c7611a59ea6d3a",
+      "manifold_solid_brep_records": 16
+    }
+  ],
+  "scope": "Short native interface probes and exported-file integrity inspection; no full functional or CAD certification."
+}

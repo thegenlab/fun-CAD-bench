@@ -1,0 +1,74 @@
+{
+  "schema_version": "construction_plan_v1",
+  "family_id": "BM13",
+  "machine": "One-way ratcheting screwdriver (sliding-pawl ratchet head, 1/4 inch hex bit, M6 screw in a fixed workpiece)",
+  "mandatory_core_functions": [
+    {
+      "id": "BM13-F01",
+      "statement": "Back-and-forth handle rotation about the tool axis repeatedly advances the bit in the working (+X) direction; the return stroke does not undo the rotation.",
+      "mandatory_numbers": "At least two consecutive cycles; each forward phase must give a positive net bit advance; the return phase may not back-drive the bit by more than a small settling angle.",
+      "development_evidence": "scene test dev_ratchet_free: 3 cycles, advance 1.16 / 1.02 / 1.01 rad per forward stroke, back-slide 0.0000 rad on every return stroke."
+    },
+    {
+      "id": "BM13-F04",
+      "statement": "Same behaviour while a specified opposing torque acts on the bit.",
+      "mandatory_numbers": "Opposing torque 0.08 N m about -X on bit_shaft for the whole test (chosen by the author: the task leaves the value open; it is 1/3 of the modelled screw-thread holding torque).",
+      "development_evidence": "scene test dev_ratchet_loaded: 3 cycles, advance 1.164 / 1.021 / 1.013 rad, back-slide 0.0000 rad, handle returns 2.07 rad each cycle, max contact penetration 23 um (limit 50 um)."
+    }
+  ],
+  "original_plan": {
+    "mechanism": "Pivoting pawl on a pin with a torsion spring, 16-tooth wheel, pawl pushed by the tooth crest.",
+    "tests": "Two scene tests (free / loaded), 3 cycles of 0.35 s phases at 6 rad/s, 1.2 N m handle torque limit."
+  },
+  "revised_plan": {
+    "mechanism": "Sliding plunger pawl (prismatic joint, 16 x 12 x 10 mm steel block with a faceted nose) pressed by an equivalent linear spring into a 24-tooth saw-tooth wheel with 0.8 mm tooth height, 45 deg faceted drive ridge, 3 deg tilted nose underside, 30 deg back chamfer and a 3 deg (0.8 mm) flat crest land on every tooth.",
+    "tests": "Unchanged: two scene diagnostics (dev_ratchet_free, dev_ratchet_loaded) with the same phase, repeats, speed, torque limit, resistance and thresholds that template_adjustment.json proposes for the formal BM13 template.",
+    "reason": "The pivoting pawl slammed the crest and produced 190+ um penetration and back-slide in the mesh contact solver. The plunger keeps the nose motion collinear with the spring and lets the nose ride the tooth ramp instead of the crest. Failed source revisions are preserved in the author_tools simulate-* directories listed under evidence."
+  },
+  "supported_physical_abstractions": [
+    {
+      "id": "pawl_compression_spring",
+      "kind": "equivalent_elasticity/linear_spring",
+      "replaces": "Coil compression spring part 'pawl_spring' (0.5 mm wire, 5 mm mean diameter, 3 turns), kept in the STEP as a non-contact reference body.",
+      "parameters": "k = 100 N/m, free length 9.7 mm, 6.0 mm assembled compression (0.6 N seating force), c = 2 N s/m; working range 2.5-11 mm.",
+      "basis": "Declared nominal from the spring geometry (music wire, G = 79 GPa: k = G d^4 / (8 D^3 n) = 79e9*0.5e-3^4/(8*5e-3^3*3) ~ 1.6e3 N/m for the drawn coil; the model uses a softer 100 N/m spring appropriate for a light 15 g plunger, which is the declared design value, not a measurement)."
+    },
+    {
+      "id": "screw_thread_friction",
+      "kind": "equivalent_elasticity/friction_clutch on joint screw_thread",
+      "replaces": "Thread friction between the M6 screw (rigid with the bit) and the tapped workpiece block.",
+      "parameters": "mu = 0.15, effective radius 2.7 mm, axial preload 617 N (normal stiffness 1e6 N/m x 0.617 mm) -> Coulomb holding torque 0.25 N m.",
+      "basis": "Lubricated steel/steel friction coefficient and M6 thread geometry; the preload is the author's choice for a screw already seated. Limit: the clutch is a rigid-plastic Coulomb element without thread advance (the screw does not translate)."
+    },
+    {
+      "id": "screw_thread_engagement",
+      "kind": "flexible_contact_region",
+      "replaces": "Rigid mesh contact between the screw shank and the tapped hole, which is represented by the revolute joint plus the friction clutch."
+    },
+    {
+      "id": "pawl_slide damping",
+      "kind": "joint damping 60 N s/m on the prismatic joint",
+      "basis": "Grease film shear in the guide slot: eta*A/h with eta ~ 15 Pa s, A ~ 9 cm^2, h = 0.25 mm (declared nominal, rounded to 60)."
+    }
+  ],
+  "permitted_test_adjustments": [
+    "phase_s, repeats and sample times may be changed as long as at least two full cycles are observed.",
+    "handle_speed_rad_s / handle_torque_nm / gain may be re-tuned by the reviewer; the forward stroke is torque-limited (about 3 rad/s at 1.2 N m) so min_advance_rad must scale with phase_s * 3 rad/s.",
+    "resistance_nm may be raised up to about 0.20 N m before the modelled 0.25 N m thread friction is exceeded and the bit would be back-driven by the return-stroke pawl drag; that would be a different (unsupported) test.",
+    "max_backslide_rad must stay below one tooth pitch (0.262 rad); the recommended 0.05 rad is a settling allowance."
+  ],
+  "assumptions_and_unimplemented": [
+    "The screw does not advance axially; the thread is a revolute joint with Coulomb friction. Actual screw travel per revolution (1 mm pitch) is not simulated.",
+    "The user's hand is represented by the fixed 'handle_support' bearing plus the handle torque actuator on joint 'hand_grip'; no wrist compliance.",
+    "The pawl spring geometry is visual/reference only; its force comes from the declared linear_spring element.",
+    "Direction-reversal selector (found on many commercial ratchet screwdrivers) is not implemented: this is a single-direction ratchet.",
+    "Contact between the pawl and the wheel is rigid mesh contact (mu = 0.3); no wear, no lubrication film on the teeth."
+  ],
+  "evidence": [
+    ".runtime_runs/author_tools/simulate-7heuzr62 (dev_ratchet_loaded, DEVELOPMENT_PHYSICS_PASSED)",
+    ".runtime_runs/author_tools/simulate-mbvtml98 (dev_ratchet_free, DEVELOPMENT_PHYSICS_PASSED)",
+    ".runtime_runs/author_tools/simulate-d5wtd2x8, simulate-hoq0mvk6 (failed: sharp crest vs nose edge, 160-198 um contact penetration at 0.38 s, fixed by the crest land)",
+    ".runtime_runs/author_tools/simulate-puqjo4ni, simulate-y71tnga6 (failed: pawl wider than the wheel, nose edge ends outside the tooth faces)",
+    ".runtime_runs/author_tools/simulate-2ijc4h3a, simulate-713rr_wb, simulate-kbh3r_qe, simulate-igliwo01 (earlier pivoting-pawl and first plunger revisions, failed)"
+  ]
+}

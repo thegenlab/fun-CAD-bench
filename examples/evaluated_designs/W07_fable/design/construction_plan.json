@@ -1,0 +1,63 @@
+{
+  "schema_version": "construction_plan_v1",
+  "task": "W07 reduction winch with reverse locking and normal release control",
+  "mandatory_core_functions": [
+    "Turning the real crank handle winds rope onto the drum and lifts the hanging load through a real gear reduction (input turns = 4.0 x drum turns; drum torque about 4 x handle torque).",
+    "When the handle stops, reverse torque on the drum (load plus reverse_nm) does not let the load descend or the rope pay out beyond the ratchet backlash: the source ratchet wheel / pawl contact carries the lock.",
+    "Operating the real release lever (pawl tail, +0.30 rad) permits controlled payout; letting it go re-engages the lock and winding can resume."
+  ],
+  "mandatory_task_numbers": "None in the prompt. Every number is an author design target; the actual targets are listed in template_adjustment.json (load 3 kg = 29.43 N, ratio 4.0, half crank turn per phase, phase 1.25 s, etc.).",
+  "physical_abstractions_used": [
+    {
+      "interface": "spur_gears",
+      "scope": "External 17/68 module-2 spur pair as the Harness equivalent tooth model (finite stiffness 2e7 N/m, damping 2000 N s/m, declared nominal, not calibrated). Transmits ratio and finite forces; does not resolve individual tooth contact, backlash or stress. Original tooth geometry stays in the source and in the motion audit."
+    },
+    {
+      "interface": "revolute joints",
+      "scope": "drum_bearing and input_bearing stand in for the rolling elements of the modelled ball bearings (rings are source solids); pawl_pivot is the pawl bore on the frame stud with 0.02 N m s/rad passive damping (greased pivot)."
+    },
+    {
+      "interface": "Harness hanging cable load fixture (template)",
+      "scope": "Rope and load: tension-only cable at the 32 mm rope pitch radius; rope wrap and rope solids are not modelled."
+    },
+    {
+      "interface": "equivalent_elasticity",
+      "scope": "Not used: the pawl seats by gravity (no spring); no other elastic element is function-critical."
+    }
+  ],
+  "fixed_body_basis": "frame = one welded steel frame (two cheeks, back plate, bearing outer rings, pawl stud) bolted with 4 x M8 to a rigid vertical post at X = 108 mm.",
+  "development_tests": {
+    "static_hold": "Load torque 0.94 N m + 0.5 N m reverse torque on the drum, no handle input, 3 s: the pawl must stop the drum within one ratchet pitch (0.065 rad) and the system must come to rest.",
+    "wind_hold_release_reengage": "Mirror of the W07 template sequence (7 phases x 1.25 s) with a constant drum torque standing in for the hanging mass: wind half a turn, hold under reverse torque, release + handle back to 0 (payout), re-engage, hold, wind again, hold. Diagnostic only; the template test with the cable fixture is the formal evidence."
+  },
+  "original_plan": "phase 3.0 s, one full crank turn, 5 kg load, 1 N m reverse torque, 20-tooth R30 ratchet with tip lands, plain bushings, handle drive 1.5 N m / 5 N m/rad / 0.3 N m s/rad.",
+  "revisions": [
+    {
+      "observed": "Full 21 s development test estimated far above the 300 s hard limit (about 17 ms of wall time per 1 ms step).",
+      "cause": "Native Bullet cost per step grows with the number of dynamic collision triangles against the fixed frame and with overlapping shaft/bushing triangle pairs.",
+      "change": "Ball bearings with modelled rings (3 mm ball space removes all shaft/frame triangle overlaps), plain-disc gear, fused shaft + inner rings, shorter barrel/grip, coarser but still involute-sampled tooth polylines; phases shortened to 1.25 s (7 phases = 8.75 s). Development test step 0.5 ms.",
+      "unchanged": "All core functions and the 7-phase sequence."
+    },
+    {
+      "observed": "Handle drive (5 N m/rad, 1.5 N m limit) spun the input to 28 rad/s in 0.2 s; gear forces of 1 kN, crank arm hit the drum shaft end (both at Y = 92 mm), contact penetration failures.",
+      "change": "Drum shaft shortened to Y = 88 mm (4 mm clearance to the crank plane); hand-like drive: 3 N m limit, 0.8 N m/rad, 0.5 N m s/rad, half a turn per phase (about 4.5 rad/s peak).",
+      "unchanged": "Winding is still done by the position-driven real handle; no output is driven directly."
+    },
+    {
+      "observed": "Pawl riding over the ratchet teeth: native contact lost the sliding pawl apex at the tooth-tip land corner (0.19 mm penetration at any step size).",
+      "change": "Sharp sawtooth (no tip land, ramp runs straight to the tip), 24 teeth on R22 (short free travel, low surface speed), heel face parallel to the tooth ramp and a 0.8 mm rounded nose (later revision: the relieved heel jammed at the tip crossing), pawl 1 mm wider than the wheel on each side so the tooth tip always meets a pawl face, 0.02 N m s/rad pawl pivot damping against bouncing, 0.5 N m reverse torque and 3 kg load to keep the lock impact speed within the native contact envelope.",
+      "unchanged": "The lock is still the source ratchet/pawl contact; no joint or motor replaces it."
+    },
+    {
+      "observed": "Development run with the sharp sawtooth completed (lift 0.60 rad, hold 0.015 rad, no penetration failure), but the release phase paid out nothing: with the crank pushed back at 3 N m the tooth face loaded the pawl nose with about 140 N; the pivot sat 2 mm off the force line, so releasing needed N*(2 + 0.3*40) mm = 2.0 N m, while the inertia-stabilised Harness controller delivered only 1.7 N m of the 2.5 N m lever limit at 10 N m/rad for the light pawl.",
+      "cause": "Self-locking margin too large for release under the combined load + crank back-push, and a release gain too low for the controller law effort = (gain*err - damping*rate)/(1 + damping*dt/I + gain*dt^2/I).",
+      "change": "Pawl pivot offset 2.0 -> 0.5 mm (still self-seating: the load moment closes the pawl), crank effort limit 3.0 -> 1.5 N m with 0.5 N m s/rad damping (the 3 kg load needs 0.24 N m; the limit also bounds the back-push on the pawl to about 85 N on the nose), release gain 10 -> 30 N m/rad so the 2.5 N m lever limit is actually reached (needed about 1.1 N m). template_adjustment.json updated accordingly.",
+      "unchanged": "Release is still done by rotating the real pawl lever against the real tooth contact; nothing lifts the pawl by a joint or motor, and the crank still drives the drum through the gear pair."
+    }
+  ],
+  "unsupported_or_partial_claims": [
+    "Development tests use a constant drum torque, not the hanging mass; load position, rope payout and cable behaviour are only available through the template fixture.",
+    "The final development run status is recorded in the response; any run that did not complete is reported as such, not as passed.",
+    "Rope wrap, ball bearing rolling elements, retaining rings, mounting bolts and a pawl spring are not modelled."
+  ]
+}

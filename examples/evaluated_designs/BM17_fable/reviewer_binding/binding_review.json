@@ -1,0 +1,51 @@
+{
+  "binding_interface": "verified",
+  "protocol_parameters": 15,
+  "source_body_count": 4,
+  "source_joint_count": 4,
+  "exports": [
+    {
+      "body": "connecting_rod",
+      "file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM17/workspace/.runtime_runs/projects/f51h_0917_bm17/runs/r01/design/body-001.step",
+      "bytes": 36164,
+      "source_solids": 1,
+      "sha256_matches_prepared": true
+    },
+    {
+      "body": "crankshaft",
+      "file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM17/workspace/.runtime_runs/projects/f51h_0917_bm17/runs/r01/design/body-002.step",
+      "bytes": 79775,
+      "source_solids": 1,
+      "sha256_matches_prepared": true
+    },
+    {
+      "body": "frame",
+      "file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM17/workspace/.runtime_runs/projects/f51h_0917_bm17/runs/r01/design/body-003.step",
+      "bytes": 153839,
+      "source_solids": 5,
+      "sha256_matches_prepared": true
+    },
+    {
+      "body": "piston",
+      "file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM17/workspace/.runtime_runs/projects/f51h_0917_bm17/runs/r01/design/body-004.step",
+      "bytes": 87855,
+      "source_solids": 1,
+      "sha256_matches_prepared": true
+    }
+  ],
+  "initial_signals": {
+    "slider.position_m": 0.1078485651695577,
+    "slider.speed_m_s": 0.0,
+    "mechanism.separation_m": 3.469446951953614e-18,
+    "slider.nonturning_stall_s": 0.0,
+    "resistance.force_n": 0.0,
+    "resistance.power_w": 0.0,
+    "crank.angle_rad": 0.0,
+    "crank_bearing.active": 1.0,
+    "crank_pin.active": 1.0,
+    "wrist_pin.active": 1.0,
+    "piston_guide.active": 1.0
+  },
+  "probe_evidence": "probe/report.json",
+  "scope": "Interface and 10 ms loaded native probe only. Full template trials remain for Harness execution; no functional certification is issued."
+}

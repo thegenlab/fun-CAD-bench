@@ -1,0 +1,12 @@
+{
+  "family_id": "BM49",
+  "machine": "BM49 Folding wall hook",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM49-F01: Unfold the hook arm that is stowed vertically by 90°±3°, then fold it back to the original position, allowing a return deviation of +/-3°; the wall base must stay fixed, and the hook arm must not slip off the hinge axis.",
+  "observations_text": "Operate the hook arm; record the angle, the return error and whether the hook arm slips off the axis. The test of hanging a heavy object is still pending review.",
+  "source_task_ids": [
+    "BM49-F01"
+  ],
+  "user_overrides": []
+}

@@ -1,0 +1,25 @@
+{
+  "family_id": "BM03",
+  "variant": "default",
+  "source_task_ids": [
+    "BM03-F01",
+    "BM03-F03",
+    "BM03-F04",
+    "BM03-F05"
+  ],
+  "trials": [
+    {
+      "id": "continuous_wiping",
+      "status": "completed",
+      "checks": [],
+      "functional_pass": null,
+      "actual_time_s": 0.002,
+      "steps": 2,
+      "model_scope": "Native whole-source loading/startup only; not functional PASS or Harness certification; source tests not executed by this benchmark loader; native force-cache API Update()",
+      "initial_state": "Original assembled geometry, declared fixed groups, source internal preload and gravity; t=0",
+      "scope": "startup_prefix_only"
+    }
+  ],
+  "harness_certified": false,
+  "started_at_unix": 1789581049.5642872
+}

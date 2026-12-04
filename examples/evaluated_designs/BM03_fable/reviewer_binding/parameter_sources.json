@@ -1,0 +1,38 @@
+{
+  "period_s": {
+    "value": 1.6,
+    "source": "Constructor decision: 1.333 s nominal rotation plus 20 percent startup margin; total trial 4.8 s."
+  },
+  "repeats": {
+    "value": 3,
+    "source": "Constructor decision: three successive full wiping cycles."
+  },
+  "input_speed_rad_s": {
+    "value": 4.71238898038469,
+    "source": "Constructor decision and design/OPERATING.md Controls: 45 rpm, positive rotation about +Z."
+  },
+  "input_torque_nm": {
+    "value": 0.3,
+    "source": "Constructor decision and design/OPERATING.md: finite 0.3 N m drive limit for the unloaded arm; load estimate is not measured validation."
+  },
+  "gain": {
+    "value": 0.05,
+    "source": "Constructor decision and design/OPERATING.md: speed gain 0.05 N m s/rad, estimated 8 ms time constant."
+  },
+  "sweep_rad": {
+    "value": 1.2217304763960306,
+    "source": "Constructor decision based on model.py link lengths 30/100/50/100 mm: requested 70 degrees versus stated geometric sweep 75.57 degrees; geometry is not substituted for observation."
+  },
+  "return_tolerance_rad": {
+    "value": 0.05235987755982989,
+    "source": "Constructor decision: 3 degree maximum actual same-input-phase return error."
+  },
+  "min_input_turn_rad": {
+    "value": 6.233185307179586,
+    "source": "Constructor decision: 2*pi - 0.05 rad minimum progress per protocol period; fixed template separately requires three actual full turns."
+  },
+  "max_joint_separation_m": {
+    "value": 0.0005,
+    "source": "Constructor decision: 0.5 mm diagnostic anchor separation bound. Source shaft/bore radial clearance is 0.3 mm; this bound is larger, despite the contradictory 'less than' wording in OPERATING.md."
+  }
+}

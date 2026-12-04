@@ -1,0 +1,2495 @@
+{
+  "family_id": "BM18",
+  "source_task_ids": [
+    "BM18-F01",
+    "BM18-F04",
+    "BM18-F05"
+  ],
+  "parameters": [
+    {
+      "name": "phase_s",
+      "description": "Operation time per dialing/pull-out/insertion",
+      "unit": "s",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "dial_nm",
+      "description": "Upper limit of normal operating torque for a single combination wheel",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "dial_gain",
+      "description": "Dial position gain",
+      "unit": "N m/rad",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "dial_damping",
+      "description": "Dial input damping",
+      "unit": "N m s/rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "dial_tol_rad",
+      "description": "Tolerance for combination wheel in-position and drift of unoperated wheels",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "wrong_separation_rad",
+      "description": "Minimum source wheel angle gap between a wrong code and the correct code",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "bolt_open_m",
+      "description": "Normal pulled-out coordinate of the lock bolt",
+      "unit": "m",
+      "minimum": 1e-06,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "bolt_force_n",
+      "description": "Maximum operating force for normal bolt pull-out",
+      "unit": "N",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "bolt_gain",
+      "description": "Lock bolt position control gain",
+      "unit": "N/m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "bolt_damping",
+      "description": "Lock bolt input damping",
+      "unit": "N s/m",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "bolt_tol_m",
+      "description": "Tolerance for unlock/insert-back in position",
+      "unit": "m",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "blocked_limit_m",
+      "description": "Allowed lock bolt play under a wrong code",
+      "unit": "m",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "correct_0_rad",
+      "description": "Source actual wheel angle of the correct 1st digit",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "wrong_0_rad",
+      "description": "Source actual wheel angle of the explicitly wrong 1st digit",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "correct_1_rad",
+      "description": "Source actual wheel angle of the correct 2nd digit",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "wrong_1_rad",
+      "description": "Source actual wheel angle of the explicitly wrong 2nd digit",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "correct_2_rad",
+      "description": "Source actual wheel angle of the correct 3rd digit",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "wrong_2_rad",
+      "description": "Source actual wheel angle of the explicitly wrong 3rd digit",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Determined by the original problem/source normal operation and the frozen accuracy requirement, fixed before the simulation results",
+      "evidence_required": "Protocol and source mapping references",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "dial_0": {
+      "definition": "Independent manual input for source code wheel 1",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Independent manual input for source code wheel 1"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 8,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 12,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_1_wrong",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_2_wrong",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_3_wrong",
+              "action_index": 0,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "dial_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "dial_1": {
+      "definition": "Independent manual input for source code wheel 2",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Independent manual input for source code wheel 2"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 9,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 13,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_1_wrong",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_2_wrong",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_3_wrong",
+              "action_index": 1,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "dial_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "dial_2": {
+      "definition": "Independent manual input for source code wheel 3",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Independent manual input for source code wheel 3"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 10,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 14,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_1_wrong",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_2_wrong",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_3_wrong",
+              "action_index": 2,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "dial_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "bolt": {
+      "definition": "Source latch bolt insertion/extraction direction, insertion coordinate 0, extraction positive",
+      "preserved_source_definition": {
+        "unit": "m / N",
+        "definition": "Source latch bolt insertion/extraction direction, insertion coordinate 0, extraction positive"
+      },
+      "preserved_unit_definition": "m / N",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 6,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 11,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 15,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_1_wrong",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_2_wrong",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_3_wrong",
+              "action_index": 3,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "bolt_force_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "bolt.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual extraction distance of the source latch bolt relative to the housing",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "Actual extraction distance of the source latch bolt relative to the housing"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "initial_bolt",
+            "description": "The source initial latch bolt is at the inserted position"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "first_open",
+            "description": "First unlock with the correct code"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "insert_back",
+            "description": "Actually insert the latch bolt back"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "scrambled_locked",
+            "description": "After scrambling the code, normal bolt extraction is still blocked"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "second_open",
+            "description": "Unlock again after setting the correct code again"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "initial_inserted",
+            "description": "The latch bolt is initially fully inserted"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "wrong_blocked",
+            "description": "The same normal unlocking force cannot extract the latch bolt with a wrong code"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "initial_inserted",
+            "description": "The latch bolt is initially fully inserted"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "wrong_blocked",
+            "description": "The same normal unlocking force cannot extract the latch bolt with a wrong code"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "initial_inserted",
+            "description": "The latch bolt is initially fully inserted"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "wrong_blocked",
+            "description": "The same normal unlocking force cannot extract the latch bolt with a wrong code"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "dial_0.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual source angle of code wheel 1; correct/wrong codes are pre-calibrated from the source geometry",
+      "preserved_source_definition": {
+        "unit": "rad",
+        "definition": "Actual source angle of code wheel 1; correct/wrong codes are pre-calibrated from the source geometry"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_0_target",
+            "description": "The operated wheel does reach the correct code position"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_0_moved",
+            "description": "Independent adjustment does produce source wheel rotation"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_1_0",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_2_0",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "code_0",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "code_0",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "code_0",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "dial_1.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual source angle of code wheel 2; correct/wrong codes are pre-calibrated from the source geometry",
+      "preserved_source_definition": {
+        "unit": "rad",
+        "definition": "Actual source angle of code wheel 2; correct/wrong codes are pre-calibrated from the source geometry"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_0_1",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_1_target",
+            "description": "The operated wheel does reach the correct code position"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_1_moved",
+            "description": "Independent adjustment does produce source wheel rotation"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_2_1",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "code_1",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "code_1",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "code_1",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "dial_2.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual source angle of code wheel 3; correct/wrong codes are pre-calibrated from the source geometry",
+      "preserved_source_definition": {
+        "unit": "rad",
+        "definition": "Actual source angle of code wheel 3; correct/wrong codes are pre-calibrated from the source geometry"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_0_2",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_1_2",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_2_target",
+            "description": "The operated wheel does reach the correct code position"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_2_moved",
+            "description": "Independent adjustment does produce source wheel rotation"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "code_2",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "code_2",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "code_2",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 1,
+    "choice_parameters": [],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "latest_native_evidence": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\late_five_native_submission_v5.json",
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM18.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "coverage",
+        "execution_status",
+        "functional_pass",
+        "harness_certified",
+        "known_missing",
+        "status",
+        "validation"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM18",
+    "machine": "BM18 Three-digit mechanical combination lock",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM18-F01: Turn the three code wheels in turn and check that each can be adjusted alone without changing the other two.\nBM18-F04: Set the correct code to unlock, insert the latch bolt back, scramble the code to lock it, and finally set the correct code again to unlock, going through the whole usage process.\nBM18-F05: Set the first, second and third digit wrong one at a time, and check that the lock cannot be opened in any of these three cases.",
+    "observations_text": "Operate the code wheels and the latch bolt; record each digit of the code, the distance the lock bar drops or the latch bolt moves, and whether it is blocked with a wrong code.",
+    "source_task_ids": [
+      "BM18-F01",
+      "BM18-F04",
+      "BM18-F05"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM18/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM18-F04": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "initial_bolt",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "first_open",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "insert_back",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "scrambled_locked",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "second_open",
+        "evidence": "physics"
+      }
+    ],
+    "BM18-F05": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_1_wrong",
+        "check": "code_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_1_wrong",
+        "check": "code_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_1_wrong",
+        "check": "code_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_1_wrong",
+        "check": "initial_inserted",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_1_wrong",
+        "check": "wrong_blocked",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_2_wrong",
+        "check": "code_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_2_wrong",
+        "check": "code_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_2_wrong",
+        "check": "code_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_2_wrong",
+        "check": "initial_inserted",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_2_wrong",
+        "check": "wrong_blocked",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_3_wrong",
+        "check": "code_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_3_wrong",
+        "check": "code_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_3_wrong",
+        "check": "code_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_3_wrong",
+        "check": "initial_inserted",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "only_digit_3_wrong",
+        "check": "wrong_blocked",
+        "evidence": "physics"
+      }
+    ],
+    "BM18-F01": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "dial_0_target",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "dial_0_moved",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "independent_0_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "independent_0_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "dial_1_target",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "dial_1_moved",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "independent_1_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "independent_1_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "dial_2_target",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "dial_2_moved",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "independent_2_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "independence_and_complete_use",
+        "check": "independent_2_1",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {}, \"template_variant\": \"default\"}": {
+      "BM18-F01": [
+        {
+          "trial": "independence_and_complete_use",
+          "check": "dial_0_target",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "dial_0_moved",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "independent_0_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "independent_0_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "dial_1_target",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "dial_1_moved",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "independent_1_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "independent_1_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "dial_2_target",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "dial_2_moved",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "independent_2_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "independent_2_1",
+          "evidence": "physics"
+        }
+      ],
+      "BM18-F04": [
+        {
+          "trial": "independence_and_complete_use",
+          "check": "initial_bolt",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "first_open",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "insert_back",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "scrambled_locked",
+          "evidence": "physics"
+        },
+        {
+          "trial": "independence_and_complete_use",
+          "check": "second_open",
+          "evidence": "physics"
+        }
+      ],
+      "BM18-F05": [
+        {
+          "trial": "only_digit_1_wrong",
+          "check": "code_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_1_wrong",
+          "check": "code_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_1_wrong",
+          "check": "code_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_1_wrong",
+          "check": "initial_inserted",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_1_wrong",
+          "check": "wrong_blocked",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_2_wrong",
+          "check": "code_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_2_wrong",
+          "check": "code_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_2_wrong",
+          "check": "code_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_2_wrong",
+          "check": "initial_inserted",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_2_wrong",
+          "check": "wrong_blocked",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_3_wrong",
+          "check": "code_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_3_wrong",
+          "check": "code_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_3_wrong",
+          "check": "code_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_3_wrong",
+          "check": "initial_inserted",
+          "evidence": "physics"
+        },
+        {
+          "trial": "only_digit_3_wrong",
+          "check": "wrong_blocked",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "default",
+      "choices": {},
+      "candidate_choices": {},
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM18_lock_r12.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_template_sequence_with_source_operating_limits"
+      },
+      "protocol_values_used": {
+        "phase_s": 1.5,
+        "correct_0_rad": 0.0,
+        "correct_1_rad": 0.0,
+        "correct_2_rad": 0.0,
+        "wrong_0_rad": 0.6283185307179586,
+        "wrong_1_rad": 0.6283185307179586,
+        "wrong_2_rad": 0.6283185307179586,
+        "wrong_separation_rad": 0.5,
+        "dial_nm": 0.08,
+        "dial_gain": 1.5,
+        "dial_damping": 0.025,
+        "bolt_tol_m": 0.0005,
+        "dial_tol_rad": 0.012,
+        "bolt_open_m": 0.012,
+        "bolt_force_n": 5.0,
+        "bolt_gain": 1000.0,
+        "bolt_damping": 10.0,
+        "blocked_limit_m": 0.001
+      },
+      "source_task_ids": [
+        "BM18-F01",
+        "BM18-F04",
+        "BM18-F05"
+      ],
+      "required_signals": [
+        "dial_0.angle_rad",
+        "dial_1.angle_rad",
+        "dial_2.angle_rad",
+        "bolt.position_m"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "independence_and_complete_use",
+          "description": "The same lock and state are kept through the whole process, with no rebuilt fake reset",
+          "duration_s": 18.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "dial_0",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.6283185307179586,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_1",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.6283185307179586,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_2",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.6283185307179586,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_0",
+              "start_s": 1.5,
+              "end_s": 3.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_1",
+              "start_s": 3.0,
+              "end_s": 4.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_2",
+              "start_s": 4.5,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "bolt",
+              "start_s": 6.0,
+              "end_s": 7.5,
+              "mode": "position",
+              "value": 0.012,
+              "max_effort": 5.0,
+              "gain": 1000.0,
+              "damping": 10.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "bolt",
+              "start_s": 7.5,
+              "end_s": 9.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 5.0,
+              "gain": 1000.0,
+              "damping": 10.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_0",
+              "start_s": 9.0,
+              "end_s": 10.5,
+              "mode": "position",
+              "value": 0.6283185307179586,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_1",
+              "start_s": 9.0,
+              "end_s": 10.5,
+              "mode": "position",
+              "value": 0.6283185307179586,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_2",
+              "start_s": 9.0,
+              "end_s": 10.5,
+              "mode": "position",
+              "value": 0.6283185307179586,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "bolt",
+              "start_s": 10.5,
+              "end_s": 12.0,
+              "mode": "position",
+              "value": 0.012,
+              "max_effort": 5.0,
+              "gain": 1000.0,
+              "damping": 10.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_0",
+              "start_s": 12.0,
+              "end_s": 13.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_1",
+              "start_s": 13.5,
+              "end_s": 15.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_2",
+              "start_s": 15.0,
+              "end_s": 16.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "bolt",
+              "start_s": 16.5,
+              "end_s": 18.0,
+              "mode": "position",
+              "value": 0.012,
+              "max_effort": 5.0,
+              "gain": 1000.0,
+              "damping": 10.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "initial_bolt",
+              "task_ids": [
+                "BM18-F04"
+              ],
+              "expression": "abs(first(signal('bolt.position_m'))) <= 0.0005",
+              "description": "The source initial latch bolt is at the inserted position",
+              "evidence": "physics"
+            },
+            {
+              "id": "dial_0_target",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "abs(last(window(signal('dial_0.angle_rad'), 1.5, 3.0)) - 0.0) <= 0.012",
+              "description": "The operated wheel does reach the correct code position",
+              "evidence": "physics"
+            },
+            {
+              "id": "dial_0_moved",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "span(window(signal('dial_0.angle_rad'), 1.5, 3.0)) >= 0.5",
+              "description": "Independent adjustment does produce source wheel rotation",
+              "evidence": "physics"
+            },
+            {
+              "id": "independent_0_1",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "span(window(signal('dial_1.angle_rad'), 1.5, 3.0)) <= 0.012",
+              "description": "Code wheels not operated do not follow",
+              "evidence": "physics"
+            },
+            {
+              "id": "independent_0_2",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "span(window(signal('dial_2.angle_rad'), 1.5, 3.0)) <= 0.012",
+              "description": "Code wheels not operated do not follow",
+              "evidence": "physics"
+            },
+            {
+              "id": "dial_1_target",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "abs(last(window(signal('dial_1.angle_rad'), 3.0, 4.5)) - 0.0) <= 0.012",
+              "description": "The operated wheel does reach the correct code position",
+              "evidence": "physics"
+            },
+            {
+              "id": "dial_1_moved",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "span(window(signal('dial_1.angle_rad'), 3.0, 4.5)) >= 0.5",
+              "description": "Independent adjustment does produce source wheel rotation",
+              "evidence": "physics"
+            },
+            {
+              "id": "independent_1_0",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "span(window(signal('dial_0.angle_rad'), 3.0, 4.5)) <= 0.012",
+              "description": "Code wheels not operated do not follow",
+              "evidence": "physics"
+            },
+            {
+              "id": "independent_1_2",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "span(window(signal('dial_2.angle_rad'), 3.0, 4.5)) <= 0.012",
+              "description": "Code wheels not operated do not follow",
+              "evidence": "physics"
+            },
+            {
+              "id": "dial_2_target",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "abs(last(window(signal('dial_2.angle_rad'), 4.5, 6.0)) - 0.0) <= 0.012",
+              "description": "The operated wheel does reach the correct code position",
+              "evidence": "physics"
+            },
+            {
+              "id": "dial_2_moved",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "span(window(signal('dial_2.angle_rad'), 4.5, 6.0)) >= 0.5",
+              "description": "Independent adjustment does produce source wheel rotation",
+              "evidence": "physics"
+            },
+            {
+              "id": "independent_2_0",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "span(window(signal('dial_0.angle_rad'), 4.5, 6.0)) <= 0.012",
+              "description": "Code wheels not operated do not follow",
+              "evidence": "physics"
+            },
+            {
+              "id": "independent_2_1",
+              "task_ids": [
+                "BM18-F01"
+              ],
+              "expression": "span(window(signal('dial_1.angle_rad'), 4.5, 6.0)) <= 0.012",
+              "description": "Code wheels not operated do not follow",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_open",
+              "task_ids": [
+                "BM18-F04"
+              ],
+              "expression": "abs(last(window(signal('bolt.position_m'), 6.0, 7.5)) - 0.012) <= 0.0005",
+              "description": "First unlock with the correct code",
+              "evidence": "physics"
+            },
+            {
+              "id": "insert_back",
+              "task_ids": [
+                "BM18-F04"
+              ],
+              "expression": "abs(last(window(signal('bolt.position_m'), 7.5, 9.0))) <= 0.0005",
+              "description": "Actually insert the latch bolt back",
+              "evidence": "physics"
+            },
+            {
+              "id": "scrambled_locked",
+              "task_ids": [
+                "BM18-F04"
+              ],
+              "expression": "max(window(signal('bolt.position_m'), 10.5, 12.0)) <= 0.001",
+              "description": "After scrambling the code, normal bolt extraction is still blocked",
+              "evidence": "physics"
+            },
+            {
+              "id": "second_open",
+              "task_ids": [
+                "BM18-F04"
+              ],
+              "expression": "abs(last(signal('bolt.position_m')) - 0.012) <= 0.0005",
+              "description": "Unlock again after setting the correct code again",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "only_digit_1_wrong",
+          "description": "",
+          "duration_s": 3.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "dial_0",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.6283185307179586,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_1",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_2",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "bolt",
+              "start_s": 1.5,
+              "end_s": 3.0,
+              "mode": "position",
+              "value": 0.012,
+              "max_effort": 5.0,
+              "gain": 1000.0,
+              "damping": 10.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "code_0",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(last(window(signal('dial_0.angle_rad'), 0, 1.5)) - 0.6283185307179586) <= 0.012",
+              "description": "The actual code wheels meet the premise that this one digit alone is set wrong",
+              "evidence": "physics"
+            },
+            {
+              "id": "code_1",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(last(window(signal('dial_1.angle_rad'), 0, 1.5)) - 0.0) <= 0.012",
+              "description": "The actual code wheels meet the premise that this one digit alone is set wrong",
+              "evidence": "physics"
+            },
+            {
+              "id": "code_2",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(last(window(signal('dial_2.angle_rad'), 0, 1.5)) - 0.0) <= 0.012",
+              "description": "The actual code wheels meet the premise that this one digit alone is set wrong",
+              "evidence": "physics"
+            },
+            {
+              "id": "initial_inserted",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(first(signal('bolt.position_m'))) <= 0.0005",
+              "description": "The latch bolt is initially fully inserted",
+              "evidence": "physics"
+            },
+            {
+              "id": "wrong_blocked",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "max(window(signal('bolt.position_m'), 1.5, 3.0)) <= 0.001",
+              "description": "The same normal unlocking force cannot extract the latch bolt with a wrong code",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "only_digit_2_wrong",
+          "description": "",
+          "duration_s": 3.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "dial_0",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_1",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.6283185307179586,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_2",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "bolt",
+              "start_s": 1.5,
+              "end_s": 3.0,
+              "mode": "position",
+              "value": 0.012,
+              "max_effort": 5.0,
+              "gain": 1000.0,
+              "damping": 10.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "code_0",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(last(window(signal('dial_0.angle_rad'), 0, 1.5)) - 0.0) <= 0.012",
+              "description": "The actual code wheels meet the premise that this one digit alone is set wrong",
+              "evidence": "physics"
+            },
+            {
+              "id": "code_1",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(last(window(signal('dial_1.angle_rad'), 0, 1.5)) - 0.6283185307179586) <= 0.012",
+              "description": "The actual code wheels meet the premise that this one digit alone is set wrong",
+              "evidence": "physics"
+            },
+            {
+              "id": "code_2",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(last(window(signal('dial_2.angle_rad'), 0, 1.5)) - 0.0) <= 0.012",
+              "description": "The actual code wheels meet the premise that this one digit alone is set wrong",
+              "evidence": "physics"
+            },
+            {
+              "id": "initial_inserted",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(first(signal('bolt.position_m'))) <= 0.0005",
+              "description": "The latch bolt is initially fully inserted",
+              "evidence": "physics"
+            },
+            {
+              "id": "wrong_blocked",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "max(window(signal('bolt.position_m'), 1.5, 3.0)) <= 0.001",
+              "description": "The same normal unlocking force cannot extract the latch bolt with a wrong code",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "only_digit_3_wrong",
+          "description": "",
+          "duration_s": 3.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "dial_0",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_1",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "dial_2",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.6283185307179586,
+              "max_effort": 0.08,
+              "gain": 1.5,
+              "damping": 0.025,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "bolt",
+              "start_s": 1.5,
+              "end_s": 3.0,
+              "mode": "position",
+              "value": 0.012,
+              "max_effort": 5.0,
+              "gain": 1000.0,
+              "damping": 10.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "code_0",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(last(window(signal('dial_0.angle_rad'), 0, 1.5)) - 0.0) <= 0.012",
+              "description": "The actual code wheels meet the premise that this one digit alone is set wrong",
+              "evidence": "physics"
+            },
+            {
+              "id": "code_1",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(last(window(signal('dial_1.angle_rad'), 0, 1.5)) - 0.0) <= 0.012",
+              "description": "The actual code wheels meet the premise that this one digit alone is set wrong",
+              "evidence": "physics"
+            },
+            {
+              "id": "code_2",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(last(window(signal('dial_2.angle_rad'), 0, 1.5)) - 0.6283185307179586) <= 0.012",
+              "description": "The actual code wheels meet the premise that this one digit alone is set wrong",
+              "evidence": "physics"
+            },
+            {
+              "id": "initial_inserted",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "abs(first(signal('bolt.position_m'))) <= 0.0005",
+              "description": "The latch bolt is initially fully inserted",
+              "evidence": "physics"
+            },
+            {
+              "id": "wrong_blocked",
+              "task_ids": [
+                "BM18-F05"
+              ],
+              "expression": "max(window(signal('bolt.position_m'), 1.5, 3.0)) <= 0.001",
+              "description": "The same normal unlocking force cannot extract the latch bolt with a wrong code",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "dial_0": {
+          "operations": [
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 8,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 12,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_1_wrong",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_2_wrong",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_3_wrong",
+              "action_index": 0,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "dial_nm"
+          ]
+        },
+        "dial_1": {
+          "operations": [
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 9,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 13,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_1_wrong",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_2_wrong",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_3_wrong",
+              "action_index": 1,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "dial_nm"
+          ]
+        },
+        "dial_2": {
+          "operations": [
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 10,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 14,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_1_wrong",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_2_wrong",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_3_wrong",
+              "action_index": 2,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "dial_nm"
+          ]
+        },
+        "bolt": {
+          "operations": [
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 6,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 11,
+              "mode": "position"
+            },
+            {
+              "trial": "independence_and_complete_use",
+              "action_index": 15,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_1_wrong",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_2_wrong",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "only_digit_3_wrong",
+              "action_index": 3,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "bolt_force_n"
+          ]
+        }
+      },
+      "signal_uses": {
+        "bolt.position_m": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "initial_bolt",
+            "description": "The source initial latch bolt is at the inserted position"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "first_open",
+            "description": "First unlock with the correct code"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "insert_back",
+            "description": "Actually insert the latch bolt back"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "scrambled_locked",
+            "description": "After scrambling the code, normal bolt extraction is still blocked"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "second_open",
+            "description": "Unlock again after setting the correct code again"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "initial_inserted",
+            "description": "The latch bolt is initially fully inserted"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "wrong_blocked",
+            "description": "The same normal unlocking force cannot extract the latch bolt with a wrong code"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "initial_inserted",
+            "description": "The latch bolt is initially fully inserted"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "wrong_blocked",
+            "description": "The same normal unlocking force cannot extract the latch bolt with a wrong code"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "initial_inserted",
+            "description": "The latch bolt is initially fully inserted"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "wrong_blocked",
+            "description": "The same normal unlocking force cannot extract the latch bolt with a wrong code"
+          }
+        ],
+        "dial_0.angle_rad": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_0_target",
+            "description": "The operated wheel does reach the correct code position"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_0_moved",
+            "description": "Independent adjustment does produce source wheel rotation"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_1_0",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_2_0",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "code_0",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "code_0",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "code_0",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          }
+        ],
+        "dial_1.angle_rad": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_0_1",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_1_target",
+            "description": "The operated wheel does reach the correct code position"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_1_moved",
+            "description": "Independent adjustment does produce source wheel rotation"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_2_1",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "code_1",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "code_1",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "code_1",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          }
+        ],
+        "dial_2.angle_rad": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_0_2",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_1_2",
+            "description": "Code wheels not operated do not follow"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_2_target",
+            "description": "The operated wheel does reach the correct code position"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_2_moved",
+            "description": "Independent adjustment does produce source wheel rotation"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "code_2",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "code_2",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "code_2",
+            "description": "The actual code wheels meet the premise that this one digit alone is set wrong"
+          }
+        ]
+      },
+      "coverage": {
+        "BM18-F01": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_0_target",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_0_moved",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_0_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_0_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_1_target",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_1_moved",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_1_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_1_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_2_target",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "dial_2_moved",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_2_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "independent_2_1",
+            "evidence": "physics"
+          }
+        ],
+        "BM18-F04": [
+          {
+            "trial": "independence_and_complete_use",
+            "check": "initial_bolt",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "first_open",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "insert_back",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "scrambled_locked",
+            "evidence": "physics"
+          },
+          {
+            "trial": "independence_and_complete_use",
+            "check": "second_open",
+            "evidence": "physics"
+          }
+        ],
+        "BM18-F05": [
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "code_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "code_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "code_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "initial_inserted",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_1_wrong",
+            "check": "wrong_blocked",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "code_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "code_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "code_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "initial_inserted",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_2_wrong",
+            "check": "wrong_blocked",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "code_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "code_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "code_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "initial_inserted",
+            "evidence": "physics"
+          },
+          {
+            "trial": "only_digit_3_wrong",
+            "check": "wrong_blocked",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 32,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 1,
+    "physics_expressions_evaluated": 32,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416931.233433,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM18.meta.json"
+  }
+}

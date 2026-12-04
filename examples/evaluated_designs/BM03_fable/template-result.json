@@ -1,0 +1,1499 @@
+{
+  "status": "PASS",
+  "issues": [],
+  "attempt": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001",
+  "tests": [
+    {
+      "test_id": "continuous_wiping",
+      "execution_started": true,
+      "physical_pass": true,
+      "execution_status": "completed",
+      "assertions": [
+        {
+          "id": "complete_sweeps",
+          "task_ids": [
+            "BM03-F01",
+            "BM03-F04"
+          ],
+          "description": "Count of complete round-trip cycles; a single swing cannot pose as continuous round trips",
+          "expression": "cycles(signal('wiper.angle_rad'), 1.2217304763960306, 0.05235987755982989) >= 3",
+          "passed": true,
+          "observed_operands": [
+            3.0,
+            3.0
+          ]
+        },
+        {
+          "id": "links_attached",
+          "task_ids": [
+            "BM03-F05"
+          ],
+          "description": "The original linkage connections stay undetached throughout the whole process",
+          "expression": "max(signal('link.max_separation_m')) <= 0.0005",
+          "passed": true,
+          "observed_operands": [
+            1.1674938768221379e-06,
+            0.0005
+          ]
+        },
+        {
+          "id": "actual_input_cycles",
+          "task_ids": [
+            "BM03-F03",
+            "BM03-F04",
+            "BM03-F05"
+          ],
+          "description": "The actual input completes the required number of revolutions, and unfinished revolutions cannot be counted as complete just because time has passed",
+          "expression": "last(signal('input.completed_turns')) >= 3",
+          "passed": true,
+          "observed_operands": [
+            3.0,
+            3.0
+          ]
+        },
+        {
+          "id": "same_phase_return",
+          "task_ids": [
+            "BM03-F03",
+            "BM03-F04"
+          ],
+          "description": "Each time the actual input turns back to the same phase, the wiper returns to its original angle",
+          "expression": "max(signal('wiper.max_cycle_return_error_rad')) <= 0.05235987755982989",
+          "passed": true,
+          "observed_operands": [
+            1.8387060725063723e-05,
+            0.05235987755982989
+          ]
+        },
+        {
+          "id": "total_input_progress",
+          "task_ids": [
+            "BM03-F05"
+          ],
+          "description": "The input keeps making actual progress under finite drive",
+          "expression": "last(signal('input.angle_rad')) - first(signal('input.angle_rad')) >= 3 * 6.233185307179586",
+          "passed": true,
+          "observed_operands": [
+            22.62330037032821,
+            18.69955592153876
+          ]
+        }
+      ],
+      "native_summary_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/summary.json",
+      "native_csv_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/motion.csv",
+      "native_poses_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/body_poses.jsonl",
+      "geometry_audit": {
+        "schema_version": "slim_geometry_audit_v1",
+        "passed": true,
+        "audit_implementation_sha256": "584697a376ca5e0b092399a14d214ac7601fb0dccbf43f0e19e48c36bfbd6604",
+        "checked_solver_samples": 49,
+        "available_solver_samples": 241,
+        "intersecting_candidates": 0,
+        "max_overlap_m3": 0.0,
+        "boolean_checks": 0,
+        "clearance_queries": 0,
+        "clearance_queries_deferred": 0,
+        "cached_proof_samples": 0,
+        "cached_proof_solver_samples": 0,
+        "cached_proof_pairs": {},
+        "unchanged_pair_checks_reused": 48,
+        "unchanged_pair_policy": "Exact unchanged relative pose and identical active local exclusions within this source-bound audit; moving-to-static pairs remain checked",
+        "containment": {
+          "source_part_counts": {
+            "base_frame": 2,
+            "coupler_link": 1,
+            "drive_crank": 3,
+            "windshield_glass": 1,
+            "wiper_rocker": 5
+          },
+          "witness_counts": {
+            "base_frame": 2,
+            "coupler_link": 1,
+            "drive_crank": 3,
+            "windshield_glass": 1,
+            "wiper_rocker": 5
+          },
+          "step_classification_queries": 158,
+          "mesh_part_contains_calls": 0,
+          "step_classifier_tolerance_mm": 1e-07,
+          "material_semantics": "union of original closed parts; cavities retained within each part"
+        },
+        "clearance_proof_policy": {
+          "source": "original_step_brep",
+          "numerical_margin_m": 1e-08,
+          "motion_bound": "relative translation + 2*source radius*sin(relative rotation angle/2)",
+          "uses_assumed_joint_rigidity": false,
+          "counter_unit": "body_pair_at_solver_sample"
+        },
+        "boolean_roundoff_volume_m3": 1e-12,
+        "violations": [],
+        "scope": "Original geometry at uniform 10 Hz saved poses with exact endpoints; no claim for unsampled states or continuous time",
+        "elapsed_seconds": 3.4010203201323748,
+        "candidate_solver_samples": 49,
+        "sampling_policy": {
+          "schema_version": "0.1",
+          "mode": "progressive_saved_trace_uniform_10hz",
+          "nominal_interval_s": 0.1,
+          "original_saved_sample_count": 241,
+          "selected_sample_count": 49,
+          "selected_source_indices": [
+            0,
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            110,
+            115,
+            120,
+            125,
+            130,
+            135,
+            140,
+            145,
+            150,
+            155,
+            160,
+            165,
+            170,
+            175,
+            180,
+            185,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            225,
+            230,
+            235,
+            240
+          ],
+          "trace_endpoints_retained": true,
+          "phase_boundaries_forced": false,
+          "contact_transitions_forced": false,
+          "progressive_pair_budget_enabled": false,
+          "every_saved_pose_mesh_audited": false,
+          "stop_rule": "first_confirmed_violation"
+        },
+        "audited_source_indices": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          145,
+          150,
+          155,
+          160,
+          165,
+          170,
+          175,
+          180,
+          185,
+          190,
+          195,
+          200,
+          205,
+          210,
+          215,
+          220,
+          225,
+          230,
+          235,
+          240
+        ]
+      },
+      "trace_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/native-trace.json"
+    }
+  ],
+  "completed_tests": [
+    {
+      "test_id": "continuous_wiping",
+      "execution_started": true,
+      "physical_pass": true,
+      "execution_status": "completed",
+      "assertions": [
+        {
+          "id": "complete_sweeps",
+          "task_ids": [
+            "BM03-F01",
+            "BM03-F04"
+          ],
+          "description": "Count of complete round-trip cycles; a single swing cannot pose as continuous round trips",
+          "expression": "cycles(signal('wiper.angle_rad'), 1.2217304763960306, 0.05235987755982989) >= 3",
+          "passed": true,
+          "observed_operands": [
+            3.0,
+            3.0
+          ]
+        },
+        {
+          "id": "links_attached",
+          "task_ids": [
+            "BM03-F05"
+          ],
+          "description": "The original linkage connections stay undetached throughout the whole process",
+          "expression": "max(signal('link.max_separation_m')) <= 0.0005",
+          "passed": true,
+          "observed_operands": [
+            1.1674938768221379e-06,
+            0.0005
+          ]
+        },
+        {
+          "id": "actual_input_cycles",
+          "task_ids": [
+            "BM03-F03",
+            "BM03-F04",
+            "BM03-F05"
+          ],
+          "description": "The actual input completes the required number of revolutions, and unfinished revolutions cannot be counted as complete just because time has passed",
+          "expression": "last(signal('input.completed_turns')) >= 3",
+          "passed": true,
+          "observed_operands": [
+            3.0,
+            3.0
+          ]
+        },
+        {
+          "id": "same_phase_return",
+          "task_ids": [
+            "BM03-F03",
+            "BM03-F04"
+          ],
+          "description": "Each time the actual input turns back to the same phase, the wiper returns to its original angle",
+          "expression": "max(signal('wiper.max_cycle_return_error_rad')) <= 0.05235987755982989",
+          "passed": true,
+          "observed_operands": [
+            1.8387060725063723e-05,
+            0.05235987755982989
+          ]
+        },
+        {
+          "id": "total_input_progress",
+          "task_ids": [
+            "BM03-F05"
+          ],
+          "description": "The input keeps making actual progress under finite drive",
+          "expression": "last(signal('input.angle_rad')) - first(signal('input.angle_rad')) >= 3 * 6.233185307179586",
+          "passed": true,
+          "observed_operands": [
+            22.62330037032821,
+            18.69955592153876
+          ]
+        }
+      ],
+      "native_summary_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/summary.json",
+      "native_csv_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/motion.csv",
+      "native_poses_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/body_poses.jsonl",
+      "geometry_audit": {
+        "schema_version": "slim_geometry_audit_v1",
+        "passed": true,
+        "audit_implementation_sha256": "584697a376ca5e0b092399a14d214ac7601fb0dccbf43f0e19e48c36bfbd6604",
+        "checked_solver_samples": 49,
+        "available_solver_samples": 241,
+        "intersecting_candidates": 0,
+        "max_overlap_m3": 0.0,
+        "boolean_checks": 0,
+        "clearance_queries": 0,
+        "clearance_queries_deferred": 0,
+        "cached_proof_samples": 0,
+        "cached_proof_solver_samples": 0,
+        "cached_proof_pairs": {},
+        "unchanged_pair_checks_reused": 48,
+        "unchanged_pair_policy": "Exact unchanged relative pose and identical active local exclusions within this source-bound audit; moving-to-static pairs remain checked",
+        "containment": {
+          "source_part_counts": {
+            "base_frame": 2,
+            "coupler_link": 1,
+            "drive_crank": 3,
+            "windshield_glass": 1,
+            "wiper_rocker": 5
+          },
+          "witness_counts": {
+            "base_frame": 2,
+            "coupler_link": 1,
+            "drive_crank": 3,
+            "windshield_glass": 1,
+            "wiper_rocker": 5
+          },
+          "step_classification_queries": 158,
+          "mesh_part_contains_calls": 0,
+          "step_classifier_tolerance_mm": 1e-07,
+          "material_semantics": "union of original closed parts; cavities retained within each part"
+        },
+        "clearance_proof_policy": {
+          "source": "original_step_brep",
+          "numerical_margin_m": 1e-08,
+          "motion_bound": "relative translation + 2*source radius*sin(relative rotation angle/2)",
+          "uses_assumed_joint_rigidity": false,
+          "counter_unit": "body_pair_at_solver_sample"
+        },
+        "boolean_roundoff_volume_m3": 1e-12,
+        "violations": [],
+        "scope": "Original geometry at uniform 10 Hz saved poses with exact endpoints; no claim for unsampled states or continuous time",
+        "elapsed_seconds": 3.4010203201323748,
+        "candidate_solver_samples": 49,
+        "sampling_policy": {
+          "schema_version": "0.1",
+          "mode": "progressive_saved_trace_uniform_10hz",
+          "nominal_interval_s": 0.1,
+          "original_saved_sample_count": 241,
+          "selected_sample_count": 49,
+          "selected_source_indices": [
+            0,
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            105,
+            110,
+            115,
+            120,
+            125,
+            130,
+            135,
+            140,
+            145,
+            150,
+            155,
+            160,
+            165,
+            170,
+            175,
+            180,
+            185,
+            190,
+            195,
+            200,
+            205,
+            210,
+            215,
+            220,
+            225,
+            230,
+            235,
+            240
+          ],
+          "trace_endpoints_retained": true,
+          "phase_boundaries_forced": false,
+          "contact_transitions_forced": false,
+          "progressive_pair_budget_enabled": false,
+          "every_saved_pose_mesh_audited": false,
+          "stop_rule": "first_confirmed_violation"
+        },
+        "audited_source_indices": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          145,
+          150,
+          155,
+          160,
+          165,
+          170,
+          175,
+          180,
+          185,
+          190,
+          195,
+          200,
+          205,
+          210,
+          215,
+          220,
+          225,
+          230,
+          235,
+          240
+        ]
+      },
+      "trace_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/native-trace.json"
+    }
+  ],
+  "motions": [
+    {
+      "id": "continuous_wiping",
+      "label": "continuous_wiping",
+      "load_case_id": "continuous_wiping",
+      "motion_model_path": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/replay/original-body-local.glb",
+      "scene_path": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/replay/scene.json",
+      "replay_path": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/replay/replay.json",
+      "motion_trace": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/native-trace.json",
+      "motion_frame_count": 241,
+      "replay_version": "7e87bd0ba6219d01f57b0c33e4537f5736c4140a865be94d3aefa2d158ef5eae"
+    }
+  ],
+  "geometry": {
+    "schema_version": "slim_geometry_v1",
+    "scene_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/scene.json",
+    "scene_sha256": "dfc593e8c1ecfe4264a6e383e2a3d0f5de5db5494081fe49c37076af8fe9a9f1",
+    "units": "m",
+    "input_units": "mm",
+    "bodies": [
+      {
+        "id": "base_frame",
+        "fixed": true,
+        "color": [
+          0.3,
+          0.34,
+          0.38,
+          1.0
+        ],
+        "position_m": [
+          0.04657120757525405,
+          0.00398059799278296,
+          -0.005606105558055131
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          0.04657120757525405,
+          0.00398059799278296,
+          -0.005606105558055131
+        ],
+        "density_kg_m3": 2700.0,
+        "mass_kg": 0.5777962747926778,
+        "volume_m3": 0.00021399862029358437,
+        "inertia_kg_m2": [
+          [
+            0.0005257077889451205,
+            -1.3636072529122283e-05,
+            -9.925961933682833e-05
+          ],
+          [
+            -1.3636072529122283e-05,
+            0.0017961885663459762,
+            -3.6940021356889376e-06
+          ],
+          [
+            -9.925961933682833e-05,
+            -3.6940021356889376e-06,
+            0.0022136846024378345
+          ]
+        ],
+        "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-001.obj",
+        "audit_mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-001.obj",
+        "mesh_sha256": "e36a6681738e5c4c002bd4fd9414f64b61243d93f35a722df75075b1b8c391ba",
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-001.step",
+        "source_sha256": "c819232e7f52a55ef5309c669cede4a535edf6a0a3bd843570f0e9271eadd709",
+        "source_stat": [
+          58165,
+          1789580780661108604,
+          872303089
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1",
+          "solid_2"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-001.obj",
+            "sha256": "8dcb8ac426cc7ba6a3badaea690c8df6d2385d22e5d88de446fccd0b265dc25f",
+            "vertex_count": 2980,
+            "triangle_count": 5980,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_2",
+            "source_node": "solid_2",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-002.obj",
+            "sha256": "b99863a75a16773078c0fbdf3fbb0f67d2272989341c71fef29d4a418b9c8aa0",
+            "vertex_count": 420,
+            "triangle_count": 840,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": true,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 0,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 6820
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      },
+      {
+        "id": "coupler_link",
+        "fixed": false,
+        "color": [
+          0.83,
+          0.74,
+          0.3,
+          1.0
+        ],
+        "position_m": [
+          0.0750769230769236,
+          0.027630700702328887,
+          0.02499999999999994
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          0.0750769230769236,
+          0.027630700702328887,
+          0.02499999999999994
+        ],
+        "density_kg_m3": 2700.0,
+        "mass_kg": 0.021285144129222913,
+        "volume_m3": 7.883386714527004e-06,
+        "inertia_kg_m2": [
+          [
+            2.9357062995225763e-06,
+            -6.991878511819331e-06,
+            2.5145709514617923e-20
+          ],
+          [
+            -6.991878511819331e-06,
+            1.9360496513371932e-05,
+            -7.543712854385377e-21
+          ],
+          [
+            2.5145709514617923e-20,
+            -7.543712854385377e-21,
+            2.2168491948119186e-05
+          ]
+        ],
+        "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-002.obj",
+        "audit_mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-002.obj",
+        "mesh_sha256": "11789ce3dbf8f1cb2167cdc80d996466d63bbfdab894a0af3e815c17986b4f27",
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-002.step",
+        "source_sha256": "368d81a43b1a14269f28e9e940764dfdc8140544cd3f5bad643329aa00a3047c",
+        "source_stat": [
+          28090,
+          1789580780667971724,
+          872368668
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-001.obj",
+            "sha256": "11789ce3dbf8f1cb2167cdc80d996466d63bbfdab894a0af3e815c17986b4f27",
+            "vertex_count": 748,
+            "triangle_count": 1500,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": true,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 0,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 1500
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      },
+      {
+        "id": "drive_crank",
+        "fixed": false,
+        "color": [
+          0.85,
+          0.35,
+          0.12,
+          1.0
+        ],
+        "position_m": [
+          0.00614021594955041,
+          0.0022675808075784763,
+          0.003932192428124111
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          0.00614021594955041,
+          0.0022675808075784763,
+          0.003932192428124111
+        ],
+        "density_kg_m3": 7800.0,
+        "mass_kg": 0.08652428145851307,
+        "volume_m3": 1.1092856597245265e-05,
+        "inertia_kg_m2": [
+          [
+            3.8608118653840585e-05,
+            -3.853268061918371e-06,
+            -8.555850832483185e-06
+          ],
+          [
+            -3.853268061918371e-06,
+            4.7667198862319355e-05,
+            -3.117041742866813e-06
+          ],
+          [
+            -8.555850832483185e-06,
+            -3.117041742866813e-06,
+            1.578800254709613e-05
+          ]
+        ],
+        "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-003.obj",
+        "audit_mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-003.obj",
+        "mesh_sha256": "e3ede4ec74629a76af461f70dfbe89bea2bc71e90d2dbd2b57abcaeb1dbec881",
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-003.step",
+        "source_sha256": "086a60925fd6187a13ab6cbadaa3a8d6af902a605f4b4a59bafd10ece26c2c60",
+        "source_stat": [
+          44993,
+          1789580780677571857,
+          872368674
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1",
+          "solid_2",
+          "solid_3"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-001.obj",
+            "sha256": "646e231e7bd13a91a0e9a208802a059d9b9ad6e5b91687fa295823b0e3e8a0f9",
+            "vertex_count": 320,
+            "triangle_count": 636,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_2",
+            "source_node": "solid_2",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-002.obj",
+            "sha256": "cce04f0d446f282292776b27587f1b1dfdd4cddf1fd66ec68452da072a6b1eab",
+            "vertex_count": 420,
+            "triangle_count": 836,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_3",
+            "source_node": "solid_3",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-003.obj",
+            "sha256": "315229714bd1b6d2cf6ed445d9a70aec03372cf62abb0d186e0356279cd797cc",
+            "vertex_count": 213,
+            "triangle_count": 422,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [
+          {
+            "type": "capsule",
+            "center_source_m": [
+              0.028153846153846,
+              0.010361512763374,
+              0.0245
+            ],
+            "axis_source": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius_m": 0.004,
+            "straight_length_m": 0.001,
+            "source_cylinder_length_m": 0.009000000000000001,
+            "proof": {
+              "method": "OCCT non-destructive Cut(complete_source_derived_cylinder, original_solid)",
+              "cut_is_done": true,
+              "missing_volume_mm3": 0.0,
+              "candidate_cylinder_volume_mm3": 452.3893421169302,
+              "source_cylinder_face_indices": [
+                3
+              ],
+              "source_face_axial_intervals_mm": [
+                [
+                  20.0,
+                  29.0
+                ]
+              ],
+              "source_axis_anchor_mm": [
+                28.153846153846,
+                10.361512763374,
+                0.0
+              ],
+              "source_cylinder_axial_interval_mm": [
+                20.0,
+                29.0
+              ],
+              "capsule_containment": "Same radius; straight segment length L-2r; hemispherical ends stay between the containing cylinder end planes",
+              "original_solid_modified": false
+            },
+            "source_solid_id": "solid_2",
+            "center_local_m": [
+              0.022013630204295594,
+              0.008093931955795523,
+              0.02056780757187589
+            ]
+          }
+        ],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": false,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 1,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 1894
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      },
+      {
+        "id": "windshield_glass",
+        "fixed": true,
+        "color": [
+          0.62,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "position_m": [
+          0.06,
+          0.1475,
+          0.02
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          0.06,
+          0.1475,
+          0.02
+        ],
+        "density_kg_m3": 2500.0,
+        "mass_kg": 0.561,
+        "volume_m3": 0.0002244,
+        "inertia_kg_m2": [
+          [
+            0.00127351675,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.005405048,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.00667706875
+          ]
+        ],
+        "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-004.obj",
+        "audit_mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-004.obj",
+        "mesh_sha256": "c8fcdc51165cf0f0627b79d0968a77ca182bb4cfe5ddcd14e02334d30f0ffb07",
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-004.step",
+        "source_sha256": "d062ba304a5ac687864aa366210be16e8b882522dd81c3e5b1a615c08c514059",
+        "source_stat": [
+          18506,
+          1789580780682951710,
+          872368663
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-004-solid-001.obj",
+            "sha256": "c8fcdc51165cf0f0627b79d0968a77ca182bb4cfe5ddcd14e02334d30f0ffb07",
+            "vertex_count": 306,
+            "triangle_count": 608,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": true,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 0,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 608
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      },
+      {
+        "id": "wiper_rocker",
+        "fixed": false,
+        "color": [
+          0.16,
+          0.5,
+          0.72,
+          1.0
+        ],
+        "position_m": [
+          0.1331280069593006,
+          0.0676110828809318,
+          0.029688610042375205
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          0.1331280069593006,
+          0.0676110828809318,
+          0.029688610042375205
+        ],
+        "density_kg_m3": 2700.0,
+        "mass_kg": 0.07117356989289328,
+        "volume_m3": 2.6360581441812325e-05,
+        "inertia_kg_m2": [
+          [
+            0.00026136433717572347,
+            -0.00011948288918918026,
+            -6.482075826970834e-06
+          ],
+          [
+            -0.00011948288918918026,
+            7.605532702708654e-05,
+            -1.3229294672519258e-05
+          ],
+          [
+            -6.482075826970834e-06,
+            -1.3229294672519258e-05,
+            0.00032050235242016235
+          ]
+        ],
+        "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-005.obj",
+        "audit_mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-005.obj",
+        "mesh_sha256": "28af4c03da95b03d627a4685f94bd8193fe31251b352739e19c8a94ad3a7e7bc",
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-005.step",
+        "source_sha256": "797b0bd9150249c372a8f0d3a9a8b4c53735f77ba2d3cec089a2273f283ff7f4",
+        "source_stat": [
+          90545,
+          1789580780701520098,
+          872368666
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1",
+          "solid_2",
+          "solid_3",
+          "solid_4",
+          "solid_5"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-001.obj",
+            "sha256": "f7faf36d978e6883ab51df3c85263e3b442d259667b92d660b15675fc6ffb987",
+            "vertex_count": 420,
+            "triangle_count": 836,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_2",
+            "source_node": "solid_2",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-002.obj",
+            "sha256": "9594b61d3d207a5b8864fee83db3563578625abc0dce74aca5b0efb8499ef24d",
+            "vertex_count": 24,
+            "triangle_count": 44,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_3",
+            "source_node": "solid_3",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-003.obj",
+            "sha256": "3b3884bcc35346e9282f71b79504784eba86330aaff7ac59fa9cddd03e695037",
+            "vertex_count": 24,
+            "triangle_count": 44,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_4",
+            "source_node": "solid_4",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-004.obj",
+            "sha256": "3cd8b962348ae7f9f5453d45ae361a1112cde921fb6e04cfe50a5792ca5e3fff",
+            "vertex_count": 420,
+            "triangle_count": 836,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_5",
+            "source_node": "solid_5",
+            "mesh_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-005.obj",
+            "sha256": "0da39cb5386dd9c2c0e46081a2303033b49ad65d453e163289c2ffac6cecb748",
+            "vertex_count": 270,
+            "triangle_count": 536,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [
+          {
+            "type": "capsule",
+            "center_source_m": [
+              0.122,
+              0.044899888641287,
+              0.0265
+            ],
+            "axis_source": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius_m": 0.004,
+            "straight_length_m": 0.003,
+            "source_cylinder_length_m": 0.011,
+            "proof": {
+              "method": "OCCT non-destructive Cut(complete_source_derived_cylinder, original_solid)",
+              "cut_is_done": true,
+              "missing_volume_mm3": 0.0,
+              "candidate_cylinder_volume_mm3": 552.9203070318038,
+              "source_cylinder_face_indices": [
+                3
+              ],
+              "source_face_axial_intervals_mm": [
+                [
+                  21.0,
+                  32.0
+                ]
+              ],
+              "source_axis_anchor_mm": [
+                122.0,
+                44.899888641287,
+                0.0
+              ],
+              "source_cylinder_axial_interval_mm": [
+                21.0,
+                32.0
+              ],
+              "capsule_containment": "Same radius; straight segment length L-2r; hemispherical ends stay between the containing cylinder end planes",
+              "original_solid_modified": false
+            },
+            "source_solid_id": "solid_1",
+            "center_local_m": [
+              -0.011128006959300607,
+              -0.0227111942396448,
+              -0.0031886100423752055
+            ]
+          },
+          {
+            "type": "capsule",
+            "center_source_m": [
+              0.1,
+              0.0,
+              0.0145
+            ],
+            "axis_source": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "radius_m": 0.005,
+            "straight_length_m": 0.037,
+            "source_cylinder_length_m": 0.047,
+            "proof": {
+              "method": "OCCT non-destructive Cut(complete_source_derived_cylinder, original_solid)",
+              "cut_is_done": true,
+              "missing_volume_mm3": 0.0,
+              "candidate_cylinder_volume_mm3": 3691.3713679680072,
+              "source_cylinder_face_indices": [
+                3
+              ],
+              "source_face_axial_intervals_mm": [
+                [
+                  -9.0,
+                  38.0
+                ]
+              ],
+              "source_axis_anchor_mm": [
+                100.0,
+                0.0,
+                0.0
+              ],
+              "source_cylinder_axial_interval_mm": [
+                -9.0,
+                38.0
+              ],
+              "capsule_containment": "Same radius; straight segment length L-2r; hemispherical ends stay between the containing cylinder end planes",
+              "original_solid_modified": false
+            },
+            "source_solid_id": "solid_4",
+            "center_local_m": [
+              -0.0331280069593006,
+              -0.0676110828809318,
+              -0.015188610042375204
+            ]
+          }
+        ],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": false,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 2,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 2296
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      }
+    ],
+    "model_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/model.glb",
+    "source_bindings": [
+      {
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-001.step",
+        "source_sha256": "c819232e7f52a55ef5309c669cede4a535edf6a0a3bd843570f0e9271eadd709",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 2,
+        "solid_owners": {
+          "solid_1": "base_frame",
+          "solid_2": "base_frame"
+        }
+      },
+      {
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-002.step",
+        "source_sha256": "368d81a43b1a14269f28e9e940764dfdc8140544cd3f5bad643329aa00a3047c",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 1,
+        "solid_owners": {
+          "solid_1": "coupler_link"
+        }
+      },
+      {
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-003.step",
+        "source_sha256": "086a60925fd6187a13ab6cbadaa3a8d6af902a605f4b4a59bafd10ece26c2c60",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 3,
+        "solid_owners": {
+          "solid_1": "drive_crank",
+          "solid_2": "drive_crank",
+          "solid_3": "drive_crank"
+        }
+      },
+      {
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-004.step",
+        "source_sha256": "d062ba304a5ac687864aa366210be16e8b882522dd81c3e5b1a615c08c514059",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 1,
+        "solid_owners": {
+          "solid_1": "windshield_glass"
+        }
+      },
+      {
+        "source_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-005.step",
+        "source_sha256": "797b0bd9150249c372a8f0d3a9a8b4c53735f77ba2d3cec089a2273f283ff7f4",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 5,
+        "solid_owners": {
+          "solid_1": "wiper_rocker",
+          "solid_2": "wiper_rocker",
+          "solid_3": "wiper_rocker",
+          "solid_4": "wiper_rocker",
+          "solid_5": "wiper_rocker"
+        }
+      }
+    ],
+    "errors": [],
+    "geometry_implementation_sha256": "2200222bf5eb8833d750722895c8d82c1102b9f7f338c75d78cdadbb677f5234"
+  },
+  "pending_tests": [],
+  "unrun_tests": [],
+  "execution_mode": "benchmark",
+  "template_result": true,
+  "complete_instance_pass": true,
+  "source_bindings": {
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/model.py": "9cd429a17f4e113d6581fd18939224831fc4cc72a72fd467b6c1d0bf004fdc0a",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-003.step": "086a60925fd6187a13ab6cbadaa3a8d6af902a605f4b4a59bafd10ece26c2c60",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/construction_plan.json": "16c8ef65ac988e79198d0b3f179f6ac4759769fa795eb322f1ecedb14544788c",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/template_adjustment.json": "cd8e5987819c243b5209dd594420b6c08bc9851c0e53a1ec148a3d3c08e1acca",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/DEVELOPMENT_EVIDENCE.md": "eff351a58218b8353e7ab83973e110dba079814bdcfa29d2a28eb98d512f2c38",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-001.step": "c819232e7f52a55ef5309c669cede4a535edf6a0a3bd843570f0e9271eadd709",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-004.step": "d062ba304a5ac687864aa366210be16e8b882522dd81c3e5b1a615c08c514059",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/OPERATING.md": "68da5f8e80f0f802112532f969eb7a7c9d683d7d05f945b7878e23a8307aae82",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-005.step": "797b0bd9150249c372a8f0d3a9a8b4c53735f77ba2d3cec089a2273f283ff7f4",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-002.step": "368d81a43b1a14269f28e9e940764dfdc8140544cd3f5bad643329aa00a3047c",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/parts.json": "7a438dec0b8a61832b00c348a881286f7788e4a0611ea8dc77f4146b6197ee24",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/scene.json": "dfc593e8c1ecfe4264a6e383e2a3d0f5de5db5494081fe49c37076af8fe9a9f1",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/assembly.step": "0b7a157e44de3f3943e6a87ef96e220e534bfb2cfe7397c5895ffb60539d439d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/task.md": "8dfc362c36a804bc29d1fe56bd40382eece8c0773498b3cfbcacea1f8aa7dad0",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/criteria.json": "e04bb3452db74a662ba1ae26973949c49682a7edd4675964ab7e067353b2b30b",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/mode.json": "90d6d453063993415878429222c44d4ecd7101a82db1b5c782768d86beb7042e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/template_source/BM03.py": "44a009d5739fa9de70f4d5f90341b22f6160965a10f23d7a858a9c252d61982e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/prepared.json": "caec67afa691a82817052562d52f310c85195dbaa32704aae92426d0ae0c07fd",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-001.obj": "e36a6681738e5c4c002bd4fd9414f64b61243d93f35a722df75075b1b8c391ba",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-005.obj": "28af4c03da95b03d627a4685f94bd8193fe31251b352739e19c8a94ad3a7e7bc",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-002.obj": "11789ce3dbf8f1cb2167cdc80d996466d63bbfdab894a0af3e815c17986b4f27",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-004.obj": "c8fcdc51165cf0f0627b79d0968a77ca182bb4cfe5ddcd14e02334d30f0ffb07",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/geometry.json": "5b5870afe06025c719631d78200de1e096f718dd5e9b2842ab734ef6847a9541",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/model.glb": "0fd7ceecb93cfa2f0fda0d300b5b00a07105244208cd51dce29d1582b9e9c05f",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-003.obj": "e3ede4ec74629a76af461f70dfbe89bea2bc71e90d2dbd2b57abcaeb1dbec881",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-001.obj": "11789ce3dbf8f1cb2167cdc80d996466d63bbfdab894a0af3e815c17986b4f27",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-003.obj": "3b3884bcc35346e9282f71b79504784eba86330aaff7ac59fa9cddd03e695037",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-002.obj": "9594b61d3d207a5b8864fee83db3563578625abc0dce74aca5b0efb8499ef24d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-004-solid-001.obj": "c8fcdc51165cf0f0627b79d0968a77ca182bb4cfe5ddcd14e02334d30f0ffb07",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-002.obj": "b99863a75a16773078c0fbdf3fbb0f67d2272989341c71fef29d4a418b9c8aa0",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-001.obj": "8dcb8ac426cc7ba6a3badaea690c8df6d2385d22e5d88de446fccd0b265dc25f",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-005.obj": "0da39cb5386dd9c2c0e46081a2303033b49ad65d453e163289c2ffac6cecb748",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-003.obj": "315229714bd1b6d2cf6ed445d9a70aec03372cf62abb0d186e0356279cd797cc",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-001.obj": "f7faf36d978e6883ab51df3c85263e3b442d259667b92d660b15675fc6ffb987",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-001.obj": "646e231e7bd13a91a0e9a208802a059d9b9ad6e5b91687fa295823b0e3e8a0f9",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-004.obj": "3cd8b962348ae7f9f5453d45ae361a1112cde921fb6e04cfe50a5792ca5e3fff",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-002.obj": "cce04f0d446f282292776b27587f1b1dfdd4cddf1fd66ec68452da072a6b1eab"
+  },
+  "criteria_sha256": "e04bb3452db74a662ba1ae26973949c49682a7edd4675964ab7e067353b2b30b",
+  "template_plan": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/plan.json",
+  "template_review": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/template-review.json",
+  "prepared_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/prepared.json",
+  "execution_implementation": {
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/runtime.py": "3905f8c79b25078975b8554d11f97b4327f402a964954b6cc997a062f6578d70",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/runtime_progress.py": "5b37133b943af5296d58d913e291786e6726309397d867e394cbaac87d81cfb8",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/measurements.py": "d2029c29029de6d10a785de574ac2de7138dd62961040faebeadcce9b213aa33",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/contracts.py": "04a66ca02a9be1e7a02ede68c4d6d34fe98e1f3f49aa65c1fa5f9535e8289f10",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/trace_storage.py": "0c5c7040c6077d067dcd3654415751fa39e77fa90a11bdb2d2a017672d6c8334",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/fixed_component_filter.py": "36596871e13e8ec2335c31f0b597b1e64a320a43271be4d6d4edbed3d95752dd",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_contact_filter.py": "082db50d01fdaa12c00de19b023957340fda946d8a77ff087e23d86588c9337e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_contact_normals.py": "9a9fe30caeaca5bf36d02026d58ececadc0e3ef0b6fdd9967aac910648cf5572",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_capsule_contacts.py": "6f13385ce2d982fd196774686b28662ae08dd9e663024f9d44780108f048c300",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_queries.py": "719a332048ec3b691ff6f818c2f32f923b7bd34006232e967f82885e09bbf8d1",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_support.py": "cf788d9741c6df62d096934fcad213f2b846532c5ca007279a087d6b6fe050c1",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/numerical.py": "5134dd8ab38d01b8289dac11301c76ebbddb3c96ade50ed24a94598cd2ea1518",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/equivalent_elasticity.py": "2e58a87c817bf201dde0adfed6852e8709a97b411585371a0b4a0ffda3ea8591",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/equivalent_elastic_compiler.py": "5ff9dfa8120dab65b9e78b87b9159068ee8061ab5c6bafc9747ddbe8501ad2aa",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/equivalent_collision_scope.py": "d7c64bd30f4232f46cff88c9dd55e4560157a9b1a1b9b36cfa8e8ab3d9d87ecd",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/validation_scope.py": "aab8fef5ceb55b2ad91e8a0ae0443f484c59847e5ae7a5b4f6220ff070e02ef6",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/spur_gears.py": "72ee6a72fd56376c5eff7614aac0bdea217bbdf95ef5013f8ab45d2b982d50fb",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/shaft_supports.py": "f8cc4253835fbdb8abcb819b7dbb5247b33e883bbb5d42ab18f66b69fb4c4359",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/measurement_registry.py": "fbe33b73554de58ded38af2da39e76b15ae6d314969c977c4a1b12dc641be7d0",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/alarm_measurements.py": "9e2854f317ddadff61f83cbec9215c6aecba610c140457b2a15a1b88a698839d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/clock_contacts/contact_collector.py": "b3ba60b67ae2dbe61162f4fb864948a9ac047169f6390ade6d6b61db9b56f2ae",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/clock_contacts/calibration_binding.py": "2d58108bcc5c25a98d4dc2ec60c654f31fcfab349e9cd1a12edba84b19af328e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/clock_contacts/runtime_identity.py": "0792e0ee6a6c709ff356167847bd1eb12d1ff8a1bb46ebd5df48d565ab1c45b3",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/template_workflow.py": "f8b372490721f159f27fa7d7ee808cc5674e3ade19bd3919f3f186861e6e5cef",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/template_tasks.py": "d50e544c8530aabf7da3488e12d4875fa7302cddaa6cbccc610ee464e9c3ead8",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/audit.py": "39b6d675786b297197087ca4e3b8490439b372e2019aea9b021820afdbf4c79a",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/geometry.py": "698b2ead886ca95a7aa385803bfd306361385977885838066c0975832270ae89",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/physical_parts.py": "c05b8e926a4d901134a89e2540b1980f49cbf7112e614dd8cc46103e5e586c55",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/static_source_metadata.py": "a1c3516801b62fc438227486526d3b24406e08870e3e0ab14221a8a7042f9c52",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/print_delivery.py": "411d8a17bc3e3f0e4b91fa14af14f9304c29e0c8f08a7b9b4e6b9eb2cd8f9da5",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/step_delivery.py": "5ceb51c206645c7952c14c04940347801b2199fec4f18ff6f80052048a36cc9a",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/runtime.py": "99097502be4aad5d13654f671fa7e2c3c3e71ef1307cac7ab45b498bbb13245b",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/legacy_source_laws.py": "327ab2f6c2b0cb262003869db529ba3cbfb58031c161ba0ee1e330db27f4c1a8",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/observations.py": "bc31a029b43714d87a1e74800aa6179f5015abf53400cee65a5b1aa029cad70c",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/actuators.py": "15ab1e7cef641b16dfedae56a4cb3e47e8067dd55ebe3376e8dee9c1c5a2991c",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/source_loading.py": "7da3867288421540905ee7c0836ab54ab24aa4c8e859373343eec005a0177df0",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/probes_native.py": "d4df73a14cb478c7e3725d07d061a31059750321c6de54965801e439505bc7a4",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/audit_interfaces.py": "a0ae5d501ac7205a277c64683f8701927a8d7a3f0cb2c019ac83a3edcc4b916b",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/__init__.py": "b11cfb53cc4a2ff9288bc861dc09072def3389fa43ca80b616b6949887f511f2",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/native.py": "48736dcfd7b04e23ea28cc47c234d20016a9b40eeac7875bcc73a8b5b9f4def3",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/fixtures.py": "32b3e88c4fbb5748ab274d9baa39965dee916e67d7fccdc71d53c7af6d4ae63a",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/cad_native.py": "2337b97e6522d65d5c39bc8d770c15df91f7efe4d6c430615b2786e659fa3f8f",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/verify_templates.py": "b5f469968653b4cd56231aa833b87ca0e192df0089595a6011630dd705188ea0"
+  },
+  "revision_execution_seconds": 304.9014783501625,
+  "validation_scope": null,
+  "scope": "Existing family-template native tasks; original source geometry audited at 10 Hz saved poses and exact endpoints; no continuous-time claim",
+  "template_evidence_bindings": {
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/template-review.json": "0b3a50df2ddc01cdafc2ade4be0ef7b8399bb202474eff92b7fe903f798e4bfc",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepare-1789580904620904516.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/run-1789581103801840860.request.json": "b58416938abaccbc67fc8f0e9cd2dda224444b53fd06ae4b468e79e651cf34cb",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/run-1789581103801840860.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/precheck-1789581102926498979.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/audit-1789581204055944603.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepare-1789580904620904516.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/precheck-1789581102926498979.request.json": "5c2b4295c36e857ff28e1dbc89604a36877e6a29589bc6a76073d047dcd7f84e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/plan.json": "588048b85568ac18b8ec8bead7be9094fdad3c2ef09a5b191819c4ce9a261dcd",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/plan-1789581102409059976.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepare-1789580904620904516.request.json": "30dda66bd7ec6a32641fb6688ffd8267abfa1a195b311c780d86566a3c882155",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/audit-1789580910233284162.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/audit-1789581204055944603.request.json": "1cf89752301c639635493dc0878a11e3908169d89fb0acfa173ca058929b202e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/precheck-1789581102926498979.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/physical-part-inventory.json": "8e8f98019cff8300d9a823d42068a3721838dbc8c74458436e2dedba8aa9487b",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/audit-1789581204055944603.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/replay-1789581202311944616.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/plan-1789581102409059976.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/run-1789581103801840860.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/audit-1789580910233284162.request.json": "9b72ae7da9476926dead6478420ce83fed63615a8cd0e7132731200faf42d1a5",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/plan-1789581102409059976.request.json": "00f198a2afbaccd56cce71f614fc29ea418023a553012a83780328fe45be2275",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/replay-1789581202311944616.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/audit-1789580910233284162.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/replay-1789581202311944616.request.json": "3cb18a0613c19ed20996a23ef7ab3675456a72b1181979bb71b86de5616bfc1e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/initial-geometry-audit.json": "0da99ae2d180fefeae0c0440c68ac7bc6e7c63ad16bb34ec9a265afe4abc0bb1",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping.outcome.json": "e7860e844b33ecdb81613e54644a56aa47bec521da715d40b1dfa2ec95d9069c",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/prepared.json": "caec67afa691a82817052562d52f310c85195dbaa32704aae92426d0ae0c07fd",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/template/BM03.py": "44a009d5739fa9de70f4d5f90341b22f6160965a10f23d7a858a9c252d61982e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/ADAPTER_REVIEW.md": "4b55fc1166b27c25c3233e07b05babb73df677cf8f92995defcfa485cc70e0df",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/parameter_sources.json": "7068fbc90ee2445789e3b923f290f811913ffce9d191ce1426c1e9a5de48cd4d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/binding.py": "59989d99823c02ad952028121ccedc9d5081ac26fce7047099e1ec453ee56526",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/native-model-binding.json": "002407016b8767bb5e3c0ad8b3bb70deb1f44d3aeade11e2f3c9c9095553a6e7",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/summary.json": "79bd49f505940b97e7d60b6fc89632efeda8e3a7a8f60d20949b670ac5707857",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/body_poses.jsonl": "5c4659a352faa11dda5f1d120830b6b328f60e03a6192bb6dad0e6e67f040269",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/report.json": "769ef8545b84b7d09d20ca29be4bde0e4370fb8e744be8c3313c6f6bd85a4046",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/geometry-audit.json": "e436a58453b983cf389fa530d8689125be95d143ff328844cf85fa72523cb3df",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/protocol.json": "324469a1d791e7566abbeb0facc88dce5c8678cfa8896548f5837aac1234177b",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/native-trace.json": "7e87bd0ba6219d01f57b0c33e4537f5736c4140a865be94d3aefa2d158ef5eae",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/motion.csv": "41e9013c1afc6c67497bda67ec79930409822ad85217fd71745a74afff963f9b",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/replay-assets.json": "8152225f7869a15d35014636c482cae08d486548b6a05a560a27ea741d06397d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/replay/replay.json": "621af7a5336c7887970e36948c8a99dde89880e89c69db1a346be4107deacd3d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/replay/original-body-local.glb": "da7001ff74b9446b26e6c9bb77a034fd38b0934e1e2c1c7a08dad622e74e2dec",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/tests/continuous_wiping/continuous_wiping/replay/scene.json": "e3200abeed4e80dd95658f7ceb8748b4d6f354dd0e9916eb198e448ef5f9b429",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-001.obj": "e36a6681738e5c4c002bd4fd9414f64b61243d93f35a722df75075b1b8c391ba",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-005.obj": "28af4c03da95b03d627a4685f94bd8193fe31251b352739e19c8a94ad3a7e7bc",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-002.obj": "11789ce3dbf8f1cb2167cdc80d996466d63bbfdab894a0af3e815c17986b4f27",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-004.obj": "c8fcdc51165cf0f0627b79d0968a77ca182bb4cfe5ddcd14e02334d30f0ffb07",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/geometry.json": "5b5870afe06025c719631d78200de1e096f718dd5e9b2842ab734ef6847a9541",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/model.glb": "0fd7ceecb93cfa2f0fda0d300b5b00a07105244208cd51dce29d1582b9e9c05f",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-003.obj": "e3ede4ec74629a76af461f70dfbe89bea2bc71e90d2dbd2b57abcaeb1dbec881",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-001.obj": "11789ce3dbf8f1cb2167cdc80d996466d63bbfdab894a0af3e815c17986b4f27",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-003.obj": "3b3884bcc35346e9282f71b79504784eba86330aaff7ac59fa9cddd03e695037",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-002.obj": "9594b61d3d207a5b8864fee83db3563578625abc0dce74aca5b0efb8499ef24d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-004-solid-001.obj": "c8fcdc51165cf0f0627b79d0968a77ca182bb4cfe5ddcd14e02334d30f0ffb07",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-002.obj": "b99863a75a16773078c0fbdf3fbb0f67d2272989341c71fef29d4a418b9c8aa0",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-001.obj": "8dcb8ac426cc7ba6a3badaea690c8df6d2385d22e5d88de446fccd0b265dc25f",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-005.obj": "0da39cb5386dd9c2c0e46081a2303033b49ad65d453e163289c2ffac6cecb748",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-003.obj": "315229714bd1b6d2cf6ed445d9a70aec03372cf62abb0d186e0356279cd797cc",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-001.obj": "f7faf36d978e6883ab51df3c85263e3b442d259667b92d660b15675fc6ffb987",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-001.obj": "646e231e7bd13a91a0e9a208802a059d9b9ad6e5b91687fa295823b0e3e8a0f9",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-004.obj": "3cd8b962348ae7f9f5453d45ae361a1112cde921fb6e04cfe50a5792ca5e3fff",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-002.obj": "cce04f0d446f282292776b27587f1b1dfdd4cddf1fd66ec68452da072a6b1eab",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/binding_checks/fill01/precheck.json": "27f083bf9b99a6c2817eed481bae391bf26dfdf1a1508aa2babbe6a855f619d4",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/binding_checks/fill01/continuous_wiping/native-model-binding.json": "002407016b8767bb5e3c0ad8b3bb70deb1f44d3aeade11e2f3c9c9095553a6e7",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit/phase_plan.json": "b147809830daf644696fd74c0fb423b16c4216e97c40dda6dbd5089225fb0e71",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit/judge_fill_in.md": "c9c05a8e0b9a611250a01e935f4e092a08a3a5662183ee81358fa98d17e4f791",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit/audit_summary.json": "cc10814a4461d726e83bd4f481dd7ec0ea309dc1f6cc72b6aecc3244ef78c426",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit/template_contract.json": "762b2ef5863fbd5ddf295fb265c92bf2cc1e5a54421af309b03fe21bf0a49114",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit/binding.diff": "e192cc6a19e58201f6e192452d6f7a74fe658637a829c8e8e185afcf870ec292",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/phase_plan.json": "b147809830daf644696fd74c0fb423b16c4216e97c40dda6dbd5089225fb0e71",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/judge_fill_in.md": "c9c05a8e0b9a611250a01e935f4e092a08a3a5662183ee81358fa98d17e4f791",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/audit_summary.json": "3cc7a23a5ae733e9182e941ba67dbb36c7f85ede8dd081205da9fb5be7700fac",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/template_contract.json": "762b2ef5863fbd5ddf295fb265c92bf2cc1e5a54421af309b03fe21bf0a49114",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/binding.diff": "b54998f21286f130698aebc4ceb1305ea2b1ad11f67d7d6ee9b2a28e58041c46",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit/original_prefix/summary.json": "8c24c9644c62ae032846bb4c5ca40d9bde63b4664bb408f5e8e55ee0bc933beb",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/phase_001/body_poses.jsonl": "ec5a2278bcf9c03c9cda3ac12e7c961b7267d6eacca73c0fc4c4e980c82dbd9c",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/phase_001/report.json": "d0a5993eb1211c95a60bd214a22ea18fd3fc45b0c829b8ba4c95974799026f99",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/phase_001/protocol.json": "d3ef07cd56ad76e8404564d331a66933ba0c090b371c7fbc56b586d477e2df93",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/phase_001/motion.csv": "61a3ea197ad8538a63dfded4bd1525db1004b3135f59266d589ac32e2877b9fa",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/original_prefix/summary.json": "de673a7cdfa410f80e335de503b71c4e35b97ac529cc39fc55b1c09818571657",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/original_prefix/continuous_wiping/body_poses.jsonl": "ec5a2278bcf9c03c9cda3ac12e7c961b7267d6eacca73c0fc4c4e980c82dbd9c",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/original_prefix/continuous_wiping/report.json": "f9b4cf397cc71c89d1a6843c14a722d0fa287d90aeba0f04c33650379cd16412",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/original_prefix/continuous_wiping/protocol.json": "8c7d73dd598c8f4a3d32a5ea8aaccd7b11290554c6e6cb84ff44bb2ffe34e107",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/original_prefix/continuous_wiping/motion.csv": "61a3ea197ad8538a63dfded4bd1525db1004b3135f59266d589ac32e2877b9fa",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t003_harness_prepare/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t003_harness_prepare/events.jsonl": "ce473d48050c33931a84809f20f05b2885b184e5c465d56f88bb6de5aeabbe7d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t003_harness_prepare/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t003_harness_prepare/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t004_harness_audit/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t004_harness_audit/events.jsonl": "b7657b4b11d6a682cc790214ad2882d410a83d047db7637aabbcd543de93539a",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t004_harness_audit/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t004_harness_audit/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t006_harness_plan/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t006_harness_plan/events.jsonl": "9cf1958aa93a6620d506e37fc8450dc8b119a0ce86d57f207e0ee7eeab2cc096",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t006_harness_plan/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t006_harness_plan/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t007_harness_precheck/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t007_harness_precheck/events.jsonl": "6da933366320799e1ac5db8de97bcb612dc9884bf714d9fcc9b537876feaff26",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t007_harness_precheck/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t007_harness_precheck/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t008_harness_run/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t008_harness_run/events.jsonl": "c488593e6de805cd2865533204d8c76ecd348e09e2ef1e90482fb5f3a3ecc570",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t008_harness_run/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t008_harness_run/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t009_harness_replay/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t009_harness_replay/events.jsonl": "a059f4bd13ac0552b73becf78bbe98911e2b4a4324bb919cd4754aa080097788",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t009_harness_replay/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t009_harness_replay/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t010_harness_audit/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t010_harness_audit/events.jsonl": "423b52f27938a3c4ef3e62e564fd5d94d5b4b3b65f2739870456870b37a7d50b",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t010_harness_audit/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t010_harness_audit/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

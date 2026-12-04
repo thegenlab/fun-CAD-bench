@@ -1,0 +1,14 @@
+{
+  "family_id": "BM18",
+  "machine": "BM18 Three-digit mechanical combination lock",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM18-F01: Turn the three code wheels in turn and check that each can be adjusted alone without changing the other two.\nBM18-F04: Set the correct code to unlock, insert the latch bolt back, scramble the code to lock it, and finally set the correct code again to unlock, going through the whole usage process.\nBM18-F05: Set the first, second and third digit wrong one at a time, and check that the lock cannot be opened in any of these three cases.",
+  "observations_text": "Operate the code wheels and the latch bolt; record each digit of the code, the distance the lock bar drops or the latch bolt moves, and whether it is blocked with a wrong code.",
+  "source_task_ids": [
+    "BM18-F01",
+    "BM18-F04",
+    "BM18-F05"
+  ],
+  "user_overrides": []
+}

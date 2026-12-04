@@ -1,0 +1,154 @@
+{
+  "family_id": "BM03",
+  "whole_template_constructed": true,
+  "variant": "default",
+  "source_task_ids": [
+    "BM03-F01",
+    "BM03-F03",
+    "BM03-F04",
+    "BM03-F05"
+  ],
+  "planned_interface_groups": 1,
+  "native_requested": true,
+  "robustness_verdict": "requires_human_review_of_source_mapping_and_phase_calls",
+  "mechanical_missing_features": [],
+  "unresolved_adaptation": [],
+  "trial_interfaces": [
+    {
+      "trial": "continuous_wiping",
+      "missing_ports": [],
+      "missing_signals": [],
+      "native_initial_readings": {
+        "input.angle_rad": 0.0,
+        "input.completed_turns": 0.0,
+        "link.max_separation_m": 0.0,
+        "wiper.angle_rad": 0.0,
+        "wiper.max_cycle_return_error_rad": 0.0
+      },
+      "reading_errors": {},
+      "expressions": [
+        {
+          "check": "complete_sweeps",
+          "status": "synthetic_evaluation_completed",
+          "synthetic_result": false
+        },
+        {
+          "check": "links_attached",
+          "status": "synthetic_evaluation_completed",
+          "synthetic_result": true
+        },
+        {
+          "check": "actual_input_cycles",
+          "status": "synthetic_evaluation_completed",
+          "synthetic_result": false
+        },
+        {
+          "check": "same_phase_return",
+          "status": "synthetic_evaluation_completed",
+          "synthetic_result": true
+        },
+        {
+          "check": "total_input_progress",
+          "status": "synthetic_evaluation_completed",
+          "synthetic_result": false
+        }
+      ],
+      "model_scope": "Native whole-source loading/startup only; not functional PASS or Harness certification; source tests not executed by this benchmark loader",
+      "task_evidence_gaps": {},
+      "meaning": "Actual port/reading binding and synthetic DSL dry run; not a machine pass"
+    }
+  ],
+  "phase_calls": [
+    {
+      "probe_id": "phase_001",
+      "original_stages": [
+        {
+          "trial": "continuous_wiping",
+          "start_s": 0.0,
+          "end_s": 4.8,
+          "task_ids": [
+            "BM03-F01",
+            "BM03-F03",
+            "BM03-F04",
+            "BM03-F05"
+          ]
+        }
+      ],
+      "kind": "bounded_interface_call_on_fresh_original_model",
+      "not_original_full_trial": true,
+      "status": "native_interface_call_completed",
+      "actual_time_s": 0.002,
+      "steps": 2,
+      "operations": [
+        {
+          "actuator": "input",
+          "start_s": 0.0,
+          "end_s": 0.002,
+          "mode": "speed",
+          "value": 4.71238898038469,
+          "max_effort": 0.3,
+          "gain": 0.05,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        }
+      ],
+      "observations": {
+        "input.angle_rad": {
+          "initial": 0.0,
+          "final": 0.009477933424797413
+        },
+        "input.completed_turns": {
+          "initial": 0.0,
+          "final": 0.0
+        },
+        "link.max_separation_m": {
+          "initial": 0.0,
+          "final": 1.853554454460049e-07
+        },
+        "wiper.angle_rad": {
+          "initial": 0.0,
+          "final": 4.053341311927028e-05
+        },
+        "wiper.max_cycle_return_error_rad": {
+          "initial": 0.0,
+          "final": 0.0
+        }
+      },
+      "task_evidence_gaps": {},
+      "events_emitted_by_runner": [],
+      "event_observation_status": "requires_judge_source_mapping_review; absence_of_event_is_not_adapter_failure",
+      "phase_prerequisite_status": "fresh_source_plus_short_preceding_operations_only; original full chronology not reached",
+      "functional_pass": null,
+      "wall_s": 0.1686822110787034
+    }
+  ],
+  "original_prefix": {
+    "family_id": "BM03",
+    "variant": "default",
+    "source_task_ids": [
+      "BM03-F01",
+      "BM03-F03",
+      "BM03-F04",
+      "BM03-F05"
+    ],
+    "trials": [
+      {
+        "id": "continuous_wiping",
+        "status": "completed",
+        "checks": [],
+        "functional_pass": null,
+        "actual_time_s": 0.002,
+        "steps": 2,
+        "model_scope": "Native whole-source loading/startup only; not functional PASS or Harness certification; source tests not executed by this benchmark loader; native force-cache API Update()",
+        "initial_state": "Original assembled geometry, declared fixed groups, source internal preload and gravity; t=0",
+        "scope": "startup_prefix_only"
+      }
+    ],
+    "harness_certified": false,
+    "started_at_unix": 1789581049.5642872
+  },
+  "wall_s": 0.7526735668070614
+}

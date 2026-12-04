@@ -1,0 +1,89 @@
+{
+  "responses": [
+    {
+      "status": "ready",
+      "summary": "Binding and parameter provenance written and verified. All requested values and source mechanics are preserved. Short native interface audit completed; full-cycle validation remains pending.",
+      "evidence_paths": [
+        "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/binding.py",
+        "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/parameter_sources.json",
+        "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/ADAPTER_REVIEW.md",
+        "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/interface_audit_v2/audit_summary.json"
+      ],
+      "issues": [
+        "Source blade has 2 mm glass clearance; glass contact and cleaning effects are unimplemented.",
+        "OPERATING.md incorrectly describes 0.5 mm as less than 0.3 mm; requested parameters remain unchanged."
+      ],
+      "session_id": "01a0ab5a-d324-7222-a190-5fa210de10a2",
+      "usage": {
+        "total_tokens": 783612,
+        "input_tokens": 779320,
+        "cached_input_tokens": 708224,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4292,
+        "reasoning_output_tokens": 195
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 185.31154999999853,
+      "provider": "codex_app",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "medium",
+      "requested_reasoning_effort": "medium",
+      "reasoning_effort_supported": true,
+      "usage_source": "codex_app_new_thread_total",
+      "usage_scope": "turn",
+      "turn_directory": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/worker_turns/t005_template_review_fill"
+    }
+  ],
+  "source_bindings": {
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/model.py": "9cd429a17f4e113d6581fd18939224831fc4cc72a72fd467b6c1d0bf004fdc0a",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-003.step": "086a60925fd6187a13ab6cbadaa3a8d6af902a605f4b4a59bafd10ece26c2c60",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/construction_plan.json": "16c8ef65ac988e79198d0b3f179f6ac4759769fa795eb322f1ecedb14544788c",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/template_adjustment.json": "cd8e5987819c243b5209dd594420b6c08bc9851c0e53a1ec148a3d3c08e1acca",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/DEVELOPMENT_EVIDENCE.md": "eff351a58218b8353e7ab83973e110dba079814bdcfa29d2a28eb98d512f2c38",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-001.step": "c819232e7f52a55ef5309c669cede4a535edf6a0a3bd843570f0e9271eadd709",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-004.step": "d062ba304a5ac687864aa366210be16e8b882522dd81c3e5b1a615c08c514059",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/OPERATING.md": "68da5f8e80f0f802112532f969eb7a7c9d683d7d05f945b7878e23a8307aae82",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-005.step": "797b0bd9150249c372a8f0d3a9a8b4c53735f77ba2d3cec089a2273f283ff7f4",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/body-002.step": "368d81a43b1a14269f28e9e940764dfdc8140544cd3f5bad643329aa00a3047c",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/parts.json": "7a438dec0b8a61832b00c348a881286f7788e4a0611ea8dc77f4146b6197ee24",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/scene.json": "dfc593e8c1ecfe4264a6e383e2a3d0f5de5db5494081fe49c37076af8fe9a9f1",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/design/assembly.step": "0b7a157e44de3f3943e6a87ef96e220e534bfb2cfe7397c5895ffb60539d439d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/task.md": "8dfc362c36a804bc29d1fe56bd40382eece8c0773498b3cfbcacea1f8aa7dad0",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/criteria.json": "e04bb3452db74a662ba1ae26973949c49682a7edd4675964ab7e067353b2b30b",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/mode.json": "90d6d453063993415878429222c44d4ecd7101a82db1b5c782768d86beb7042e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/template_source/BM03.py": "44a009d5739fa9de70f4d5f90341b22f6160965a10f23d7a858a9c252d61982e",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/prepared.json": "caec67afa691a82817052562d52f310c85195dbaa32704aae92426d0ae0c07fd",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-001.obj": "e36a6681738e5c4c002bd4fd9414f64b61243d93f35a722df75075b1b8c391ba",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-005.obj": "28af4c03da95b03d627a4685f94bd8193fe31251b352739e19c8a94ad3a7e7bc",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-002.obj": "11789ce3dbf8f1cb2167cdc80d996466d63bbfdab894a0af3e815c17986b4f27",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-004.obj": "c8fcdc51165cf0f0627b79d0968a77ca182bb4cfe5ddcd14e02334d30f0ffb07",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/geometry.json": "5b5870afe06025c719631d78200de1e096f718dd5e9b2842ab734ef6847a9541",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/model.glb": "0fd7ceecb93cfa2f0fda0d300b5b00a07105244208cd51dce29d1582b9e9c05f",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/body-003.obj": "e3ede4ec74629a76af461f70dfbe89bea2bc71e90d2dbd2b57abcaeb1dbec881",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-001.obj": "11789ce3dbf8f1cb2167cdc80d996466d63bbfdab894a0af3e815c17986b4f27",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-003.obj": "3b3884bcc35346e9282f71b79504784eba86330aaff7ac59fa9cddd03e695037",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-002.obj": "9594b61d3d207a5b8864fee83db3563578625abc0dce74aca5b0efb8499ef24d",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-004-solid-001.obj": "c8fcdc51165cf0f0627b79d0968a77ca182bb4cfe5ddcd14e02334d30f0ffb07",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-002.obj": "b99863a75a16773078c0fbdf3fbb0f67d2272989341c71fef29d4a418b9c8aa0",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-001.obj": "8dcb8ac426cc7ba6a3badaea690c8df6d2385d22e5d88de446fccd0b265dc25f",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-005.obj": "0da39cb5386dd9c2c0e46081a2303033b49ad65d453e163289c2ffac6cecb748",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-003.obj": "315229714bd1b6d2cf6ed445d9a70aec03372cf62abb0d186e0356279cd797cc",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-001.obj": "f7faf36d978e6883ab51df3c85263e3b442d259667b92d660b15675fc6ffb987",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-001.obj": "646e231e7bd13a91a0e9a208802a059d9b9ad6e5b91687fa295823b0e3e8a0f9",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-004.obj": "3cd8b962348ae7f9f5453d45ae361a1112cde921fb6e04cfe50a5792ca5e3fff",
+    "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-002.obj": "cce04f0d446f282292776b27587f1b1dfdd4cddf1fd66ec68452da072a6b1eab"
+  },
+  "requested_parameters": {
+    "period_s": 1.6,
+    "repeats": 3,
+    "input_speed_rad_s": 4.71238898038469,
+    "input_torque_nm": 0.3,
+    "gain": 0.05,
+    "sweep_rad": 1.2217304763960306,
+    "return_tolerance_rad": 0.05235987755982989,
+    "min_input_turn_rad": 6.233185307179586,
+    "max_joint_separation_m": 0.0005
+  },
+  "binding_file": "/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/binding.py",
+  "ready": true
+}

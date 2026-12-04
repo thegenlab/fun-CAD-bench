@@ -1,0 +1,120 @@
+{
+  "description": "Crank-rocker windshield wiper: 30 mm crank, 100 mm coupler, 50 mm rocker on a 100 mm ground link; 170 mm wiper arm with 90 mm blade; four ideal revolute pivots with 0.3 mm radial source clearance.",
+  "parts": [
+    {
+      "name": "coupler_link",
+      "body": "coupler_link",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "coupler_link:solid_1"
+      ]
+    },
+    {
+      "name": "coupler_pin",
+      "body": "wiper_rocker",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "coupler_pin:solid_1"
+      ]
+    },
+    {
+      "name": "cowl_bracket",
+      "body": "base_frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "cowl_bracket:solid_1"
+      ]
+    },
+    {
+      "name": "crank_arm",
+      "body": "drive_crank",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "crank_arm:solid_1"
+      ]
+    },
+    {
+      "name": "crank_pin",
+      "body": "drive_crank",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "crank_pin:solid_1"
+      ]
+    },
+    {
+      "name": "drive_motor_housing",
+      "body": "base_frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "drive_motor_housing:solid_1"
+      ]
+    },
+    {
+      "name": "input_shaft",
+      "body": "drive_crank",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "input_shaft:solid_1"
+      ]
+    },
+    {
+      "name": "windshield_glass",
+      "body": "windshield_glass",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "windshield_glass:solid_1"
+      ]
+    },
+    {
+      "name": "wiper_blade_holder",
+      "body": "wiper_rocker",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "wiper_blade_holder:solid_1"
+      ]
+    },
+    {
+      "name": "wiper_blade_rubber",
+      "body": "wiper_rocker",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "wiper_blade_rubber:solid_1"
+      ]
+    },
+    {
+      "name": "wiper_pivot_shaft",
+      "body": "wiper_rocker",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "wiper_pivot_shaft:solid_1"
+      ]
+    },
+    {
+      "name": "wiper_rocker_arm",
+      "body": "wiper_rocker",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "wiper_rocker_arm:solid_1"
+      ]
+    }
+  ],
+  "body_sources": {
+    "base_frame": "body-001.step",
+    "coupler_link": "body-002.step",
+    "drive_crank": "body-003.step",
+    "windshield_glass": "body-004.step",
+    "wiper_rocker": "body-005.step"
+  }
+}

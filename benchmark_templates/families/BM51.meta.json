@@ -1,0 +1,863 @@
+{
+  "family_id": "BM51",
+  "source_task_ids": [
+    "BM51-F01"
+  ],
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM51/source.json",
+  "parameters": [
+    {
+      "name": "handle_open_rad",
+      "description": "Original handle open target coordinate, mapped to the target blade angle by the source geometry",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation and geometry, not dependent on results",
+      "evidence_required": "Source definition and frozen protocol",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "handle_close_rad",
+      "description": "Original handle closed target coordinate, mapped to the target blade angle by the source geometry",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation and geometry, not dependent on results",
+      "evidence_required": "Source definition and frozen protocol",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Single-segment operation time; frozen according to the original source normal operation",
+      "unit": "s",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance from the original problem or source model normal operation and accuracy requirement, not adjusted by result",
+      "evidence_required": "Frozen protocol and corresponding source model fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "effort",
+      "description": "Upper limit of the manual input; frozen according to normal operation",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance from the original problem or source model normal operation and accuracy requirement, not adjusted by result",
+      "evidence_required": "Frozen protocol and corresponding source model fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "gain",
+      "description": "Position control gain; according to the source control settings",
+      "unit": "N m/rad",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance from the original problem or source model normal operation and accuracy requirement, not adjusted by result",
+      "evidence_required": "Frozen protocol and corresponding source model fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "damping",
+      "description": "Input damping; does not replace the source internal damping",
+      "unit": "N m s/rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance from the original problem or source model normal operation and accuracy requirement, not adjusted by result",
+      "evidence_required": "Frozen protocol and corresponding source model fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "open_angle_rad",
+      "description": "Blade opening angle required by the original problem",
+      "unit": "rad",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance from the original problem or source model normal operation and accuracy requirement, not adjusted by result",
+      "evidence_required": "Frozen protocol and corresponding source model fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "closed_angle_rad",
+      "description": "Closing angle required by the original problem",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance from the original problem or source model normal operation and accuracy requirement, not adjusted by result",
+      "evidence_required": "Frozen protocol and corresponding source model fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "angle_tol_rad",
+      "description": "Seating angle tolerance",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance from the original problem or source model normal operation and accuracy requirement, not adjusted by result",
+      "evidence_required": "Frozen protocol and corresponding source model fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "separation_limit_m",
+      "description": "Separation allowed at the rotating shaft",
+      "unit": "m",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance from the original problem or source model normal operation and accuracy requirement, not adjusted by result",
+      "evidence_required": "Frozen protocol and corresponding source model fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "jam_limit_s",
+      "description": "Maximum stall time in the non-endpoint region",
+      "unit": "s",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance from the original problem or source model normal operation and accuracy requirement, not adjusted by result",
+      "evidence_required": "Frozen protocol and corresponding source model fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "handle": {
+      "definition": "Angle input of the source handle; the handle angle and blade angle must be mapped by the source transmission, and the output blade must not be driven directly",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Angle input of the source handle; the handle angle and blade angle must be mapped by the source transmission, and the output blade must not be driven directly"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "repeat_open_close",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 5,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "effort"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "blades.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual angle between the two blades",
+      "preserved_source_definition": {
+        "unit": "rad",
+        "definition": "Actual angle between the two blades"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "repeat_open_close",
+            "check": "open_0",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "close_0",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "open_1",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "close_1",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "open_2",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "close_2",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "pivot.separation_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual separation of the two blade bodies at the hinge axis support",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "Actual separation of the two blade bodies at the hinge axis support"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "repeat_open_close",
+            "check": "pivot_retention",
+            "description": "The rotating shaft does not come apart"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "blades.nonendpoint_stall_s": {
+      "unit": "s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Low-speed duration outside the frozen endpoint neighborhood",
+      "preserved_source_definition": {
+        "unit": "s",
+        "definition": "Low-speed duration outside the frozen endpoint neighborhood"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "repeat_open_close",
+            "check": "no_jam",
+            "description": "After excluding the endpoint dwell, there is no sustained jamming from mutual collision"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 1,
+    "choice_parameters": [],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "previous_revisions": [
+    {
+      "reason": "After saving the actual old source code, correct the operation and measurement semantics found by self-check",
+      "source_text": "# This template fixes the operation and criteria; the binding only selects native inputs/signals and fills in the frozen protocol.\n# Does not construct the mechanism or advance time; all results must come from real motion recorded by the common runner.\nfrom math import pi\nfrom benchmark_templates.runtime import Parameter, Action, Check, Trial, Template, run_cli\n\nPARAMETERS = (\n    Parameter('phase_s', 'Single-segment operation time; frozen according to the original source normal operation', 's', minimum=0.001),\n    Parameter('effort', 'Upper limit of the manual input; frozen according to normal operation', 'N m', minimum=0.001),\n    Parameter('gain', 'Position control gain; according to the source control settings', 'N m/rad', minimum=0.001),\n    Parameter('damping', 'Input damping; does not replace the source internal damping', 'N m s/rad', minimum=0.0),\n    Parameter('open_angle_rad', 'Blade opening angle required by the original problem', 'rad', minimum=0.001),\n    Parameter('closed_angle_rad', 'Closing angle required by the original problem', 'rad', minimum=0.0),\n    Parameter('angle_tol_rad', 'Seating angle tolerance', 'rad', minimum=0.0),\n    Parameter('separation_limit_m', 'Separation allowed at the rotating shaft', 'm', minimum=0.0),\n    Parameter('jam_limit_s', 'Maximum stall time in the non-endpoint region', 's', minimum=0.0),\n)\n\ndef build(p):\n    t = p['phase_s']\n    task = ('BM51-F01',)\n    actions, checks = [], []\n    # All three openings and closings are driven by the original handle; it is not claimed that it can cut material.\n    for i in range(3):\n        a = 2*i*t\n        actions += [Action('handle', a, a+t, 'position', p['open_angle_rad'], p['effort'], gain=p['gain'], damping=p['damping']), Action('handle', a+t, a+2*t, 'position', p['closed_angle_rad'], p['effort'], gain=p['gain'], damping=p['damping'])]\n        for label, start, end, target in [('open', a, a+t, p['open_angle_rad']), ('close', a+t, a+2*t, p['closed_angle_rad'])]:\n            checks.append(Check(f'{label}_{i}', task, f\"abs(last(window(signal('blades.angle_rad'), {start}, {end}))-{target}) <= {p['angle_tol_rad']}\", 'The opening and closing angles of the original problem are reached every time'))\n    checks += [Check('pivot_retention', task, f\"max(signal('pivot.separation_m')) <= {p['separation_limit_m']}\", 'The rotating shaft does not come apart'), Check('no_jam', task, f\"max(signal('blades.nonendpoint_stall_s')) <= {p['jam_limit_s']}\", 'After excluding the endpoint dwell, there is no sustained jamming from mutual collision')]\n    return Template('BM51', task, ('blades.angle_rad','pivot.separation_m','blades.nonendpoint_stall_s'), (Trial('repeat_open_close', 6*t, tuple(actions), tuple(checks)),), description='Three consecutive scissor openings and closings, without adding a material-cutting task')\n\n\nif __name__ == \"__main__\":\n    run_cli(build, PARAMETERS)\n"
+    }
+  ],
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM51.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "coverage",
+        "execution_status",
+        "known_missing",
+        "status",
+        "validation"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM51",
+    "machine": "BM51 Self-built scissors",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM51-F01: Operate the scissor handles to open and close repeatedly, and check whether the blades can reach the angle required by the original problem, whether the rotating shaft comes apart, and whether the blades collide and jam against each other.",
+    "observations_text": "Operate the handles; record the angle between the two blades, the opening size and the shaft retention. Being able to open and close does not mean being able to cut material.",
+    "source_task_ids": [
+      "BM51-F01"
+    ],
+    "user_overrides": []
+  },
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM51-F01": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "repeat_open_close",
+        "check": "open_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "repeat_open_close",
+        "check": "close_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "repeat_open_close",
+        "check": "open_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "repeat_open_close",
+        "check": "close_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "repeat_open_close",
+        "check": "open_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "repeat_open_close",
+        "check": "close_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "repeat_open_close",
+        "check": "pivot_retention",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "repeat_open_close",
+        "check": "no_jam",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {}, \"template_variant\": \"default\"}": {
+      "BM51-F01": [
+        {
+          "trial": "repeat_open_close",
+          "check": "open_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeat_open_close",
+          "check": "close_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeat_open_close",
+          "check": "open_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeat_open_close",
+          "check": "close_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeat_open_close",
+          "check": "open_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeat_open_close",
+          "check": "close_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeat_open_close",
+          "check": "pivot_retention",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeat_open_close",
+          "check": "no_jam",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "default",
+      "choices": {},
+      "candidate_choices": {},
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM51_scissors_r09_component.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "component_startup_only_not_whole_machine_or_frozen_protocol"
+      },
+      "protocol_values_used": {
+        "phase_s": 3.0,
+        "handle_open_rad": 0.87,
+        "effort": 0.41309225336623373,
+        "gain": 1.0,
+        "damping": 0.03,
+        "handle_close_rad": 0.0,
+        "open_angle_rad": 0.87,
+        "closed_angle_rad": 0.0,
+        "angle_tol_rad": 0.02,
+        "separation_limit_m": 0.0008,
+        "jam_limit_s": 0.5
+      },
+      "source_task_ids": [
+        "BM51-F01"
+      ],
+      "required_signals": [
+        "blades.angle_rad",
+        "pivot.separation_m",
+        "blades.nonendpoint_stall_s"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "repeat_open_close",
+          "description": "",
+          "duration_s": 18.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "handle",
+              "start_s": 0.0,
+              "end_s": 3.0,
+              "mode": "position",
+              "value": 0.87,
+              "max_effort": 0.41309225336623373,
+              "gain": 1.0,
+              "damping": 0.03,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 3.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.41309225336623373,
+              "gain": 1.0,
+              "damping": 0.03,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 6.0,
+              "end_s": 9.0,
+              "mode": "position",
+              "value": 0.87,
+              "max_effort": 0.41309225336623373,
+              "gain": 1.0,
+              "damping": 0.03,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 9.0,
+              "end_s": 12.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.41309225336623373,
+              "gain": 1.0,
+              "damping": 0.03,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 12.0,
+              "end_s": 15.0,
+              "mode": "position",
+              "value": 0.87,
+              "max_effort": 0.41309225336623373,
+              "gain": 1.0,
+              "damping": 0.03,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 15.0,
+              "end_s": 18.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.41309225336623373,
+              "gain": 1.0,
+              "damping": 0.03,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "open_0",
+              "task_ids": [
+                "BM51-F01"
+              ],
+              "expression": "abs(last(window(signal('blades.angle_rad'), 0.0, 3.0)) - 0.87) <= 0.02",
+              "description": "The opening and closing angles of the original problem are reached every time",
+              "evidence": "physics"
+            },
+            {
+              "id": "close_0",
+              "task_ids": [
+                "BM51-F01"
+              ],
+              "expression": "abs(last(window(signal('blades.angle_rad'), 3.0, 6.0)) - 0.0) <= 0.02",
+              "description": "The opening and closing angles of the original problem are reached every time",
+              "evidence": "physics"
+            },
+            {
+              "id": "open_1",
+              "task_ids": [
+                "BM51-F01"
+              ],
+              "expression": "abs(last(window(signal('blades.angle_rad'), 6.0, 9.0)) - 0.87) <= 0.02",
+              "description": "The opening and closing angles of the original problem are reached every time",
+              "evidence": "physics"
+            },
+            {
+              "id": "close_1",
+              "task_ids": [
+                "BM51-F01"
+              ],
+              "expression": "abs(last(window(signal('blades.angle_rad'), 9.0, 12.0)) - 0.0) <= 0.02",
+              "description": "The opening and closing angles of the original problem are reached every time",
+              "evidence": "physics"
+            },
+            {
+              "id": "open_2",
+              "task_ids": [
+                "BM51-F01"
+              ],
+              "expression": "abs(last(window(signal('blades.angle_rad'), 12.0, 15.0)) - 0.87) <= 0.02",
+              "description": "The opening and closing angles of the original problem are reached every time",
+              "evidence": "physics"
+            },
+            {
+              "id": "close_2",
+              "task_ids": [
+                "BM51-F01"
+              ],
+              "expression": "abs(last(window(signal('blades.angle_rad'), 15.0, 18.0)) - 0.0) <= 0.02",
+              "description": "The opening and closing angles of the original problem are reached every time",
+              "evidence": "physics"
+            },
+            {
+              "id": "pivot_retention",
+              "task_ids": [
+                "BM51-F01"
+              ],
+              "expression": "max(signal('pivot.separation_m')) <= 0.0008",
+              "description": "The rotating shaft does not come apart",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_jam",
+              "task_ids": [
+                "BM51-F01"
+              ],
+              "expression": "max(signal('blades.nonendpoint_stall_s')) <= 0.5",
+              "description": "After excluding the endpoint dwell, there is no sustained jamming from mutual collision",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "handle": {
+          "operations": [
+            {
+              "trial": "repeat_open_close",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "repeat_open_close",
+              "action_index": 5,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "effort"
+          ]
+        }
+      },
+      "signal_uses": {
+        "blades.angle_rad": [
+          {
+            "trial": "repeat_open_close",
+            "check": "open_0",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "close_0",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "open_1",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "close_1",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "open_2",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "close_2",
+            "description": "The opening and closing angles of the original problem are reached every time"
+          }
+        ],
+        "pivot.separation_m": [
+          {
+            "trial": "repeat_open_close",
+            "check": "pivot_retention",
+            "description": "The rotating shaft does not come apart"
+          }
+        ],
+        "blades.nonendpoint_stall_s": [
+          {
+            "trial": "repeat_open_close",
+            "check": "no_jam",
+            "description": "After excluding the endpoint dwell, there is no sustained jamming from mutual collision"
+          }
+        ]
+      },
+      "coverage": {
+        "BM51-F01": [
+          {
+            "trial": "repeat_open_close",
+            "check": "open_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "close_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "open_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "close_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "open_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "close_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "pivot_retention",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeat_open_close",
+            "check": "no_jam",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 8,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 1,
+    "physics_expressions_evaluated": 8,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416931.9924521,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM51.meta.json"
+  },
+  "additional_source_bindings": [
+    {
+      "binding": "benchmark_templates/bindings/BM51_scissors_kimi_r01_complete.py",
+      "source_kind": "complete_original_CAD_with_explicit_contact_interpretation",
+      "source_original": ".runtime_runs/benchmark_template_full_20260914/BM51_complete_source_followup/package/package.json",
+      "evidence_root": ".runtime_runs/benchmark_template_full_20260914/BM51_complete_source_followup",
+      "source_solid_count": 26,
+      "original_part_count": 3,
+      "original_rigid_group_count": 2,
+      "actual_pin_included": true,
+      "original_component_binding_preserved": "benchmark_templates/bindings/BM51_scissors_r09_component.py",
+      "interpretation": "Main-agent-approved original revolute_joint→whole-source geometry contact; hardware role schema mapped to rigid with fixed-group membership unchanged. No ideal joint or source equivalence/certificate claim.",
+      "status": "complete_source_native_startup_completed",
+      "functional_pass": null,
+      "submission": ".runtime_runs\\benchmark_template_full_20260914\\BM51_complete_source_followup\\submission.json",
+      "full_template_completed": false,
+      "actual_pose_scope": "Original STEP no positive cross-group intersections at recorded0/.05s only; no full trajectory certificate"
+    }
+  ]
+}

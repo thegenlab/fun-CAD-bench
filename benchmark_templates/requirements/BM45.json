@@ -1,0 +1,12 @@
+{
+  "family_id": "BM45",
+  "machine": "BM45 Small swing door",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM45-F01: Open the door to 60°±3°, then close it back to the original position, allowing a return deviation of +/-3°; throughout, the door frame must be stable, and the door leaf must not slide down or come off the axis.",
+  "observations_text": "Push and pull the door leaf; record the door-opening angle, the error after closing, and how much the door leaf slides down along the hinge axis.",
+  "source_task_ids": [
+    "BM45-F01"
+  ],
+  "user_overrides": []
+}

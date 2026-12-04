@@ -1,0 +1,13 @@
+{
+  "family_id": "BM58",
+  "machine": "BM58 Folding shopping cart (Medium-01)",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM58-F01: put the specified weight in the cart bed and pull the cart forward; check whether the wheels roll normally and whether the bed and the frame can bear the load.\nBM58-F03: fold the handle and unfold it again; check that it can be used again, and the cart body must not come apart during the whole process.",
+  "observations_text": "Operate the pull handle and the folding handle; record how far the cart traveled, how much load it carried, the frame support condition and the handle angle. So far only the handle folding is confirmed; the whole-machine folding range still awaits review of the original task.",
+  "source_task_ids": [
+    "BM58-F01",
+    "BM58-F03"
+  ],
+  "user_overrides": []
+}

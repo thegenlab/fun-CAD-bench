@@ -1,0 +1,14 @@
+{
+  "family_id": "BM01",
+  "machine": "BM01 Toolbox",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM01-F01: Pull the handle or the lid edge to open the lid to the required angle, and check that the limit block can stop the lid from flipping any further.\nBM01-F03: Then close the lid back to its original position.\nBM01-F04: During the whole opening and closing process, the hinge shafts must not slip out of the holes and the lid must not come off.",
+  "observations_text": "Operate the handle or the lid edge; record the lid opening angle, the angle after closing back, whether the hinge shafts slip out, and whether the lid hits the limit block.",
+  "source_task_ids": [
+    "BM01-F01",
+    "BM01-F03",
+    "BM01-F04"
+  ],
+  "user_overrides": []
+}

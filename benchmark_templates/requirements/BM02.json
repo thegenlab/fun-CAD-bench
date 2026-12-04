@@ -1,0 +1,15 @@
+{
+  "family_id": "BM02",
+  "machine": "BM02 Rack-and-pinion sluice gate",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM02-F01: Turn the handle to raise the gate; check whether the distance the gate rises per handle revolution meets the requirement.\nBM02-F02: Reverse the handle to lower the gate; check whether the distance lowered per revolution meets the requirement.\nBM02-F04: Add the prescribed load or resistance to the gate, then raise and lower it again, and check whether it can complete the required distance.\nBM02-F05: When lifting and lowering, the gate must follow the guide rail, must not derail, and must not rush past the limit position.",
+  "observations_text": "Turn the handle; record how much the handle turned, how much the gate rose and lowered, the magnitude of the load or resistance, and whether it derailed or went past the limit.",
+  "source_task_ids": [
+    "BM02-F01",
+    "BM02-F02",
+    "BM02-F04",
+    "BM02-F05"
+  ],
+  "user_overrides": []
+}

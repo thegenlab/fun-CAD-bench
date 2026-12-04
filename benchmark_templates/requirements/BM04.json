@@ -1,0 +1,14 @@
+{
+  "family_id": "BM04",
+  "machine": "BM04 Hand-crank egg beater",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM04-F01: Turn the handle and see whether the left and right beaters can both be driven together, and whether the speed ratio of the two beaters meets the requirement.\nBM04-F03: Check whether the two beaters rotate in opposite directions at the same time.\nBM04-F06: Add the prescribed resistance to the beaters, and check whether the handle can still drive them and whether the shafts come apart.",
+  "observations_text": "Turn the handle; record the rotation angles and speeds of the handle and the two beaters, and the resistance applied to the beaters.",
+  "source_task_ids": [
+    "BM04-F01",
+    "BM04-F03",
+    "BM04-F06"
+  ],
+  "user_overrides": []
+}

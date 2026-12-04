@@ -1,0 +1,14 @@
+{
+  "family_id": "BM56",
+  "machine": "BM56 Full-travel ratchet crimping tool",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM56-F01: make the crimping head bear the specified resistance, then squeeze the handle. Check that the pressing distance and the clamping force meet the requirement; after pressing to the actual end of travel it should release automatically and open fully by itself, with the pawl re-engaged, ready for the next crimp.\nBM56-F03: release after pressing only halfway and check whether the tool is still held and cannot open early; after squeezing again it should be able to complete the remaining travel.\nBM56-F08: repeat the full loaded crimp continuously; check that every time it prevents backsliding midway and releases automatically at the end.",
+  "observations_text": "Operate the real handle; record the crimping head travel distance, the clamping force and the pawl state. This only tests the mechanism and does not mean the metal crimp forming or the electrical connection quality is acceptable.",
+  "source_task_ids": [
+    "BM56-F01",
+    "BM56-F03",
+    "BM56-F08"
+  ],
+  "user_overrides": []
+}

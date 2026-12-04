@@ -1,0 +1,12 @@
+{
+  "family_id": "BM12",
+  "machine": "BM12 Nail clipper",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM12-F01: Press and release the lever repeatedly, and check whether the two blade edges are driven to close to the required spacing and open by themselves after release.",
+  "observations_text": "Operate the lever; record the blade edge spacing, how far it opens after release, and the press force. Whether it can cut material is tested separately with the physical object.",
+  "source_task_ids": [
+    "BM12-F01"
+  ],
+  "user_overrides": []
+}

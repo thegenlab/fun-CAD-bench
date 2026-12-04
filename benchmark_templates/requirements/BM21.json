@@ -1,0 +1,13 @@
+{
+  "family_id": "BM21",
+  "machine": "BM21 Gravity timer",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM21-F01: Release after raising the counterweight and see whether the machine can keep timing on its own; it must not trigger early before the time, must trigger within the specified time range, and must keep the flag visible.\nBM21-F06: Reset the machine manually, time one full run again, and check that the trigger time is still within the specified range.",
+  "observations_text": "Operate the reset and release parts; record the counterweight position, the trigger time and whether the flag is kept.",
+  "source_task_ids": [
+    "BM21-F01",
+    "BM21-F06"
+  ],
+  "user_overrides": []
+}

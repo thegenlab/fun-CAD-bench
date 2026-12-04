@@ -1,0 +1,1379 @@
+{
+  "family_id": "BM13",
+  "machine": "BM13 One-way screwdriver",
+  "source_task_ids": [
+    "BM13-F01",
+    "BM13-F04"
+  ],
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM13/source.json",
+  "parameters": [
+    {
+      "name": "phase_s",
+      "description": "Duration of each forward or reverse turn of the handle",
+      "unit": "s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "repeats",
+      "description": "Number of consecutive reciprocations of the same mechanism",
+      "unit": "1",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 2.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "handle_speed_rad_s",
+      "description": "Handle reciprocating speed magnitude",
+      "unit": "rad/s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "handle_torque_nm",
+      "description": "Upper limit of the manual handle torque",
+      "unit": "N m",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "gain",
+      "description": "Handle speed control gain",
+      "unit": "N m s/rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "resistance_nm",
+      "description": "Specified resisting torque on the bit in the reverse direction",
+      "unit": "N m",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "min_advance_rad",
+      "description": "Required net forward angle of the bit in each forward turn segment",
+      "unit": "rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "max_backslide_rad",
+      "description": "Allowed backward clearance of the bit during the handle return segment",
+      "unit": "rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    }
+  ],
+  "signals": {
+    "bit.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual cumulative rotation angle of the bit, the selected tightening direction being positive",
+      "preserved_source_definition": {
+        "name": "bit.angle_rad",
+        "type": "native measured scalar",
+        "description": "Actual cumulative rotation angle of the bit, the selected tightening direction being positive",
+        "unit": "rad",
+        "source": "Actual measurement defined by the original model objects or source geometry; expected trajectories, theoretical transmission ratios or pass booleans must not be filled in"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "normal_ratchet",
+            "check": "advance_0",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "no_return_drive_0",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "advance_1",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "no_return_drive_1",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "advance_2",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "no_return_drive_2",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "advance_0",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "no_return_drive_0",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "advance_1",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "no_return_drive_1",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "advance_2",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "no_return_drive_2",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "handle.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual cumulative rotation angle of the original handle",
+      "preserved_source_definition": {
+        "name": "handle.angle_rad",
+        "type": "native measured scalar",
+        "description": "Actual cumulative rotation angle of the original handle",
+        "unit": "rad",
+        "source": "Actual measurement defined by the original model objects or source geometry; expected trajectories, theoretical transmission ratios or pass booleans must not be filled in"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "normal_ratchet",
+            "check": "handle_reversed_0",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "handle_reversed_1",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "handle_reversed_2",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "handle_reversed_0",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "handle_reversed_1",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "handle_reversed_2",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "ports": {
+    "handle": {
+      "definition": "Torque of the original reciprocating handle rotation",
+      "preserved_source_definition": {
+        "name": "handle",
+        "type": "rotational_torque",
+        "description": "Torque of the original reciprocating handle rotation",
+        "source": "Original mechanism operating point or original environment load point; no output position constraint is inserted"
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "normal_ratchet",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 1,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 2,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 3,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 4,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 5,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 1,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 2,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 3,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 4,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 5,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_torque_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "bit_load": {
+      "definition": "Specified load torque opposite to the bit working direction; the port positive direction is resisting",
+      "preserved_source_definition": {
+        "name": "bit_load",
+        "type": "rotational_torque",
+        "description": "Specified load torque opposite to the bit working direction; the port positive direction is resisting",
+        "source": "Original mechanism operating point or original environment load point; no output position constraint is inserted"
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 6,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "resistance_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "shared_dependencies": [
+    "benchmark_templates.runtime",
+    "Harness measurements.py"
+  ],
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM13.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "known_gaps",
+        "status",
+        "variant_rules",
+        "verification"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM13",
+    "machine": "BM13 One-way screwdriver",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM13-F01: Turn the handle back and forth, and check whether the screwdriver bit advances in the working direction time after time.\nBM13-F04: Apply the specified rotational resistance to the screwdriver bit, then turn the handle back and forth, and check whether it keeps advancing in the working direction.",
+    "observations_text": "Operate the handle; record how much the bit turned in total, how much the bit backed off when the handle turned back, and the applied rotational resistance.",
+    "source_task_ids": [
+      "BM13-F01",
+      "BM13-F04"
+    ],
+    "user_overrides": []
+  },
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM13-F04": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_ratchet",
+        "check": "advance_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_ratchet",
+        "check": "no_return_drive_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_ratchet",
+        "check": "handle_reversed_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_ratchet",
+        "check": "advance_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_ratchet",
+        "check": "no_return_drive_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_ratchet",
+        "check": "handle_reversed_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_ratchet",
+        "check": "advance_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_ratchet",
+        "check": "no_return_drive_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_ratchet",
+        "check": "handle_reversed_2",
+        "evidence": "physics"
+      }
+    ],
+    "BM13-F01": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal_ratchet",
+        "check": "advance_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal_ratchet",
+        "check": "no_return_drive_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal_ratchet",
+        "check": "handle_reversed_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal_ratchet",
+        "check": "advance_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal_ratchet",
+        "check": "no_return_drive_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal_ratchet",
+        "check": "handle_reversed_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal_ratchet",
+        "check": "advance_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal_ratchet",
+        "check": "no_return_drive_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal_ratchet",
+        "check": "handle_reversed_2",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {}, \"template_variant\": \"default\"}": {
+      "BM13-F01": [
+        {
+          "trial": "normal_ratchet",
+          "check": "advance_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal_ratchet",
+          "check": "no_return_drive_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal_ratchet",
+          "check": "handle_reversed_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal_ratchet",
+          "check": "advance_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal_ratchet",
+          "check": "no_return_drive_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal_ratchet",
+          "check": "handle_reversed_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal_ratchet",
+          "check": "advance_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal_ratchet",
+          "check": "no_return_drive_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal_ratchet",
+          "check": "handle_reversed_2",
+          "evidence": "physics"
+        }
+      ],
+      "BM13-F04": [
+        {
+          "trial": "loaded_ratchet",
+          "check": "advance_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_ratchet",
+          "check": "no_return_drive_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_ratchet",
+          "check": "handle_reversed_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_ratchet",
+          "check": "advance_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_ratchet",
+          "check": "no_return_drive_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_ratchet",
+          "check": "handle_reversed_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_ratchet",
+          "check": "advance_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_ratchet",
+          "check": "no_return_drive_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_ratchet",
+          "check": "handle_reversed_2",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "default",
+      "choices": {},
+      "candidate_choices": {},
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM13_one_way_r81.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_startup_only"
+      },
+      "protocol_values_used": {
+        "phase_s": 0.45,
+        "repeats": 3.0,
+        "handle_speed_rad_s": 0.8,
+        "handle_torque_nm": 4.0,
+        "gain": 5.0,
+        "min_advance_rad": 0.1,
+        "max_backslide_rad": 0.02,
+        "resistance_nm": 3.0
+      },
+      "source_task_ids": [
+        "BM13-F01",
+        "BM13-F04"
+      ],
+      "required_signals": [
+        "bit.angle_rad",
+        "handle.angle_rad"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "normal_ratchet",
+          "description": "",
+          "duration_s": 2.7,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [
+            0.0,
+            0.45,
+            0.9,
+            1.35,
+            1.8,
+            2.25,
+            2.7
+          ],
+          "actions": [
+            {
+              "port": "handle",
+              "start_s": 0.0,
+              "end_s": 0.45,
+              "mode": "speed",
+              "value": 0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 0.45,
+              "end_s": 0.9,
+              "mode": "speed",
+              "value": -0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 0.9,
+              "end_s": 1.35,
+              "mode": "speed",
+              "value": 0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 1.35,
+              "end_s": 1.8,
+              "mode": "speed",
+              "value": -0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 1.8,
+              "end_s": 2.25,
+              "mode": "speed",
+              "value": 0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 2.25,
+              "end_s": 2.7,
+              "mode": "speed",
+              "value": -0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "advance_0",
+              "task_ids": [
+                "BM13-F01"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 0.45, 0.45)) - first(window(signal('bit.angle_rad'), 0.0, 0.0)) >= 0.1",
+              "description": "The bit actually advances in every forward turn",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_return_drive_0",
+              "task_ids": [
+                "BM13-F01"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 0.45, 0.45)) - min(window(signal('bit.angle_rad'), 0.45, 0.9)) <= 0.02",
+              "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+              "evidence": "physics"
+            },
+            {
+              "id": "handle_reversed_0",
+              "task_ids": [
+                "BM13-F01"
+              ],
+              "expression": "first(window(signal('handle.angle_rad'), 0.45, 0.45)) - first(window(signal('handle.angle_rad'), 0.9, 0.9)) > 0",
+              "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1",
+              "task_ids": [
+                "BM13-F01"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 1.35, 1.35)) - first(window(signal('bit.angle_rad'), 0.9, 0.9)) >= 0.1",
+              "description": "The bit actually advances in every forward turn",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_return_drive_1",
+              "task_ids": [
+                "BM13-F01"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 1.35, 1.35)) - min(window(signal('bit.angle_rad'), 1.35, 1.8)) <= 0.02",
+              "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+              "evidence": "physics"
+            },
+            {
+              "id": "handle_reversed_1",
+              "task_ids": [
+                "BM13-F01"
+              ],
+              "expression": "first(window(signal('handle.angle_rad'), 1.35, 1.35)) - first(window(signal('handle.angle_rad'), 1.8, 1.8)) > 0",
+              "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_2",
+              "task_ids": [
+                "BM13-F01"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 2.25, 2.25)) - first(window(signal('bit.angle_rad'), 1.8, 1.8)) >= 0.1",
+              "description": "The bit actually advances in every forward turn",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_return_drive_2",
+              "task_ids": [
+                "BM13-F01"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 2.25, 2.25)) - min(window(signal('bit.angle_rad'), 2.25, 2.7)) <= 0.02",
+              "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+              "evidence": "physics"
+            },
+            {
+              "id": "handle_reversed_2",
+              "task_ids": [
+                "BM13-F01"
+              ],
+              "expression": "first(window(signal('handle.angle_rad'), 2.25, 2.25)) - first(window(signal('handle.angle_rad'), 2.7, 2.7)) > 0",
+              "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "loaded_ratchet",
+          "description": "",
+          "duration_s": 2.7,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [
+            0.0,
+            0.45,
+            0.9,
+            1.35,
+            1.8,
+            2.25,
+            2.7
+          ],
+          "actions": [
+            {
+              "port": "handle",
+              "start_s": 0.0,
+              "end_s": 0.45,
+              "mode": "speed",
+              "value": 0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 0.45,
+              "end_s": 0.9,
+              "mode": "speed",
+              "value": -0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 0.9,
+              "end_s": 1.35,
+              "mode": "speed",
+              "value": 0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 1.35,
+              "end_s": 1.8,
+              "mode": "speed",
+              "value": -0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 1.8,
+              "end_s": 2.25,
+              "mode": "speed",
+              "value": 0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 2.25,
+              "end_s": 2.7,
+              "mode": "speed",
+              "value": -0.8,
+              "max_effort": 4.0,
+              "gain": 5.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "bit_load",
+              "start_s": 0,
+              "end_s": 2.7,
+              "mode": "effort",
+              "value": 3.0,
+              "max_effort": 3.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "advance_0",
+              "task_ids": [
+                "BM13-F04"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 0.45, 0.45)) - first(window(signal('bit.angle_rad'), 0.0, 0.0)) >= 0.1",
+              "description": "The bit actually advances in every forward turn",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_return_drive_0",
+              "task_ids": [
+                "BM13-F04"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 0.45, 0.45)) - min(window(signal('bit.angle_rad'), 0.45, 0.9)) <= 0.02",
+              "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+              "evidence": "physics"
+            },
+            {
+              "id": "handle_reversed_0",
+              "task_ids": [
+                "BM13-F04"
+              ],
+              "expression": "first(window(signal('handle.angle_rad'), 0.45, 0.45)) - first(window(signal('handle.angle_rad'), 0.9, 0.9)) > 0",
+              "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_1",
+              "task_ids": [
+                "BM13-F04"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 1.35, 1.35)) - first(window(signal('bit.angle_rad'), 0.9, 0.9)) >= 0.1",
+              "description": "The bit actually advances in every forward turn",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_return_drive_1",
+              "task_ids": [
+                "BM13-F04"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 1.35, 1.35)) - min(window(signal('bit.angle_rad'), 1.35, 1.8)) <= 0.02",
+              "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+              "evidence": "physics"
+            },
+            {
+              "id": "handle_reversed_1",
+              "task_ids": [
+                "BM13-F04"
+              ],
+              "expression": "first(window(signal('handle.angle_rad'), 1.35, 1.35)) - first(window(signal('handle.angle_rad'), 1.8, 1.8)) > 0",
+              "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+              "evidence": "physics"
+            },
+            {
+              "id": "advance_2",
+              "task_ids": [
+                "BM13-F04"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 2.25, 2.25)) - first(window(signal('bit.angle_rad'), 1.8, 1.8)) >= 0.1",
+              "description": "The bit actually advances in every forward turn",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_return_drive_2",
+              "task_ids": [
+                "BM13-F04"
+              ],
+              "expression": "first(window(signal('bit.angle_rad'), 2.25, 2.25)) - min(window(signal('bit.angle_rad'), 2.25, 2.7)) <= 0.02",
+              "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+              "evidence": "physics"
+            },
+            {
+              "id": "handle_reversed_2",
+              "task_ids": [
+                "BM13-F04"
+              ],
+              "expression": "first(window(signal('handle.angle_rad'), 2.25, 2.25)) - first(window(signal('handle.angle_rad'), 2.7, 2.7)) > 0",
+              "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "handle": {
+          "operations": [
+            {
+              "trial": "normal_ratchet",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 1,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 2,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 3,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 4,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal_ratchet",
+              "action_index": 5,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 1,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 2,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 3,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 4,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 5,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_torque_nm"
+          ]
+        },
+        "bit_load": {
+          "operations": [
+            {
+              "trial": "loaded_ratchet",
+              "action_index": 6,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "resistance_nm"
+          ]
+        }
+      },
+      "signal_uses": {
+        "bit.angle_rad": [
+          {
+            "trial": "normal_ratchet",
+            "check": "advance_0",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "no_return_drive_0",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "advance_1",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "no_return_drive_1",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "advance_2",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "no_return_drive_2",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "advance_0",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "no_return_drive_0",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "advance_1",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "no_return_drive_1",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "advance_2",
+            "description": "The bit actually advances in every forward turn"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "no_return_drive_2",
+            "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window"
+          }
+        ],
+        "handle.angle_rad": [
+          {
+            "trial": "normal_ratchet",
+            "check": "handle_reversed_0",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "handle_reversed_1",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "handle_reversed_2",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "handle_reversed_0",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "handle_reversed_1",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "handle_reversed_2",
+            "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet"
+          }
+        ]
+      },
+      "coverage": {
+        "BM13-F01": [
+          {
+            "trial": "normal_ratchet",
+            "check": "advance_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "no_return_drive_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "handle_reversed_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "advance_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "no_return_drive_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "handle_reversed_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "advance_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "no_return_drive_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal_ratchet",
+            "check": "handle_reversed_2",
+            "evidence": "physics"
+          }
+        ],
+        "BM13-F04": [
+          {
+            "trial": "loaded_ratchet",
+            "check": "advance_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "no_return_drive_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "handle_reversed_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "advance_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "no_return_drive_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "handle_reversed_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "advance_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "no_return_drive_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_ratchet",
+            "check": "handle_reversed_2",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 18,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 1,
+    "choice_parameters": [],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 1,
+    "physics_expressions_evaluated": 18,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416930.9199827,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM13.meta.json"
+  }
+}

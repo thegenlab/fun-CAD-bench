@@ -1,0 +1,23 @@
+{
+  "schema_version": "slim_template_adjustment_v1",
+  "family_id": "BM03",
+  "parameters": {
+    "period_s": 1.6,
+    "repeats": 3,
+    "input_speed_rad_s": 4.71238898038469,
+    "input_torque_nm": 0.3,
+    "gain": 0.05,
+    "sweep_rad": 1.2217304763960306,
+    "return_tolerance_rad": 0.05235987755982989,
+    "min_input_turn_rad": 6.233185307179586,
+    "max_joint_separation_m": 0.0005
+  },
+  "reason": "Initial constructor parameter decisions for the fixed BM03 continuous_wiping trial, derived from the delivered design (see OPERATING.md). The task states no explicit numbers, so none are relaxed. input_speed_rad_s = 1.5 pi rad/s is a realistic 45 rpm low-speed wiper setting (1.333 s kinematic period); period_s = 1.6 s adds a 20 percent margin so that speed-controller startup and gravity-induced speed ripple cannot make the finite-torque input miss the required whole turns inside the protocol duration, and keeps the 4.8 s trial well inside the 300 s simulation wall limit (cost probe: about 17 ms per 1 ms step for this mesh set). input_torque_nm = 0.3 N m is about ten times the estimated peak crank load of the unloaded arm; gain = 0.05 N m s/rad gives an 8 ms speed-loop time constant with a 0.236 N m startup torque inside the bound. sweep_rad = 70 deg is the geometric 75.57 deg rocker sweep minus a sampling margin; return_tolerance_rad = 3 deg and max_joint_separation_m = 0.5 mm are diagnostic observation tolerances for an exact kinematic closure with 0.3 mm radial source clearance. min_input_turn_rad = 2 pi - 0.05 requires essentially full turns per period.",
+  "input_binding_hint": {
+    "input_body": "drive_crank",
+    "reference_body": "base_frame",
+    "axis": [0, 0, 1],
+    "wiper_body": "wiper_rocker",
+    "joints": ["crank_bearing", "crank_pin_joint", "coupler_pin_joint", "wiper_pivot_bearing"]
+  }
+}

@@ -1,0 +1,2092 @@
+{
+  "family_id": "BM25",
+  "source_task_ids": [
+    "BM25-F01",
+    "BM25-F05"
+  ],
+  "parameters": [
+    {
+      "name": "drive_s",
+      "description": "Continuous drive time per level",
+      "unit": "s",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "coast_s",
+      "description": "Observation time after input removal per level",
+      "unit": "s",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "settle_s",
+      "description": "Frozen start-up transition time",
+      "unit": "s",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "speed_rad_s",
+      "description": "Target forward rotation speed of the input shaft",
+      "unit": "rad/s",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "drive_nm",
+      "description": "Finite drive torque of the input shaft",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "speed_gain",
+      "description": "Input shaft speed control gain",
+      "unit": "N m s/rad",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "damping",
+      "description": "Input-end damping",
+      "unit": "N m s/rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "light_nm",
+      "description": "Constant-magnitude dynamic braking torque at the light-level output",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "medium_nm",
+      "description": "Constant-magnitude dynamic braking torque at the medium-level output",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "heavy_nm",
+      "description": "Constant-magnitude dynamic braking torque at the heavy-level output",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "min_input_speed",
+      "description": "Minimum continuous input speed under load",
+      "unit": "rad/s",
+      "minimum": 1e-06,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "speed_tol",
+      "description": "Speed error tolerance per level",
+      "unit": "rad/s",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "energy_tol_j",
+      "description": "Energy balance tolerance after input removal",
+      "unit": "J",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "zero_torque_tol_nm",
+      "description": "Measurement tolerance after the manual input is removed",
+      "unit": "N m",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "input": {
+      "definition": "Only drives the original input shaft",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Only drives the original input shaft"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "light",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "medium",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "heavy",
+              "action_index": 0,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "drive_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "output_brake": {
+      "definition": "Constant-magnitude dynamic braking resistance on the output shaft, reversing with the actual speed; the shaft is not statically locked",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Constant-magnitude dynamic braking resistance on the output shaft, reversing with the actual speed; the shaft is not statically locked"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "light",
+              "action_index": 1,
+              "mode": "resistance"
+            },
+            {
+              "trial": "medium",
+              "action_index": 1,
+              "mode": "resistance"
+            },
+            {
+              "trial": "heavy",
+              "action_index": 1,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "heavy_nm",
+            "light_nm",
+            "medium_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "input.speed_rad_s": {
+      "unit": "rad/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real signed speed of the original input shaft, with a shared fixed axial convention",
+      "preserved_source_definition": {
+        "unit": "rad/s",
+        "definition": "Real signed speed of the original input shaft, with a shared fixed axial convention"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "light",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "light",
+            "check": "continuous_input",
+            "description": "Sustained driving under the specified resistance at each level"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "medium",
+            "check": "continuous_input",
+            "description": "Sustained driving under the specified resistance at each level"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "heavy",
+            "check": "continuous_input",
+            "description": "Sustained driving under the specified resistance at each level"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "intermediate_1.speed_rad_s": {
+      "unit": "rad/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real signed speed of the original intermediate_1 shaft, with a shared fixed axial convention",
+      "preserved_source_definition": {
+        "unit": "rad/s",
+        "definition": "Real signed speed of the original intermediate_1 shaft, with a shared fixed axial convention"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "intermediate_2.speed_rad_s": {
+      "unit": "rad/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real signed speed of the original intermediate_2 shaft, with a shared fixed axial convention",
+      "preserved_source_definition": {
+        "unit": "rad/s",
+        "definition": "Real signed speed of the original intermediate_2 shaft, with a shared fixed axial convention"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "light",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "output.speed_rad_s": {
+      "unit": "rad/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real signed speed of the original output shaft, with a shared fixed axial convention",
+      "preserved_source_definition": {
+        "unit": "rad/s",
+        "definition": "Real signed speed of the original output shaft, with a shared fixed axial convention"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "light",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "light",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "light",
+            "check": "continuous_output",
+            "description": "The output keeps rotating in the correct direction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "medium",
+            "check": "continuous_output",
+            "description": "The output keeps rotating in the correct direction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "heavy",
+            "check": "continuous_output",
+            "description": "The output keeps rotating in the correct direction"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "input.manual_torque_nm": {
+      "unit": "N m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual manual input torque in this step, excluding the original internal forces",
+      "preserved_source_definition": {
+        "unit": "N m",
+        "definition": "Actual manual input torque in this step, excluding the original internal forces"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "light",
+            "check": "input_removed",
+            "description": "At the final moment confirm that the manual input is withdrawn; speed control does not continue after the Action ends"
+          },
+          {
+            "trial": "medium",
+            "check": "input_removed",
+            "description": "At the final moment confirm that the manual input is withdrawn; speed control does not continue after the Action ends"
+          },
+          {
+            "trial": "heavy",
+            "check": "input_removed",
+            "description": "At the final moment confirm that the manual input is withdrawn; speed control does not continue after the Action ends"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "brake.power_w": {
+      "unit": "W",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Braking torque times output speed, dissipation negative",
+      "preserved_source_definition": {
+        "unit": "W",
+        "definition": "Braking torque times output speed, dissipation negative"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "light",
+            "check": "brake_dissipates",
+            "description": "The braking can only consume energy"
+          },
+          {
+            "trial": "medium",
+            "check": "brake_dissipates",
+            "description": "The braking can only consume energy"
+          },
+          {
+            "trial": "heavy",
+            "check": "brake_dissipates",
+            "description": "The braking can only consume energy"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "mechanism.energy_j": {
+      "unit": "J",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Kinetic energy, gravitational potential energy and recoverable elastic stored energy of all original mechanisms",
+      "preserved_source_definition": {
+        "unit": "J",
+        "definition": "Kinetic energy, gravitational potential energy and recoverable elastic stored energy of all original mechanisms"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "light",
+            "check": "natural_deceleration",
+            "description": "After the input is removed the total mechanical energy must not increase"
+          },
+          {
+            "trial": "light",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          },
+          {
+            "trial": "medium",
+            "check": "natural_deceleration",
+            "description": "After the input is removed the total mechanical energy must not increase"
+          },
+          {
+            "trial": "medium",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          },
+          {
+            "trial": "heavy",
+            "check": "natural_deceleration",
+            "description": "After the input is removed the total mechanical energy must not increase"
+          },
+          {
+            "trial": "heavy",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "mechanism.dissipation_w": {
+      "unit": "W",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Sum of all original passive dissipation powers, including braking, taken as a non-negative loss",
+      "preserved_source_definition": {
+        "unit": "W",
+        "definition": "Sum of all original passive dissipation powers, including braking, taken as a non-negative loss"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "light",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          },
+          {
+            "trial": "medium",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          },
+          {
+            "trial": "heavy",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 1,
+    "choice_parameters": [],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "previous_revisions": [
+    {
+      "reason": "After saving the actual old source code, correct the operation and measurement semantics found by self-check",
+      "source_text": "# Inputs come from the frozen protocol and observations from the original mechanism; the template does not construct objects or advance the solver in its place.\nfrom math import pi\nfrom benchmark_templates.runtime import Parameter, Action, Check, Trial, Template, run_cli\n\nPARAMETERS = (\n    Parameter('drive_s', 'Continuous drive time per level', 's', minimum=0.001),\n    Parameter('coast_s', 'Observation time after input removal per level', 's', minimum=0.001),\n    Parameter('settle_s', 'Frozen start-up transition time', 's', minimum=0.0),\n    Parameter('speed_rad_s', 'Target forward rotation speed of the input shaft', 'rad/s', minimum=0.001),\n    Parameter('drive_nm', 'Finite drive torque of the input shaft', 'N m', minimum=0.001),\n    Parameter('speed_gain', 'Input shaft speed control gain', 'N m s/rad', minimum=0.001),\n    Parameter('damping', 'Input-end damping', 'N m s/rad', minimum=0.0),\n    Parameter('light_nm', 'Constant-magnitude dynamic braking torque at the light-level output', 'N m', minimum=0.001),\n    Parameter('medium_nm', 'Constant-magnitude dynamic braking torque at the medium-level output', 'N m', minimum=0.001),\n    Parameter('heavy_nm', 'Constant-magnitude dynamic braking torque at the heavy-level output', 'N m', minimum=0.001),\n    Parameter('min_input_speed', 'Minimum continuous input speed under load', 'rad/s', minimum=1e-06),\n    Parameter('speed_tol', 'Speed error tolerance per level', 'rad/s', minimum=0.0),\n    Parameter('energy_tol_j', 'Energy balance tolerance after input removal', 'J', minimum=0.0),\n    Parameter('zero_torque_tol_nm', 'Measurement tolerance after the manual input is removed', 'N m', minimum=0.0),\n)\n\ndef build(p):\n    t,c,s=p['drive_s'],p['coast_s'],p['settle_s']\n    if not 0<=s<t or not p['light_nm']<p['medium_nm']<p['heavy_nm']:\n        raise ValueError('Requires a valid startup observation window and strictly increasing three-level braking')\n    tasks=('BM25-F01','BM25-F05'); trials=[]\n    for name in ('light','medium','heavy'):\n        brake=p[name+'_nm']\n        actions=(Action('input',0,t,'speed',p['speed_rad_s'],p['drive_nm'],gain=p['speed_gain'],damping=p['damping']),Action('output_brake',0,t+c,'resistance',brake,brake))\n        checks=[]\n        # Each stage 3:1 reverse, total 27:1; the four real shafts are measured, and tooth counts are not taken as motion evidence.\n        for previous,current in [('input','intermediate_1'),('intermediate_1','intermediate_2'),('intermediate_2','output')]:\n            checks.append(Check(f'ratio_{current}',(tasks[0],),f\"rms(window(signal('{current}.speed_rad_s')+signal('{previous}.speed_rad_s')/3, {s}, {t})) <= {p['speed_tol']}\",'Each stage 3:1 reverse reduction'))\n        checks += [Check('total_ratio',(tasks[0],),f\"rms(window(signal('output.speed_rad_s')+signal('input.speed_rad_s')/27, {s}, {t})) <= {p['speed_tol']}\",'Total reduction ratio 27:1'), Check('continuous_input',tasks,f\"min(window(signal('input.speed_rad_s'), {s}, {t})) >= {p['min_input_speed']}\",'Sustained driving under the specified resistance at each level'), Check('continuous_output',tasks,f\"min(-window(signal('output.speed_rad_s'), {s}, {t})) >= {p['min_input_speed']/27}\",'The output keeps rotating in the correct direction'), Check('input_removed',(tasks[1],),f\"max(abs(window(signal('input.manual_torque_nm'), {t}, {t+c}))) <= {p['zero_torque_tol_nm']}\",'Withdraw the manual input rather than continue speed control'), Check('brake_dissipates',(tasks[1],),\"max(signal('brake.power_w')) <= 0\",'The braking can only consume energy'), Check('natural_deceleration',(tasks[1],),f\"last(window(signal('mechanism.energy_j'), {t}, {t+c}))-first(window(signal('mechanism.energy_j'), {t}, {t+c})) <= {p['energy_tol_j']}\",'After the input is removed the total mechanical energy must not increase'), Check('coast_energy_balance',(tasks[1],),f\"abs(last(window(signal('mechanism.energy_j'), {t}, {t+c}))-first(window(signal('mechanism.energy_j'), {t}, {t+c}))+integral(window(signal('mechanism.dissipation_w'), {t}, {t+c}))) <= {p['energy_tol_j']}\",'The deceleration agrees with the remaining energy of the original mechanism and all dissipation')]\n        trials.append(Trial(name,t+c,actions,tuple(checks),'Driving and the natural deceleration after release proceed continuously; the constant-magnitude dynamic braking provides no static friction locking'))\n    return Template('BM25',tasks,('input.speed_rad_s','intermediate_1.speed_rad_s','intermediate_2.speed_rad_s','output.speed_rad_s','input.manual_torque_nm','brake.power_w','mechanism.energy_j','mechanism.dissipation_w'),tuple(trials),description='Three-stage reduction under three load levels and energy evolution after the input is removed')\n\n\nif __name__ == \"__main__\":\n    run_cli(build, PARAMETERS)\n"
+    }
+  ],
+  "latest_native_evidence": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\late_five_native_submission_v5.json",
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM25.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "coverage",
+        "execution_status",
+        "functional_pass",
+        "harness_certified",
+        "known_missing",
+        "status",
+        "validation"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM25",
+    "machine": "BM25 Three-stage gear reducer",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM25-F01: Drive only the input shaft, and see whether the two intermediate shafts and the final output shaft are driven by the gears, whether the rotation direction is correct, and whether the speed meets the per-stage 3∶1, total 27∶1 reduction requirement.\nBM25-F05: Apply light, medium and heavy braking resistance respectively and check whether it keeps rotating; at each level remove the input drive force, then see whether each shaft decelerates naturally according to the remaining energy and the braking resistance.",
+    "observations_text": "Operate the input shaft; record how much each shaft turned, how fast it turned, how much energy was input, and how much energy the braking consumed.",
+    "source_task_ids": [
+      "BM25-F01",
+      "BM25-F05"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM25/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM25-F05": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "continuous_input",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "continuous_output",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "input_removed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "brake_dissipates",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "natural_deceleration",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "coast_energy_balance",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "continuous_input",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "continuous_output",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "input_removed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "brake_dissipates",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "natural_deceleration",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "coast_energy_balance",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "continuous_input",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "continuous_output",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "input_removed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "brake_dissipates",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "natural_deceleration",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "coast_energy_balance",
+        "evidence": "physics"
+      }
+    ],
+    "BM25-F01": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "ratio_intermediate_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "ratio_intermediate_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "ratio_output",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "total_ratio",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "continuous_input",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "light",
+        "check": "continuous_output",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "ratio_intermediate_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "ratio_intermediate_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "ratio_output",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "total_ratio",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "continuous_input",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "medium",
+        "check": "continuous_output",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "ratio_intermediate_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "ratio_intermediate_2",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "ratio_output",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "total_ratio",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "continuous_input",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "heavy",
+        "check": "continuous_output",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {}, \"template_variant\": \"default\"}": {
+      "BM25-F01": [
+        {
+          "trial": "light",
+          "check": "ratio_intermediate_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "ratio_intermediate_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "ratio_output",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "total_ratio",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "continuous_input",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "continuous_output",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "ratio_intermediate_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "ratio_intermediate_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "ratio_output",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "total_ratio",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "continuous_input",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "continuous_output",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "ratio_intermediate_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "ratio_intermediate_2",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "ratio_output",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "total_ratio",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "continuous_input",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "continuous_output",
+          "evidence": "physics"
+        }
+      ],
+      "BM25-F05": [
+        {
+          "trial": "light",
+          "check": "continuous_input",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "continuous_output",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "input_removed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "brake_dissipates",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "natural_deceleration",
+          "evidence": "physics"
+        },
+        {
+          "trial": "light",
+          "check": "coast_energy_balance",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "continuous_input",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "continuous_output",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "input_removed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "brake_dissipates",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "natural_deceleration",
+          "evidence": "physics"
+        },
+        {
+          "trial": "medium",
+          "check": "coast_energy_balance",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "continuous_input",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "continuous_output",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "input_removed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "brake_dissipates",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "natural_deceleration",
+          "evidence": "physics"
+        },
+        {
+          "trial": "heavy",
+          "check": "coast_energy_balance",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "default",
+      "choices": {},
+      "candidate_choices": {},
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM25_e06_existing_finite.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "same_provisional_BM25_template_protocol_existing_finite_representation"
+      },
+      "protocol_values_used": {
+        "drive_s": 3.0,
+        "coast_s": 2.0,
+        "settle_s": 0.3,
+        "light_nm": 0.003,
+        "medium_nm": 0.006,
+        "heavy_nm": 0.012,
+        "speed_rad_s": 1.0,
+        "drive_nm": 0.06,
+        "speed_gain": 0.1,
+        "damping": 0.0,
+        "speed_tol": 0.01,
+        "min_input_speed": 0.01,
+        "zero_torque_tol_nm": 1e-06,
+        "energy_tol_j": 1e-05
+      },
+      "source_task_ids": [
+        "BM25-F01",
+        "BM25-F05"
+      ],
+      "required_signals": [
+        "input.speed_rad_s",
+        "intermediate_1.speed_rad_s",
+        "intermediate_2.speed_rad_s",
+        "output.speed_rad_s",
+        "input.manual_torque_nm",
+        "brake.power_w",
+        "mechanism.energy_j",
+        "mechanism.dissipation_w"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "light",
+          "description": "Driving and the natural deceleration after release proceed continuously; the constant-magnitude dynamic braking provides no static friction locking",
+          "duration_s": 5.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "input",
+              "start_s": 0,
+              "end_s": 3.0,
+              "mode": "speed",
+              "value": 1.0,
+              "max_effort": 0.06,
+              "gain": 0.1,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "output_brake",
+              "start_s": 0,
+              "end_s": 5.0,
+              "mode": "resistance",
+              "value": 0.003,
+              "max_effort": 0.003,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "ratio_intermediate_1",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('intermediate_1.speed_rad_s') + signal('input.speed_rad_s') / 3, 0.3, 3.0)) <= 0.01",
+              "description": "Each stage 3:1 reverse reduction",
+              "evidence": "physics"
+            },
+            {
+              "id": "ratio_intermediate_2",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('intermediate_2.speed_rad_s') + signal('intermediate_1.speed_rad_s') / 3, 0.3, 3.0)) <= 0.01",
+              "description": "Each stage 3:1 reverse reduction",
+              "evidence": "physics"
+            },
+            {
+              "id": "ratio_output",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('output.speed_rad_s') + signal('intermediate_2.speed_rad_s') / 3, 0.3, 3.0)) <= 0.01",
+              "description": "Each stage 3:1 reverse reduction",
+              "evidence": "physics"
+            },
+            {
+              "id": "total_ratio",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('output.speed_rad_s') + signal('input.speed_rad_s') / 27, 0.3, 3.0)) <= 0.01",
+              "description": "Total reduction ratio 27:1",
+              "evidence": "physics"
+            },
+            {
+              "id": "continuous_input",
+              "task_ids": [
+                "BM25-F01",
+                "BM25-F05"
+              ],
+              "expression": "min(window(signal('input.speed_rad_s'), 0.3, 3.0)) >= 0.01",
+              "description": "Sustained driving under the specified resistance at each level",
+              "evidence": "physics"
+            },
+            {
+              "id": "continuous_output",
+              "task_ids": [
+                "BM25-F01",
+                "BM25-F05"
+              ],
+              "expression": "min(-window(signal('output.speed_rad_s'), 0.3, 3.0)) >= 0.00037037037037037035",
+              "description": "The output keeps rotating in the correct direction",
+              "evidence": "physics"
+            },
+            {
+              "id": "input_removed",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "abs(last(window(signal('input.manual_torque_nm'), 3.0, 5.0))) <= 1e-06",
+              "description": "At the final moment confirm that the manual input is withdrawn; speed control does not continue after the Action ends",
+              "evidence": "physics"
+            },
+            {
+              "id": "brake_dissipates",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "max(signal('brake.power_w')) <= 0",
+              "description": "The braking can only consume energy",
+              "evidence": "physics"
+            },
+            {
+              "id": "natural_deceleration",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "last(window(signal('mechanism.energy_j'), 3.0, 5.0)) - first(window(signal('mechanism.energy_j'), 3.0, 5.0)) <= 1e-05",
+              "description": "After the input is removed the total mechanical energy must not increase",
+              "evidence": "physics"
+            },
+            {
+              "id": "coast_energy_balance",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "abs(last(window(signal('mechanism.energy_j'), 3.0, 5.0)) - first(window(signal('mechanism.energy_j'), 3.0, 5.0)) + integral(window(signal('mechanism.dissipation_w'), 3.0, 5.0))) <= 1e-05",
+              "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "medium",
+          "description": "Driving and the natural deceleration after release proceed continuously; the constant-magnitude dynamic braking provides no static friction locking",
+          "duration_s": 5.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "input",
+              "start_s": 0,
+              "end_s": 3.0,
+              "mode": "speed",
+              "value": 1.0,
+              "max_effort": 0.06,
+              "gain": 0.1,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "output_brake",
+              "start_s": 0,
+              "end_s": 5.0,
+              "mode": "resistance",
+              "value": 0.006,
+              "max_effort": 0.006,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "ratio_intermediate_1",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('intermediate_1.speed_rad_s') + signal('input.speed_rad_s') / 3, 0.3, 3.0)) <= 0.01",
+              "description": "Each stage 3:1 reverse reduction",
+              "evidence": "physics"
+            },
+            {
+              "id": "ratio_intermediate_2",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('intermediate_2.speed_rad_s') + signal('intermediate_1.speed_rad_s') / 3, 0.3, 3.0)) <= 0.01",
+              "description": "Each stage 3:1 reverse reduction",
+              "evidence": "physics"
+            },
+            {
+              "id": "ratio_output",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('output.speed_rad_s') + signal('intermediate_2.speed_rad_s') / 3, 0.3, 3.0)) <= 0.01",
+              "description": "Each stage 3:1 reverse reduction",
+              "evidence": "physics"
+            },
+            {
+              "id": "total_ratio",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('output.speed_rad_s') + signal('input.speed_rad_s') / 27, 0.3, 3.0)) <= 0.01",
+              "description": "Total reduction ratio 27:1",
+              "evidence": "physics"
+            },
+            {
+              "id": "continuous_input",
+              "task_ids": [
+                "BM25-F01",
+                "BM25-F05"
+              ],
+              "expression": "min(window(signal('input.speed_rad_s'), 0.3, 3.0)) >= 0.01",
+              "description": "Sustained driving under the specified resistance at each level",
+              "evidence": "physics"
+            },
+            {
+              "id": "continuous_output",
+              "task_ids": [
+                "BM25-F01",
+                "BM25-F05"
+              ],
+              "expression": "min(-window(signal('output.speed_rad_s'), 0.3, 3.0)) >= 0.00037037037037037035",
+              "description": "The output keeps rotating in the correct direction",
+              "evidence": "physics"
+            },
+            {
+              "id": "input_removed",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "abs(last(window(signal('input.manual_torque_nm'), 3.0, 5.0))) <= 1e-06",
+              "description": "At the final moment confirm that the manual input is withdrawn; speed control does not continue after the Action ends",
+              "evidence": "physics"
+            },
+            {
+              "id": "brake_dissipates",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "max(signal('brake.power_w')) <= 0",
+              "description": "The braking can only consume energy",
+              "evidence": "physics"
+            },
+            {
+              "id": "natural_deceleration",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "last(window(signal('mechanism.energy_j'), 3.0, 5.0)) - first(window(signal('mechanism.energy_j'), 3.0, 5.0)) <= 1e-05",
+              "description": "After the input is removed the total mechanical energy must not increase",
+              "evidence": "physics"
+            },
+            {
+              "id": "coast_energy_balance",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "abs(last(window(signal('mechanism.energy_j'), 3.0, 5.0)) - first(window(signal('mechanism.energy_j'), 3.0, 5.0)) + integral(window(signal('mechanism.dissipation_w'), 3.0, 5.0))) <= 1e-05",
+              "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "heavy",
+          "description": "Driving and the natural deceleration after release proceed continuously; the constant-magnitude dynamic braking provides no static friction locking",
+          "duration_s": 5.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "input",
+              "start_s": 0,
+              "end_s": 3.0,
+              "mode": "speed",
+              "value": 1.0,
+              "max_effort": 0.06,
+              "gain": 0.1,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "output_brake",
+              "start_s": 0,
+              "end_s": 5.0,
+              "mode": "resistance",
+              "value": 0.012,
+              "max_effort": 0.012,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "ratio_intermediate_1",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('intermediate_1.speed_rad_s') + signal('input.speed_rad_s') / 3, 0.3, 3.0)) <= 0.01",
+              "description": "Each stage 3:1 reverse reduction",
+              "evidence": "physics"
+            },
+            {
+              "id": "ratio_intermediate_2",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('intermediate_2.speed_rad_s') + signal('intermediate_1.speed_rad_s') / 3, 0.3, 3.0)) <= 0.01",
+              "description": "Each stage 3:1 reverse reduction",
+              "evidence": "physics"
+            },
+            {
+              "id": "ratio_output",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('output.speed_rad_s') + signal('intermediate_2.speed_rad_s') / 3, 0.3, 3.0)) <= 0.01",
+              "description": "Each stage 3:1 reverse reduction",
+              "evidence": "physics"
+            },
+            {
+              "id": "total_ratio",
+              "task_ids": [
+                "BM25-F01"
+              ],
+              "expression": "rms(window(signal('output.speed_rad_s') + signal('input.speed_rad_s') / 27, 0.3, 3.0)) <= 0.01",
+              "description": "Total reduction ratio 27:1",
+              "evidence": "physics"
+            },
+            {
+              "id": "continuous_input",
+              "task_ids": [
+                "BM25-F01",
+                "BM25-F05"
+              ],
+              "expression": "min(window(signal('input.speed_rad_s'), 0.3, 3.0)) >= 0.01",
+              "description": "Sustained driving under the specified resistance at each level",
+              "evidence": "physics"
+            },
+            {
+              "id": "continuous_output",
+              "task_ids": [
+                "BM25-F01",
+                "BM25-F05"
+              ],
+              "expression": "min(-window(signal('output.speed_rad_s'), 0.3, 3.0)) >= 0.00037037037037037035",
+              "description": "The output keeps rotating in the correct direction",
+              "evidence": "physics"
+            },
+            {
+              "id": "input_removed",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "abs(last(window(signal('input.manual_torque_nm'), 3.0, 5.0))) <= 1e-06",
+              "description": "At the final moment confirm that the manual input is withdrawn; speed control does not continue after the Action ends",
+              "evidence": "physics"
+            },
+            {
+              "id": "brake_dissipates",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "max(signal('brake.power_w')) <= 0",
+              "description": "The braking can only consume energy",
+              "evidence": "physics"
+            },
+            {
+              "id": "natural_deceleration",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "last(window(signal('mechanism.energy_j'), 3.0, 5.0)) - first(window(signal('mechanism.energy_j'), 3.0, 5.0)) <= 1e-05",
+              "description": "After the input is removed the total mechanical energy must not increase",
+              "evidence": "physics"
+            },
+            {
+              "id": "coast_energy_balance",
+              "task_ids": [
+                "BM25-F05"
+              ],
+              "expression": "abs(last(window(signal('mechanism.energy_j'), 3.0, 5.0)) - first(window(signal('mechanism.energy_j'), 3.0, 5.0)) + integral(window(signal('mechanism.dissipation_w'), 3.0, 5.0))) <= 1e-05",
+              "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "input": {
+          "operations": [
+            {
+              "trial": "light",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "medium",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "heavy",
+              "action_index": 0,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "drive_nm"
+          ]
+        },
+        "output_brake": {
+          "operations": [
+            {
+              "trial": "light",
+              "action_index": 1,
+              "mode": "resistance"
+            },
+            {
+              "trial": "medium",
+              "action_index": 1,
+              "mode": "resistance"
+            },
+            {
+              "trial": "heavy",
+              "action_index": 1,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "heavy_nm",
+            "light_nm",
+            "medium_nm"
+          ]
+        }
+      },
+      "signal_uses": {
+        "input.speed_rad_s": [
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "light",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "light",
+            "check": "continuous_input",
+            "description": "Sustained driving under the specified resistance at each level"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "medium",
+            "check": "continuous_input",
+            "description": "Sustained driving under the specified resistance at each level"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "heavy",
+            "check": "continuous_input",
+            "description": "Sustained driving under the specified resistance at each level"
+          }
+        ],
+        "intermediate_1.speed_rad_s": [
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_1",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          }
+        ],
+        "intermediate_2.speed_rad_s": [
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "light",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_2",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          }
+        ],
+        "output.speed_rad_s": [
+          {
+            "trial": "light",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "light",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "light",
+            "check": "continuous_output",
+            "description": "The output keeps rotating in the correct direction"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "medium",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "medium",
+            "check": "continuous_output",
+            "description": "The output keeps rotating in the correct direction"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_output",
+            "description": "Each stage 3:1 reverse reduction"
+          },
+          {
+            "trial": "heavy",
+            "check": "total_ratio",
+            "description": "Total reduction ratio 27:1"
+          },
+          {
+            "trial": "heavy",
+            "check": "continuous_output",
+            "description": "The output keeps rotating in the correct direction"
+          }
+        ],
+        "input.manual_torque_nm": [
+          {
+            "trial": "light",
+            "check": "input_removed",
+            "description": "At the final moment confirm that the manual input is withdrawn; speed control does not continue after the Action ends"
+          },
+          {
+            "trial": "medium",
+            "check": "input_removed",
+            "description": "At the final moment confirm that the manual input is withdrawn; speed control does not continue after the Action ends"
+          },
+          {
+            "trial": "heavy",
+            "check": "input_removed",
+            "description": "At the final moment confirm that the manual input is withdrawn; speed control does not continue after the Action ends"
+          }
+        ],
+        "brake.power_w": [
+          {
+            "trial": "light",
+            "check": "brake_dissipates",
+            "description": "The braking can only consume energy"
+          },
+          {
+            "trial": "medium",
+            "check": "brake_dissipates",
+            "description": "The braking can only consume energy"
+          },
+          {
+            "trial": "heavy",
+            "check": "brake_dissipates",
+            "description": "The braking can only consume energy"
+          }
+        ],
+        "mechanism.energy_j": [
+          {
+            "trial": "light",
+            "check": "natural_deceleration",
+            "description": "After the input is removed the total mechanical energy must not increase"
+          },
+          {
+            "trial": "light",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          },
+          {
+            "trial": "medium",
+            "check": "natural_deceleration",
+            "description": "After the input is removed the total mechanical energy must not increase"
+          },
+          {
+            "trial": "medium",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          },
+          {
+            "trial": "heavy",
+            "check": "natural_deceleration",
+            "description": "After the input is removed the total mechanical energy must not increase"
+          },
+          {
+            "trial": "heavy",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          }
+        ],
+        "mechanism.dissipation_w": [
+          {
+            "trial": "light",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          },
+          {
+            "trial": "medium",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          },
+          {
+            "trial": "heavy",
+            "check": "coast_energy_balance",
+            "description": "The deceleration agrees with the remaining energy of the original mechanism and all dissipation"
+          }
+        ]
+      },
+      "coverage": {
+        "BM25-F01": [
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "ratio_intermediate_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "ratio_output",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "total_ratio",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "continuous_input",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "continuous_output",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_intermediate_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "ratio_output",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "total_ratio",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "continuous_input",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "continuous_output",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_intermediate_2",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "ratio_output",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "total_ratio",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "continuous_input",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "continuous_output",
+            "evidence": "physics"
+          }
+        ],
+        "BM25-F05": [
+          {
+            "trial": "light",
+            "check": "continuous_input",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "continuous_output",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "input_removed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "brake_dissipates",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "natural_deceleration",
+            "evidence": "physics"
+          },
+          {
+            "trial": "light",
+            "check": "coast_energy_balance",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "continuous_input",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "continuous_output",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "input_removed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "brake_dissipates",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "natural_deceleration",
+            "evidence": "physics"
+          },
+          {
+            "trial": "medium",
+            "check": "coast_energy_balance",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "continuous_input",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "continuous_output",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "input_removed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "brake_dissipates",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "natural_deceleration",
+            "evidence": "physics"
+          },
+          {
+            "trial": "heavy",
+            "check": "coast_energy_balance",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 30,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 1,
+    "physics_expressions_evaluated": 30,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416931.8541877,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM25.meta.json"
+  }
+}

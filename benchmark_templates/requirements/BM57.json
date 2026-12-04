@@ -1,0 +1,14 @@
+{
+  "family_id": "BM57",
+  "machine": "BM57 Geneva wheel indexing table with an overload clutch",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM57-F01: make the tabletop bear the specified load and rotate the input shaft continuously; check whether the drive pin actually drives the Geneva wheel so that the tabletop each time turns 90°then stops steadily, and engages the next rotation smoothly.\nBM57-F04: while the tabletop is at rest, disturb it with the specified external force and see whether it stays at the correct station.\nBM57-F06: block the tabletop with an external force and check whether the clutch can slip by itself, limiting the force of continued hard pushing; after the obstruction is removed, the tabletop should resume normal rotation and stop steadily at the correct station.",
+  "observations_text": "Rotate the input shaft and apply an obstruction; record the tabletop angle, how much it moved while at rest, how much each side of the clutch rotated, and the applied load.",
+  "source_task_ids": [
+    "BM57-F01",
+    "BM57-F04",
+    "BM57-F06"
+  ],
+  "user_overrides": []
+}

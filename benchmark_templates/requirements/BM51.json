@@ -1,0 +1,12 @@
+{
+  "family_id": "BM51",
+  "machine": "BM51 Self-built scissors",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM51-F01: Operate the scissor handles to open and close repeatedly, and check whether the blades can reach the angle required by the original problem, whether the rotating shaft comes apart, and whether the blades collide and jam against each other.",
+  "observations_text": "Operate the handles; record the angle between the two blades, the opening size and the shaft retention. Being able to open and close does not mean being able to cut material.",
+  "source_task_ids": [
+    "BM51-F01"
+  ],
+  "user_overrides": []
+}

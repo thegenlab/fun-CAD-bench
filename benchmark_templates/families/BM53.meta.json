@@ -1,0 +1,2490 @@
+{
+  "family_id": "BM53",
+  "description": "Spring latch-bolt door handle lock: repeated door opening, release, bevel-assisted closing and re-latching",
+  "source_task_ids": [
+    "BM53-F01"
+  ],
+  "source_requirement": {
+    "family_id": "BM53",
+    "machine": "BM53 Spring latch-bolt door handle lock",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM53-F01: turn the door handle so the beveled latch bolt retracts and open the door; after release the bolt should extend by itself. Then close the door: the bolt should first be pressed back by the bevel contact and, once in position, spring into the strike plate and lock again. Repeat opening and closing and check whether every step is normal.",
+    "observations_text": "Operate the door handle and close the door; record the bolt extension/retraction distance, the door position, and when the bolt touches or enters the strike plate.",
+    "source_task_ids": [
+      "BM53-F01"
+    ],
+    "user_overrides": []
+  },
+  "parameters": [
+    {
+      "name": "door_motion",
+      "description": "Actual coordinate type of the normal door closing motion",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": [
+        "rotation",
+        "translation"
+      ],
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "rotation",
+          "translation"
+        ],
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": "rotation",
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "door_open_m",
+      "description": "Open position of the linear door carrier, source joint zero",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "door_closed_m",
+      "description": "Closed position of the linear door carrier, source joint zero",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.042,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "door_tol_m",
+      "description": "In-position tolerance of the linear door",
+      "unit": "m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.001,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "door_force_limit_n",
+      "description": "Upper limit of the normal linear door pushing force",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 40,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "door_gain_n_m",
+      "description": "Normal linear door pushing position gain",
+      "unit": "N/m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 5000,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "door_damping_n_s_m",
+      "description": "Normal linear door pushing velocity damping",
+      "unit": "N s/m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == translation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 180,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Duration of one operation/observation phase; frozen per normal operation before the run",
+      "unit": "s",
+      "minimum": 0.01,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.01,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "handle_open_rad",
+      "description": "Handle unlocking angle",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.5,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "door_open_rad",
+      "description": "Door opening target angle",
+      "unit": "rad",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.001,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "latch_retract_m",
+      "description": "Upper bound of latch bolt retraction; measured relative to the door body, extension positive",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.002,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "latch_extend_m",
+      "description": "Lower bound of natural latch bolt extension",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "door_tol_rad",
+      "description": "Allowed error of the door open/closed position",
+      "unit": "rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.02,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "cycles",
+      "description": "Number of repeated full open/close cycles, integer, at least 2",
+      "unit": "1",
+      "minimum": 2,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 2,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 2,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "handle_effort_limit",
+      "description": "Normal operation upper limit: door handle",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "handle_gain",
+      "description": "Position control gain: door handle",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "handle_damping",
+      "description": "Velocity damping: door handle",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "door_effort_limit",
+      "description": "Normal operation upper limit: normal sliding door operation",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "door_gain",
+      "description": "Position control gain: normal sliding door operation",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    },
+    {
+      "name": "door_damping",
+      "description": "Velocity damping: normal sliding door operation",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "door_motion == rotation",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "door": {
+      "definition": "Normal sliding door operation",
+      "preserved_source_definition": {
+        "name": "door",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "modes": [
+          "position"
+        ],
+        "coordinate_unit": "variant_specific",
+        "effort_unit": "variant_specific",
+        "definition": "Normal sliding door operation",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application.",
+        "unit_by_variant": {
+          "rotation": {
+            "coordinate": "rad",
+            "effort": "N m"
+          },
+          "translation": {
+            "coordinate": "m",
+            "effort": "N"
+          }
+        }
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}": {
+          "operations": [
+            {
+              "trial": "repeated_open_close",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "door_force_limit_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": {
+          "operations": [
+            {
+              "trial": "repeated_open_close",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "door_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "handle": {
+      "definition": "Door handle",
+      "preserved_source_definition": {
+        "name": "handle",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "modes": [
+          "position"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "Door handle",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}": {
+          "operations": [
+            {
+              "trial": "repeated_open_close",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 4,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": {
+          "operations": [
+            {
+              "trial": "repeated_open_close",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 4,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "door.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual source joint displacement of the linear door carrier relative to the door frame; the closed zero is specified by the protocol",
+      "preserved_source_definition": {
+        "name": "door.position_m",
+        "required": true,
+        "variants": [
+          "translation"
+        ],
+        "unit": "m",
+        "physical_definition": "Actual source joint displacement of the linear door carrier relative to the door frame; the closed zero is specified by the protocol",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}": [
+          {
+            "trial": "repeated_open_close",
+            "check": "initial_close",
+            "description": "First close the original door carrier in normal operation, then start the full open/close cycles"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_0",
+            "description": "Door actually opens after the latch bolt retracts"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_0",
+            "description": "Door reaches the closed position"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_1",
+            "description": "Door actually opens after the latch bolt retracts"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_1",
+            "description": "Door reaches the closed position"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "latch.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Latch bolt extension in the door body coordinates",
+      "preserved_source_definition": {
+        "name": "latch.position_m",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "unit": "m",
+        "physical_definition": "Latch bolt extension in the door body coordinates",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}": [
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_0",
+            "description": "Turning the handle first retracts the latch bolt"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_0",
+            "description": "Extends naturally after the handle input is removed"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_0",
+            "description": "Bevel contact presses the latch bolt back"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_1",
+            "description": "Turning the handle first retracts the latch bolt"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_1",
+            "description": "Extends naturally after the handle input is removed"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_1",
+            "description": "Bevel contact presses the latch bolt back"
+          }
+        ],
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": [
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_0",
+            "description": "Turning the handle first retracts the latch bolt"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_0",
+            "description": "Extends naturally after the handle input is removed"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_0",
+            "description": "Bevel contact presses the latch bolt back"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_1",
+            "description": "Turning the handle first retracts the latch bolt"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_1",
+            "description": "Extends naturally after the handle input is removed"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_1",
+            "description": "Bevel contact presses the latch bolt back"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "strike.contact_force_n": {
+      "unit": "N",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Contact normal force between the latch bolt bevel and the strike plate, specified contact pair only",
+      "preserved_source_definition": {
+        "name": "strike.contact_force_n",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "unit": "N",
+        "physical_definition": "Contact normal force between the latch bolt bevel and the strike plate, specified contact pair only",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}": [
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_0",
+            "description": "Door closing bevel contacts the real strike plate"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_1",
+            "description": "Door closing bevel contacts the real strike plate"
+          }
+        ],
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": [
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_0",
+            "description": "Door closing bevel contacts the real strike plate"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_1",
+            "description": "Door closing bevel contacts the real strike plate"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "strike.engagement_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual geometric overlap depth of the latch bolt entering the strike plate",
+      "preserved_source_definition": {
+        "name": "strike.engagement_m",
+        "required": true,
+        "variants": [
+          "rotation",
+          "translation"
+        ],
+        "unit": "m",
+        "physical_definition": "Actual geometric overlap depth of the latch bolt entering the strike plate",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}": [
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_0",
+            "description": "After release the latch bolt springs into the strike plate and locks again"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_1",
+            "description": "After release the latch bolt springs into the strike plate and locks again"
+          }
+        ],
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": [
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_0",
+            "description": "After release the latch bolt springs into the strike plate and locks again"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_1",
+            "description": "After release the latch bolt springs into the strike plate and locks again"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "door.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Opening angle relative to the door frame, closed is 0",
+      "preserved_source_definition": {
+        "name": "door.angle_rad",
+        "required": true,
+        "variants": [
+          "rotation"
+        ],
+        "unit": "rad",
+        "physical_definition": "Opening angle relative to the door frame, closed is 0",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": [
+          {
+            "trial": "repeated_open_close",
+            "check": "initial_close",
+            "description": "First close the original door carrier in normal operation, then start the full open/close cycles"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_0",
+            "description": "Door actually opens after the latch bolt retracts"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_0",
+            "description": "Door reaches the closed position"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_1",
+            "description": "Door actually opens after the latch bolt retracts"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_1",
+            "description": "Door reaches the closed position"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 2,
+    "choice_parameters": [
+      "door_motion"
+    ],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "capability_requests": [],
+  "diagnostic_protocol_path": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\diagnostic_protocols.json",
+  "revision_backup": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\revisions\\before_repair_20260914",
+  "native_binding": {
+    "path": "F:\\works\\cad-harness\\benchmark_templates\\bindings\\BM53_astra_source.py",
+    "state": "smoke_completed",
+    "duration_s": 0.01,
+    "steps": 10,
+    "independent_review": "pending",
+    "functional_pass": null,
+    "harness_certified": false,
+    "evidence": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\native_startup_evidence\\BM53_startup_01\\summary.json"
+  },
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM53.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "harness_certified",
+        "known_missing",
+        "physical_simulation",
+        "status",
+        "validation",
+        "variants"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM53",
+    "machine": "BM53 Spring latch-bolt door handle lock",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM53-F01: turn the door handle so the beveled latch bolt retracts and open the door; after release the bolt should extend by itself. Then close the door: the bolt should first be pressed back by the bevel contact and, once in position, spring into the strike plate and lock again. Repeat opening and closing and check whether every step is normal.",
+    "observations_text": "Operate the door handle and close the door; record the bolt extension/retraction distance, the door position, and when the bolt touches or enters the strike plate.",
+    "source_task_ids": [
+      "BM53-F01"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM53/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM53-F01": [
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "initial_close",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "retract_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "open_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "spring_extend_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "strike_contact_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "close_retract_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "closed_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "relocked_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "retract_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "open_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "spring_extend_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "strike_contact_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "close_retract_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "closed_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}",
+        "trial": "repeated_open_close",
+        "check": "relocked_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "initial_close",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "retract_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "open_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "spring_extend_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "strike_contact_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "close_retract_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "closed_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "relocked_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "retract_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "open_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "spring_extend_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "strike_contact_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "close_retract_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "closed_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}",
+        "trial": "repeated_open_close",
+        "check": "relocked_1",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}": {
+      "BM53-F01": [
+        {
+          "trial": "repeated_open_close",
+          "check": "initial_close",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "retract_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "open_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "spring_extend_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "strike_contact_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "close_retract_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "closed_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "relocked_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "retract_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "open_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "spring_extend_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "strike_contact_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "close_retract_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "closed_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "relocked_1",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}": {
+      "BM53-F01": [
+        {
+          "trial": "repeated_open_close",
+          "check": "initial_close",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "retract_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "open_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "spring_extend_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "strike_contact_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "close_retract_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "closed_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "relocked_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "retract_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "open_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "spring_extend_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "strike_contact_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "close_retract_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "closed_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "repeated_open_close",
+          "check": "relocked_1",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "translation",
+      "choices": {
+        "door_motion": "translation"
+      },
+      "candidate_choices": {
+        "door_motion": "translation"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM53_astra_source.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_startup_only_not_frozen"
+      },
+      "protocol_values_used": {
+        "door_motion": "translation",
+        "door_open_m": 0.0,
+        "door_closed_m": 0.042,
+        "door_tol_m": 0.0008,
+        "door_force_limit_n": 40.0,
+        "door_gain_n_m": 5000.0,
+        "door_damping_n_s_m": 180.0,
+        "phase_s": 1.5,
+        "handle_open_rad": 0.82,
+        "latch_retract_m": 0.001,
+        "latch_extend_m": 0.0116,
+        "cycles": 2,
+        "handle_effort_limit": 1.8,
+        "handle_gain": 16.0,
+        "handle_damping": 0.3
+      },
+      "source_task_ids": [
+        "BM53-F01"
+      ],
+      "required_signals": [],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "repeated_open_close",
+          "description": "",
+          "duration_s": 16.5,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "door",
+              "start_s": 0,
+              "end_s": 1.5,
+              "mode": "position",
+              "value": 0.042,
+              "max_effort": 40.0,
+              "gain": 5000.0,
+              "damping": 180.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 1.5,
+              "end_s": 4.5,
+              "mode": "position",
+              "value": 0.82,
+              "max_effort": 1.8,
+              "gain": 16.0,
+              "damping": 0.3,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "door",
+              "start_s": 3.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 40.0,
+              "gain": 5000.0,
+              "damping": 180.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "door",
+              "start_s": 6.0,
+              "end_s": 7.5,
+              "mode": "position",
+              "value": 0.042,
+              "max_effort": 40.0,
+              "gain": 5000.0,
+              "damping": 180.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 9.0,
+              "end_s": 12.0,
+              "mode": "position",
+              "value": 0.82,
+              "max_effort": 1.8,
+              "gain": 16.0,
+              "damping": 0.3,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "door",
+              "start_s": 10.5,
+              "end_s": 13.5,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 40.0,
+              "gain": 5000.0,
+              "damping": 180.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "door",
+              "start_s": 13.5,
+              "end_s": 15.0,
+              "mode": "position",
+              "value": 0.042,
+              "max_effort": 40.0,
+              "gain": 5000.0,
+              "damping": 180.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "initial_close",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.position_m'), 0, 1.5)) - 0.042) <= 0.0008",
+              "description": "First close the original door carrier in normal operation, then start the full open/close cycles",
+              "evidence": "physics"
+            },
+            {
+              "id": "retract_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('latch.position_m'), 1.5, 3.0)) <= 0.001",
+              "description": "Turning the handle first retracts the latch bolt",
+              "evidence": "physics"
+            },
+            {
+              "id": "open_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.position_m'), 3.0, 4.5)) - 0.0) <= 0.0008",
+              "description": "Door actually opens after the latch bolt retracts",
+              "evidence": "physics"
+            },
+            {
+              "id": "spring_extend_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('latch.position_m'), 4.5, 6.0)) >= 0.0116",
+              "description": "Extends naturally after the handle input is removed",
+              "evidence": "physics"
+            },
+            {
+              "id": "strike_contact_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "max(window(signal('strike.contact_force_n'), 6.0, 7.5)) > 0",
+              "description": "Door closing bevel contacts the real strike plate",
+              "evidence": "physics"
+            },
+            {
+              "id": "close_retract_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "min(window(signal('latch.position_m'), 6.0, 7.5)) <= 0.001",
+              "description": "Bevel contact presses the latch bolt back",
+              "evidence": "physics"
+            },
+            {
+              "id": "closed_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.position_m'), 7.5, 9.0)) - 0.042) <= 0.0008",
+              "description": "Door reaches the closed position",
+              "evidence": "physics"
+            },
+            {
+              "id": "relocked_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('strike.engagement_m'), 7.5, 9.0)) > 0",
+              "description": "After release the latch bolt springs into the strike plate and locks again",
+              "evidence": "physics"
+            },
+            {
+              "id": "retract_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('latch.position_m'), 9.0, 10.5)) <= 0.001",
+              "description": "Turning the handle first retracts the latch bolt",
+              "evidence": "physics"
+            },
+            {
+              "id": "open_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.position_m'), 10.5, 12.0)) - 0.0) <= 0.0008",
+              "description": "Door actually opens after the latch bolt retracts",
+              "evidence": "physics"
+            },
+            {
+              "id": "spring_extend_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('latch.position_m'), 12.0, 13.5)) >= 0.0116",
+              "description": "Extends naturally after the handle input is removed",
+              "evidence": "physics"
+            },
+            {
+              "id": "strike_contact_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "max(window(signal('strike.contact_force_n'), 13.5, 15.0)) > 0",
+              "description": "Door closing bevel contacts the real strike plate",
+              "evidence": "physics"
+            },
+            {
+              "id": "close_retract_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "min(window(signal('latch.position_m'), 13.5, 15.0)) <= 0.001",
+              "description": "Bevel contact presses the latch bolt back",
+              "evidence": "physics"
+            },
+            {
+              "id": "closed_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.position_m'), 15.0, 16.5)) - 0.042) <= 0.0008",
+              "description": "Door reaches the closed position",
+              "evidence": "physics"
+            },
+            {
+              "id": "relocked_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('strike.engagement_m'), 15.0, 16.5)) > 0",
+              "description": "After release the latch bolt springs into the strike plate and locks again",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "door": {
+          "operations": [
+            {
+              "trial": "repeated_open_close",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "door_force_limit_n"
+          ]
+        },
+        "handle": {
+          "operations": [
+            {
+              "trial": "repeated_open_close",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 4,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ]
+        }
+      },
+      "signal_uses": {
+        "door.position_m": [
+          {
+            "trial": "repeated_open_close",
+            "check": "initial_close",
+            "description": "First close the original door carrier in normal operation, then start the full open/close cycles"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_0",
+            "description": "Door actually opens after the latch bolt retracts"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_0",
+            "description": "Door reaches the closed position"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_1",
+            "description": "Door actually opens after the latch bolt retracts"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_1",
+            "description": "Door reaches the closed position"
+          }
+        ],
+        "latch.position_m": [
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_0",
+            "description": "Turning the handle first retracts the latch bolt"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_0",
+            "description": "Extends naturally after the handle input is removed"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_0",
+            "description": "Bevel contact presses the latch bolt back"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_1",
+            "description": "Turning the handle first retracts the latch bolt"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_1",
+            "description": "Extends naturally after the handle input is removed"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_1",
+            "description": "Bevel contact presses the latch bolt back"
+          }
+        ],
+        "strike.contact_force_n": [
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_0",
+            "description": "Door closing bevel contacts the real strike plate"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_1",
+            "description": "Door closing bevel contacts the real strike plate"
+          }
+        ],
+        "strike.engagement_m": [
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_0",
+            "description": "After release the latch bolt springs into the strike plate and locks again"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_1",
+            "description": "After release the latch bolt springs into the strike plate and locks again"
+          }
+        ]
+      },
+      "coverage": {
+        "BM53-F01": [
+          {
+            "trial": "repeated_open_close",
+            "check": "initial_close",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_1",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 15,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {\"door_motion\": \"translation\"}, \"template_variant\": \"translation\"}"
+    },
+    {
+      "template_variant": "rotation",
+      "choices": {
+        "door_motion": "rotation"
+      },
+      "candidate_choices": {
+        "door_motion": "rotation"
+      },
+      "protocol_origin": {
+        "origin": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM53.meta.json::parameters.diagnostic_value",
+        "kind": "existing_metadata_diagnostic",
+        "protocol_status": "diagnostic_not_frozen_acceptance"
+      },
+      "protocol_values_used": {
+        "door_motion": "rotation",
+        "phase_s": 1.0,
+        "handle_open_rad": 0.5,
+        "door_open_rad": 1.0,
+        "latch_retract_m": 0.002,
+        "latch_extend_m": 0.01,
+        "door_tol_rad": 0.02,
+        "cycles": 2,
+        "handle_effort_limit": 10.0,
+        "handle_gain": 100.0,
+        "handle_damping": 1.0,
+        "door_effort_limit": 10.0,
+        "door_gain": 100.0,
+        "door_damping": 1.0
+      },
+      "source_task_ids": [
+        "BM53-F01"
+      ],
+      "required_signals": [],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "repeated_open_close",
+          "description": "",
+          "duration_s": 11.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "door",
+              "start_s": 0,
+              "end_s": 1.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 1.0,
+              "end_s": 3.0,
+              "mode": "position",
+              "value": 0.5,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "door",
+              "start_s": 2.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 1.0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "door",
+              "start_s": 4.0,
+              "end_s": 5.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "handle",
+              "start_s": 6.0,
+              "end_s": 8.0,
+              "mode": "position",
+              "value": 0.5,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "door",
+              "start_s": 7.0,
+              "end_s": 9.0,
+              "mode": "position",
+              "value": 1.0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "door",
+              "start_s": 9.0,
+              "end_s": 10.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 10.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "initial_close",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.angle_rad'), 0, 1.0)) - 0.0) <= 0.02",
+              "description": "First close the original door carrier in normal operation, then start the full open/close cycles",
+              "evidence": "physics"
+            },
+            {
+              "id": "retract_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('latch.position_m'), 1.0, 2.0)) <= 0.002",
+              "description": "Turning the handle first retracts the latch bolt",
+              "evidence": "physics"
+            },
+            {
+              "id": "open_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.angle_rad'), 2.0, 3.0)) - 1.0) <= 0.02",
+              "description": "Door actually opens after the latch bolt retracts",
+              "evidence": "physics"
+            },
+            {
+              "id": "spring_extend_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('latch.position_m'), 3.0, 4.0)) >= 0.01",
+              "description": "Extends naturally after the handle input is removed",
+              "evidence": "physics"
+            },
+            {
+              "id": "strike_contact_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "max(window(signal('strike.contact_force_n'), 4.0, 5.0)) > 0",
+              "description": "Door closing bevel contacts the real strike plate",
+              "evidence": "physics"
+            },
+            {
+              "id": "close_retract_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "min(window(signal('latch.position_m'), 4.0, 5.0)) <= 0.002",
+              "description": "Bevel contact presses the latch bolt back",
+              "evidence": "physics"
+            },
+            {
+              "id": "closed_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.angle_rad'), 5.0, 6.0)) - 0.0) <= 0.02",
+              "description": "Door reaches the closed position",
+              "evidence": "physics"
+            },
+            {
+              "id": "relocked_0",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('strike.engagement_m'), 5.0, 6.0)) > 0",
+              "description": "After release the latch bolt springs into the strike plate and locks again",
+              "evidence": "physics"
+            },
+            {
+              "id": "retract_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('latch.position_m'), 6.0, 7.0)) <= 0.002",
+              "description": "Turning the handle first retracts the latch bolt",
+              "evidence": "physics"
+            },
+            {
+              "id": "open_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.angle_rad'), 7.0, 8.0)) - 1.0) <= 0.02",
+              "description": "Door actually opens after the latch bolt retracts",
+              "evidence": "physics"
+            },
+            {
+              "id": "spring_extend_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('latch.position_m'), 8.0, 9.0)) >= 0.01",
+              "description": "Extends naturally after the handle input is removed",
+              "evidence": "physics"
+            },
+            {
+              "id": "strike_contact_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "max(window(signal('strike.contact_force_n'), 9.0, 10.0)) > 0",
+              "description": "Door closing bevel contacts the real strike plate",
+              "evidence": "physics"
+            },
+            {
+              "id": "close_retract_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "min(window(signal('latch.position_m'), 9.0, 10.0)) <= 0.002",
+              "description": "Bevel contact presses the latch bolt back",
+              "evidence": "physics"
+            },
+            {
+              "id": "closed_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "abs(last(window(signal('door.angle_rad'), 10.0, 11.0)) - 0.0) <= 0.02",
+              "description": "Door reaches the closed position",
+              "evidence": "physics"
+            },
+            {
+              "id": "relocked_1",
+              "task_ids": [
+                "BM53-F01"
+              ],
+              "expression": "last(window(signal('strike.engagement_m'), 10.0, 11.0)) > 0",
+              "description": "After release the latch bolt springs into the strike plate and locks again",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "door": {
+          "operations": [
+            {
+              "trial": "repeated_open_close",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "door_effort_limit"
+          ]
+        },
+        "handle": {
+          "operations": [
+            {
+              "trial": "repeated_open_close",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "repeated_open_close",
+              "action_index": 4,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "handle_effort_limit"
+          ]
+        }
+      },
+      "signal_uses": {
+        "door.angle_rad": [
+          {
+            "trial": "repeated_open_close",
+            "check": "initial_close",
+            "description": "First close the original door carrier in normal operation, then start the full open/close cycles"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_0",
+            "description": "Door actually opens after the latch bolt retracts"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_0",
+            "description": "Door reaches the closed position"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_1",
+            "description": "Door actually opens after the latch bolt retracts"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_1",
+            "description": "Door reaches the closed position"
+          }
+        ],
+        "latch.position_m": [
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_0",
+            "description": "Turning the handle first retracts the latch bolt"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_0",
+            "description": "Extends naturally after the handle input is removed"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_0",
+            "description": "Bevel contact presses the latch bolt back"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_1",
+            "description": "Turning the handle first retracts the latch bolt"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_1",
+            "description": "Extends naturally after the handle input is removed"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_1",
+            "description": "Bevel contact presses the latch bolt back"
+          }
+        ],
+        "strike.contact_force_n": [
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_0",
+            "description": "Door closing bevel contacts the real strike plate"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_1",
+            "description": "Door closing bevel contacts the real strike plate"
+          }
+        ],
+        "strike.engagement_m": [
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_0",
+            "description": "After release the latch bolt springs into the strike plate and locks again"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_1",
+            "description": "After release the latch bolt springs into the strike plate and locks again"
+          }
+        ]
+      },
+      "coverage": {
+        "BM53-F01": [
+          {
+            "trial": "repeated_open_close",
+            "check": "initial_close",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "retract_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "open_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "spring_extend_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "strike_contact_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "close_retract_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "closed_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "repeated_open_close",
+            "check": "relocked_1",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 15,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": false,
+      "variant_key": "{\"choices\": {\"door_motion\": \"rotation\"}, \"template_variant\": \"rotation\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 30,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416932.1021714,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM53.meta.json"
+  }
+}

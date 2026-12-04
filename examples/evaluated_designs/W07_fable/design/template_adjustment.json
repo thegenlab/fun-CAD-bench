@@ -1,0 +1,31 @@
+{
+  "schema_version": "template_adjustment_v1",
+  "template": "W07",
+  "parameters": {
+    "load_mode": "gravity_mass",
+    "load_n": 29.43,
+    "load_tolerance_n": 3.0,
+    "phase_s": 1.25,
+    "handle_turn_rad": 3.14159,
+    "release_open_rad": 0.3,
+    "release_closed_rad": 0.0,
+    "reverse_nm": 0.5,
+    "lift_min_m": 0.012,
+    "hold_tol_m": 0.006,
+    "payout_min_m": 0.01,
+    "payout_speed_max_m_s": 0.15,
+    "ratio": 4.0,
+    "ratio_tol_rad": 0.15,
+    "speed_ratio_tol_rad_s": 1.5,
+    "torque_gain_min": 2.0,
+    "torque_gain_max": 5.0,
+    "handle_effort_limit": 1.5,
+    "handle_gain": 1.2,
+    "handle_damping": 0.5,
+    "release_effort_limit": 2.5,
+    "release_gain": 30.0,
+    "release_damping": 0.1
+  },
+  "reason": "Numbers are the author's design targets, none is specified by the task text. Load: 3 kg mass (29.43 N) hanging on the Harness tension-only cable at the 32 mm rope pitch radius (drum torque 0.94 N m, handle torque about 0.24 N m plus acceleration). Reduction 68/17 = 4.0 exactly; ratio_tol covers the 0.2 mm circumferential source backlash and the finite tooth compliance of the equivalent spur model. Handle: half a crank turn (pi rad) per winding phase with a hand-like PD drive (1.5 N m = 14 N at the 110 mm crank, 1.2 N m/rad, 0.5 N m s/rad: about 2.5 rad/s, 0.4 s time constant, about 85 percent of the target reached inside the 1.25 s phase); nominal drum travel about 0.65 rad = 21 mm of rope, lift_min 12 mm. The 1.5 N m limit is also what bounds the back-push on the pawl during the release phase (see below). Phase length 1.25 s (7 phases = 8.75 s) keeps the complete native simulation (about 10 ms of wall time per step; small-step retries double it) inside the 300 s hard limit; the sequence itself is unchanged. reverse_nm 0.5 is added to the standing load torque of 0.94 N m during the hold phases. hold_tol 6 mm = one ratchet pitch (0.262 rad at the input = 0.065 rad at the drum = 2.1 mm of rope) plus compliance and the sampling of the moment the handle stops. Release: the pawl lever is rotated +0.30 rad (nose lifted 12 mm, clears the 3 mm teeth); closed = 0 rad is the seated position. Because the template pushes the crank back (up to the handle limit, 1.5 N m, plus 0.24 N m from the load) at the same time as it operates the release, the tooth face presses the pawl nose with about 85 N; the pivot sits 0.5 mm off the tooth-force line (self-seating) and the nose arm is 40 mm, so lifting against 0.3 friction needs N*(0.5 + 12) mm = about 1.1 N m at the pivot. The release lever effort limit is 2.5 N m (50 N at the 50 mm knob). release_gain 30 N m/rad: the Harness position controller is inertia-stabilised and divides the demand by (1 + damping*dt/I + gain*dt^2/I); for the light pawl (I about 1e-4 kg m^2 at dt = 0.5 ms) a 10 N m/rad gain delivered only 1.7 N m and, with the earlier 2 mm pivot offset and a 3 N m crank back-push (140 N on the nose, 2.0 N m needed), the pawl did not release in the development run; 30 N m/rad reaches the 2.5 N m limit and the pair stays near critically damped (zeta about 0.9 with 0.1 N m s/rad). Payout: with the pawl lifted the handle drive returns to 0 rad under load, nominal payout 25 mm at below 0.15 m/s. Torque relation: steady drum/handle torque between 2.0 and 5.0 around the ideal 4.0 (equivalent tooth model with sampled Coulomb loss, plus acceleration of the crank in the 0.25t..0.75t window).",
+  "unchanged_core": "Winding lifts a real hanging load through a real 4:1 spur reduction; reverse locking by the source ratchet/pawl contact; controlled release and re-engagement; winding resumes. No mandatory task numbers exist in the prompt; the values above are the actual adjusted targets."
+}

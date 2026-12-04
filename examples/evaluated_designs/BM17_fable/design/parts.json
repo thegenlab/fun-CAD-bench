@@ -1,0 +1,83 @@
+{
+  "description": "BM17 dry piston pump: horizontal single-cylinder crank-slider. Crank radius 20 mm -> 40 mm stroke, rod 80 mm, 30 mm trunk piston in a 30.6 mm bore. Drive input: revolute crank_bearing. Output: piston.position.x_m along the bore axis.",
+  "parts": [
+    {
+      "name": "base_plate",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "base_plate:solid_1"
+      ]
+    },
+    {
+      "name": "connecting_rod",
+      "body": "connecting_rod",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "connecting_rod:solid_1"
+      ]
+    },
+    {
+      "name": "crankshaft",
+      "body": "crankshaft",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "crankshaft:solid_1"
+      ]
+    },
+    {
+      "name": "cylinder_block",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "cylinder_block:solid_1"
+      ]
+    },
+    {
+      "name": "cylinder_head",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "cylinder_head:solid_1"
+      ]
+    },
+    {
+      "name": "pedestal_left",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "pedestal_left:solid_1"
+      ]
+    },
+    {
+      "name": "pedestal_right",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "pedestal_right:solid_1"
+      ]
+    },
+    {
+      "name": "piston",
+      "body": "piston",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "piston:solid_1"
+      ]
+    }
+  ],
+  "body_sources": {
+    "connecting_rod": "body-001.step",
+    "crankshaft": "body-002.step",
+    "frame": "body-003.step",
+    "piston": "body-004.step"
+  }
+}

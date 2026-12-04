@@ -1,0 +1,94 @@
+{
+  "load_mode": {
+    "value": "gravity_mass",
+    "source": "Constructor decision: design/template_adjustment.json parameters.load_mode; user requested decisions, preserved without changes. Source README.md declares the Harness hanging-cable fixture; gravity_mass adds one real guided mass with source gravity -9.81 m/s^2 and no duplicated weight force."
+  },
+  "load_tolerance_n": {
+    "value": 3,
+    "source": "Constructor decision: design/template_adjustment.json parameters.load_tolerance_n; user requested decisions, preserved without changes. Constructor permits 3 N cable-tension variation during acceleration."
+  },
+  "phase_s": {
+    "value": 1.25,
+    "source": "Constructor decision: design/template_adjustment.json parameters.phase_s; user requested decisions, preserved without changes. Constructor chooses 1.25 s per phase, seven phases totaling 8.75 s."
+  },
+  "handle_turn_rad": {
+    "value": 3.14159,
+    "source": "Constructor decision: design/template_adjustment.json parameters.handle_turn_rad; user requested decisions, preserved without changes. Constructor half-turn target in rad; actual handle rotates about -Y at the 110 mm crank."
+  },
+  "release_open_rad": {
+    "value": 0.3,
+    "source": "Constructor decision: design/template_adjustment.json parameters.release_open_rad; user requested decisions, preserved without changes. Constructor +0.30 rad about +Y at the source pawl pivot; 40 mm nose arm clears 3 mm teeth."
+  },
+  "release_closed_rad": {
+    "value": 0,
+    "source": "Constructor decision: design/template_adjustment.json parameters.release_closed_rad; user requested decisions, preserved without changes. Constructor 0 rad, source assembled pawl pose."
+  },
+  "load_n": {
+    "value": 29.43,
+    "source": "Constructor decision: design/template_adjustment.json parameters.load_n; user requested decisions, preserved without changes. Constructor specifies 3 kg x 9.81 m/s^2 = 29.43 N; fixture mass is resolved from this weight and actual native gravity."
+  },
+  "reverse_nm": {
+    "value": 0.5,
+    "source": "Constructor decision: design/template_adjustment.json parameters.reverse_nm; user requested decisions, preserved without changes. Constructor adds 0.5 N m reverse drum torque during hold phases, in addition to the hanging cable."
+  },
+  "lift_min_m": {
+    "value": 0.012,
+    "source": "Constructor decision: design/template_adjustment.json parameters.lift_min_m; user requested decisions, preserved without changes. Constructor minimum actual load rise of 0.012 m per winding phase; source 32 mm pitch radius and 4:1 reduction."
+  },
+  "hold_tol_m": {
+    "value": 0.006,
+    "source": "Constructor decision: design/template_adjustment.json parameters.hold_tol_m; user requested decisions, preserved without changes. Constructor allows 0.006 m settling; one 24-tooth ratchet pitch corresponds to 0.002094 m of rope through the 4:1 reduction."
+  },
+  "payout_min_m": {
+    "value": 0.01,
+    "source": "Constructor decision: design/template_adjustment.json parameters.payout_min_m; user requested decisions, preserved without changes. Constructor minimum actual descent 0.010 m while released."
+  },
+  "payout_speed_max_m_s": {
+    "value": 0.15,
+    "source": "Constructor decision: design/template_adjustment.json parameters.payout_speed_max_m_s; user requested decisions, preserved without changes. Constructor maximum absolute load speed 0.15 m/s during controlled payout."
+  },
+  "ratio": {
+    "value": 4,
+    "source": "Constructor decision: design/template_adjustment.json parameters.ratio; user requested decisions, preserved without changes. Current prepared.json spur_gears reduction_mesh has 17 input and 68 drum teeth; 68/17 = 4."
+  },
+  "ratio_tol_rad": {
+    "value": 0.15,
+    "source": "Constructor decision: design/template_adjustment.json parameters.ratio_tol_rad; user requested decisions, preserved without changes. Constructor angular mismatch tolerance 0.15 rad. Source geometry has 0.2 mm circumferential backlash; the native compliant gear law does not explicitly simulate backlash."
+  },
+  "speed_ratio_tol_rad_s": {
+    "value": 1.5,
+    "source": "Constructor decision: design/template_adjustment.json parameters.speed_ratio_tol_rad_s; user requested decisions, preserved without changes. Constructor RMS input-minus-four-times-drum speed tolerance 1.5 rad/s."
+  },
+  "torque_gain_min": {
+    "value": 2,
+    "source": "Constructor decision: design/template_adjustment.json parameters.torque_gain_min; user requested decisions, preserved without changes. Constructor lower ratio 2.0; compares measured cable torque at the drum with actual applied handle torque, including transient inertia and losses."
+  },
+  "torque_gain_max": {
+    "value": 5,
+    "source": "Constructor decision: design/template_adjustment.json parameters.torque_gain_max; user requested decisions, preserved without changes. Constructor upper torque ratio 5.0 around the geometric ideal of 4.0; actual cable load torque and applied grip torque are observed."
+  },
+  "handle_effort_limit": {
+    "value": 1.5,
+    "source": "Constructor decision: design/template_adjustment.json parameters.handle_effort_limit; user requested decisions, preserved without changes. Constructor 1.5 N m cap, mapped to tangential force capped at 1.5/0.110 N on the real grip."
+  },
+  "handle_gain": {
+    "value": 1.2,
+    "source": "Constructor decision: design/template_adjustment.json parameters.handle_gain; user requested decisions, preserved without changes. Constructor position gain 1.2 N m/rad, finite-effort native controller."
+  },
+  "handle_damping": {
+    "value": 0.5,
+    "source": "Constructor decision: design/template_adjustment.json parameters.handle_damping; user requested decisions, preserved without changes. Constructor velocity feedback 0.5 N m s/rad."
+  },
+  "release_effort_limit": {
+    "value": 2.5,
+    "source": "Constructor decision: design/template_adjustment.json parameters.release_effort_limit; user requested decisions, preserved without changes. Constructor 2.5 N m cap, mapped to tangential force capped at 50 N at the real 50 mm pawl-tail knob."
+  },
+  "release_gain": {
+    "value": 30,
+    "source": "Constructor decision: design/template_adjustment.json parameters.release_gain; user requested decisions, preserved without changes. Constructor position gain 30 N m/rad, retaining the requested inertia-stabilized native controller."
+  },
+  "release_damping": {
+    "value": 0.1,
+    "source": "Constructor decision: design/template_adjustment.json parameters.release_damping; user requested decisions, preserved without changes. Constructor velocity feedback 0.1 N m s/rad; distinct from the source pivot damping of 0.02 N m s/rad."
+  }
+}

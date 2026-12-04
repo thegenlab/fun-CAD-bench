@@ -1,0 +1,2014 @@
+{
+  "family_id": "BM21",
+  "source_task_ids": [
+    "BM21-F01",
+    "BM21-F06"
+  ],
+  "parameters": [
+    {
+      "name": "reset_motion",
+      "description": "Real reset operation type of the heavy-lift timer",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": "translation",
+      "choices": [
+        "translation",
+        "rotation"
+      ],
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ],
+      "required": false,
+      "required_when": "lifted_weight branch; default translation",
+      "selection_rule": "Original source normal reset operation type; m/N must not be mixed with rad/Nm"
+    },
+    {
+      "name": "reset_target_rad",
+      "description": "Normally crank backward to reset to the original assembly angle",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ],
+      "required": true,
+      "required_when": "mechanism_kind=lifted_weight and reset_motion=rotation",
+      "source": "source normal crank rewind and explicit diagnostic controller values",
+      "freeze_status": "instance_review_required"
+    },
+    {
+      "name": "reset_torque_nm",
+      "description": "Upper limit of the normal crank reset torque",
+      "unit": "N m",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ],
+      "required": true,
+      "required_when": "mechanism_kind=lifted_weight and reset_motion=rotation",
+      "source": "source normal crank rewind and explicit diagnostic controller values",
+      "freeze_status": "instance_review_required"
+    },
+    {
+      "name": "reset_rotary_gain",
+      "description": "Crank reset position gain",
+      "unit": "N m/rad",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ],
+      "required": true,
+      "required_when": "mechanism_kind=lifted_weight and reset_motion=rotation",
+      "source": "source normal crank rewind and explicit diagnostic controller values",
+      "freeze_status": "instance_review_required"
+    },
+    {
+      "name": "reset_rotary_damping",
+      "description": "Crank reset input damping",
+      "unit": "N m s/rad",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ],
+      "required": true,
+      "required_when": "mechanism_kind=lifted_weight and reset_motion=rotation",
+      "source": "source normal crank rewind and explicit diagnostic controller values",
+      "freeze_status": "instance_review_required"
+    },
+    {
+      "name": "mechanism_kind",
+      "description": "Gravity energy storage mode: lifting a weight or a spool rolling down the track",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": "lifted_weight",
+      "choices": [
+        "lifted_weight",
+        "rolling_spool"
+      ],
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "reset_duration_s",
+      "description": "Duration of the real manual reset",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "reset_wait_s",
+      "description": "Wait from completion of the first observation to the start of reset",
+      "unit": "s",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "spool_reset_force_n",
+      "description": "Force of manually pushing the spool back against the track direction",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "flag_reset_rad",
+      "description": "Source joint target angle of the normal reset flag",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "flag_reset_torque_nm",
+      "description": "Normal maximum torque of the flag reset",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "flag_reset_gain",
+      "description": "Flag reset position gain",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "flag_reset_damping",
+      "description": "Flag reset velocity damping",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "spool_home_m",
+      "description": "Reset coordinate of the spool relative to the original start reference point",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "spool_home_tol_m",
+      "description": "Reset position tolerance",
+      "unit": "m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "spool_min_run_m",
+      "description": "Minimum along-track displacement for each autonomous roll-down",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "flag_visible_displacement_m",
+      "description": "Visible displacement threshold of the real flag COM",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Normal operation duration for lifting the weight and resetting",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "lift_m",
+      "description": "Source vertical position after the counterweight is raised",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "lift_force_n",
+      "description": "Upper limit of the normal weight-lifting force",
+      "unit": "N",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "lift_gain",
+      "description": "Weight-lifting position gain",
+      "unit": "N/m",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "lift_damping",
+      "description": "Weight-lifting input damping",
+      "unit": "N s/m",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "reset_m",
+      "description": "Normal operation travel of the original reset part",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "reset_force_n",
+      "description": "Upper limit of the reset operating force",
+      "unit": "N",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "reset_gain",
+      "description": "Reset position gain",
+      "unit": "N/m",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "reset_damping",
+      "description": "Reset input damping",
+      "unit": "N s/m",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "earliest_s",
+      "description": "Earliest time a trigger is allowed after release",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "latest_s",
+      "description": "Latest time a trigger is allowed after release",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "visible_hold_s",
+      "description": "Observation time the flag stays visible after the trigger",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "visible_angle_rad",
+      "description": "Minimum actual angle required for the flag to enter the visible zone",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "lift_tol_m",
+      "description": "Counterweight raised position tolerance",
+      "unit": "m",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    },
+    {
+      "name": "min_fall_m",
+      "description": "Minimum real descent of the counterweight during autonomous running",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "selection_rule": "Frozen according to the original requirement and the source normal operation; for the source of the new branch see the corresponding binding.source.json",
+      "evidence_required": "Source values and provisional values are recorded separately",
+      "required_when": "selected_build_branch",
+      "used_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "spool_reset": {
+      "definition": "Real operating end declared by the current Action; the specific source object is given by the binding",
+      "preserved_source_definition": {},
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}": {
+          "operations": [
+            {
+              "trial": "two_rolling_runs_with_manual_reset",
+              "action_index": 0,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "spool_reset_force_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "flag_reset": {
+      "definition": "Real operating end declared by the current Action; the specific source object is given by the binding",
+      "preserved_source_definition": {},
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}": {
+          "operations": [
+            {
+              "trial": "two_rolling_runs_with_manual_reset",
+              "action_index": 1,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "flag_reset_torque_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "weight_lift": {
+      "definition": "Normal manual vertical lifting end of the original counterweight; the manual force is fully withdrawn at the end of the time segment",
+      "preserved_source_definition": {
+        "unit": "m / N",
+        "definition": "Normal manual vertical lifting end of the original counterweight; the manual force is fully withdrawn at the end of the time segment"
+      },
+      "preserved_unit_definition": "m / N",
+      "variants": {
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\"}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "two_runs_with_manual_reset",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "two_runs_with_manual_reset",
+              "action_index": 3,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "lift_force_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "reset": {
+      "definition": "Original reset operating part, normal position 0; only a finite operating force is applied, with no direct state reset",
+      "preserved_source_definition": {
+        "unit": "m / N",
+        "definition": "Original reset operating part, normal position 0; only a finite operating force is applied, with no direct state reset"
+      },
+      "preserved_unit_definition": "m / N",
+      "variants": {
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\"}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "two_runs_with_manual_reset",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "two_runs_with_manual_reset",
+              "action_index": 2,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "reset_force_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "spool.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "rolling_spool Branch, real along-track displacement of the spool relative to the initial chassis reference",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "rolling_spool Branch, real along-track displacement of the spool relative to the initial chassis reference"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}": [
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "first_ready",
+            "description": "The source spool is truly at a runnable starting point"
+          },
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "first_self_run",
+            "description": "After the human force is removed, it truly rolls down along the track"
+          },
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "after_manual_reset_ready",
+            "description": "The source spool is truly at a runnable starting point"
+          },
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "after_manual_reset_self_run",
+            "description": "After the human force is removed, it truly rolls down along the track"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "trigger.first_since_reset_s": {
+      "unit": "s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Absolute simulation time of the first trigger after this mechanical reset, recorded by the native event of the actual trigger part; -1 if not triggered; the trigger time must not be predicted",
+      "preserved_source_definition": {
+        "unit": "s",
+        "definition": "Absolute simulation time of the first trigger after this mechanical reset, recorded by the native event of the actual trigger part; -1 if not triggered; the trigger time must not be predicted"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}": [
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "first_not_early",
+            "description": "The real first trigger is not early"
+          },
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "first_on_time",
+            "description": "The real first trigger is not late"
+          },
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "after_manual_reset_not_early",
+            "description": "The real first trigger is not early"
+          },
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "after_manual_reset_on_time",
+            "description": "The real first trigger is not late"
+          }
+        ],
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "first_not_early",
+            "description": "The first real trigger after this reset must not be early"
+          },
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "first_on_time",
+            "description": "The first real trigger is before the latest time"
+          },
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "after_manual_reset_not_early",
+            "description": "The first real trigger after this reset must not be early"
+          },
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "after_manual_reset_on_time",
+            "description": "The first real trigger is before the latest time"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\"}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "flag.displacement_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "rolling_spool Branch, visible-direction displacement of the real flag COM relative to the initial chassis reference",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "rolling_spool Branch, visible-direction displacement of the real flag COM relative to the initial chassis reference"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}": [
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "first_visible",
+            "description": "The actual flag stays visible after the time is reached"
+          },
+          {
+            "trial": "two_rolling_runs_with_manual_reset",
+            "check": "after_manual_reset_visible",
+            "description": "The actual flag stays visible after the time is reached"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "weight.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Vertical position of the original counterweight relative to the fixed datum, upward positive",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "Vertical position of the original counterweight relative to the fixed datum, upward positive"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "first_lifted",
+            "description": "First raise the original counterweight to the specified position"
+          },
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "first_self_run",
+            "description": "After release, runs autonomously on the original gravity stored energy"
+          },
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "after_manual_reset_lifted",
+            "description": "First raise the original counterweight to the specified position"
+          },
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "after_manual_reset_self_run",
+            "description": "After release, runs autonomously on the original gravity stored energy"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\"}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "flag.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual angle of the original visible flag; the visible-zone threshold is frozen from the source geometry",
+      "preserved_source_definition": {
+        "unit": "rad",
+        "definition": "Actual angle of the original visible flag; the visible-zone threshold is frozen from the source geometry"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "first_visible",
+            "description": "After the time is reached the flag stays actually visible"
+          },
+          {
+            "trial": "two_runs_with_manual_reset",
+            "check": "after_manual_reset_visible",
+            "description": "After the time is reached the flag stays actually visible"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"mechanism_kind\": \"lifted_weight\"}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 2,
+    "choice_parameters": [
+      "mechanism_kind"
+    ],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "source_variant_evidence": {
+    "family_id": "BM21",
+    "binding": "BM21_timer_r06",
+    "source_scene": "/user/cadharness_timer_20260911/workspace/r06_revision_a001/design/scene.json",
+    "runtime_version": "runtime_force_commit_v5",
+    "source_unmodified": true,
+    "protocol_status": "source_manual_reset_sequence_with_provisional_home_tolerances",
+    "parameters": {
+      "mechanism_kind": {
+        "value": "rolling_spool",
+        "unit": "1",
+        "meaning": "Gravity energy storage mode: lifting a weight or a spool rolling down the track",
+        "basis": "Source design_notes rolling-down inertia_spool and reset force application",
+        "status": "source_declared_or_derived"
+      },
+      "reset_duration_s": {
+        "value": 15.0,
+        "unit": "s",
+        "meaning": "Duration of the real manual reset",
+        "basis": "Source 13 to 28 second manual reset totals 15s",
+        "status": "source_declared_or_derived"
+      },
+      "reset_wait_s": {
+        "value": 0.5,
+        "unit": "s",
+        "meaning": "Wait from completion of the first observation to the start of reset",
+        "basis": "Source: after the first 12.5s observation wait .5s and start the 13s reset",
+        "status": "source_declared_or_derived"
+      },
+      "spool_reset_force_n": {
+        "value": 0.12,
+        "unit": "N",
+        "meaning": "Force of manually pushing the spool back against the track direction",
+        "basis": "Source inertia_spool -X0.12N",
+        "status": "source_declared_or_derived"
+      },
+      "flag_reset_rad": {
+        "value": 0.0,
+        "unit": "rad",
+        "meaning": "Source joint target angle of the normal reset flag",
+        "basis": "Source flag_bearing target 0",
+        "status": "source_declared_or_derived"
+      },
+      "flag_reset_torque_nm": {
+        "value": 0.002,
+        "unit": "N m",
+        "meaning": "Normal maximum torque of the flag reset",
+        "basis": "Source maximum.002Nm",
+        "status": "source_declared_or_derived"
+      },
+      "flag_reset_gain": {
+        "value": 0.02,
+        "unit": "N m/rad",
+        "meaning": "Flag reset position gain",
+        "basis": "Source gain.02",
+        "status": "source_declared_or_derived"
+      },
+      "flag_reset_damping": {
+        "value": 0.0002,
+        "unit": "N m s/rad",
+        "meaning": "Flag reset velocity damping",
+        "basis": "Source damping.0002",
+        "status": "source_declared_or_derived"
+      },
+      "spool_home_m": {
+        "value": 0.0,
+        "unit": "m",
+        "meaning": "Reset coordinate of the spool relative to the original start reference point",
+        "basis": "Provisional diagnostic value: only for start-up hookup and the later diagnostic plan, not formally frozen, no parameter tuning by results.",
+        "status": "provisional_diagnostic"
+      },
+      "spool_home_tol_m": {
+        "value": 0.002,
+        "unit": "m",
+        "meaning": "Reset position tolerance",
+        "basis": "Provisional diagnostic value: only for start-up hookup and the later diagnostic plan, not formally frozen, no parameter tuning by results.",
+        "status": "provisional_diagnostic"
+      },
+      "spool_min_run_m": {
+        "value": 0.02,
+        "unit": "m",
+        "meaning": "Minimum along-track displacement for each autonomous roll-down",
+        "basis": "Provisional diagnostic value: only for start-up hookup and the later diagnostic plan, not formally frozen, no parameter tuning by results.",
+        "status": "provisional_diagnostic"
+      },
+      "flag_visible_displacement_m": {
+        "value": 0.01,
+        "unit": "m",
+        "meaning": "Visible displacement threshold of the real flag COM",
+        "basis": "Source visibility condition: real flag COM +X reaches.010m",
+        "status": "source_declared_or_derived"
+      },
+      "earliest_s": {
+        "value": 9.0,
+        "unit": "s",
+        "meaning": "Earliest time a trigger is allowed after release",
+        "basis": "Source 9s earliest trigger",
+        "status": "source_declared_or_derived"
+      },
+      "latest_s": {
+        "value": 11.0,
+        "unit": "s",
+        "meaning": "Latest time a trigger is allowed after release",
+        "basis": "Source 11s latest trigger",
+        "status": "source_declared_or_derived"
+      },
+      "visible_hold_s": {
+        "value": 1.5,
+        "unit": "s",
+        "meaning": "Observation time the flag stays visible after the trigger",
+        "basis": "Source 11 to 12.5s hold 1.5s",
+        "status": "source_declared_or_derived"
+      }
+    },
+    "observations": "Spool/flag positions are the displacements of the actual COM relative to the original chassis reference. The first trigger records the solver time when the real flag crosses the source .010m threshold; the event is cleared only when the real flag and the spool return to the start. The real spool-flag contact reaction force is also recorded.",
+    "known_limits": [
+      "The original four source tests and the input-free autonomous phase are kept; the full reset is a finite-force push and a finite-torque reset; the pose is not set directly.",
+      "The added rolling branch does not delete the original lifted_weight branch or the two-run tasks."
+    ],
+    "functional_pass": null,
+    "harness_certified": false,
+    "independent_review": "pending"
+  },
+  "physical_signal_contract_selected_source_variant": {
+    "spool.position_m": "Displacement of the real spool COM along the original track X direction relative to the starting reference m",
+    "flag.displacement_m": "X displacement of the real flag COM relative to the starting reference m",
+    "trigger.first_since_reset_s": "First solver time s at which the actual flag reaches the visible threshold; if not triggered it is-1"
+  },
+  "latest_native_evidence": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\late_five_native_submission_v5.json",
+  "coverage_generation": {
+    "time_utc": "2026-09-14T19:37:55.848912+00:00",
+    "basis": "current family.build(ProtocolValues) and actual Check.task_ids",
+    "selected_source_variant": "rolling_spool",
+    "union_rule": "top-level coverage contains explicit variant on each row; never imply all variants run in one source"
+  },
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM21.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "coverage",
+        "coverage_by_variant",
+        "coverage_selected_source_variant",
+        "execution_status",
+        "functional_pass",
+        "harness_certified",
+        "known_missing",
+        "status",
+        "validation"
+      ]
+    },
+    {
+      "kind": "before_rotation_reset",
+      "path": ".runtime_runs/benchmark_cross_design_20260915/adaptation/BM21/reset_motion_revision/BM21.meta.before.json"
+    }
+  ],
+  "original_source": {
+    "family_id": "BM21",
+    "machine": "BM21 Gravity timer",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM21-F01: Release after raising the counterweight and see whether the machine can keep timing on its own; it must not trigger early before the time, must trigger within the specified time range, and must keep the flag visible.\nBM21-F06: Reset the machine manually, time one full run again, and check that the trigger time is still within the specified range.",
+    "observations_text": "Operate the reset and release parts; record the counterweight position, the trigger time and whether the flag is kept.",
+    "source_task_ids": [
+      "BM21-F01",
+      "BM21-F06"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM21/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM21-F01": [
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "first_ready",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "first_self_run",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "first_not_early",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "first_on_time",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "first_visible",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_lifted",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_self_run",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_not_early",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_on_time",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_visible",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_lifted",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_self_run",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_not_early",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_on_time",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "first_visible",
+        "evidence": "physics"
+      }
+    ],
+    "BM21-F06": [
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "after_manual_reset_ready",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "after_manual_reset_self_run",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "after_manual_reset_not_early",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "after_manual_reset_on_time",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}",
+        "trial": "two_rolling_runs_with_manual_reset",
+        "check": "after_manual_reset_visible",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_lifted",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_self_run",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_not_early",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_on_time",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_visible",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_lifted",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_self_run",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_not_early",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_on_time",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}",
+        "trial": "two_runs_with_manual_reset",
+        "check": "after_manual_reset_visible",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}": {
+      "BM21-F01": [
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "first_ready",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "first_self_run",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "first_not_early",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "first_on_time",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "first_visible",
+          "evidence": "physics"
+        }
+      ],
+      "BM21-F06": [
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "after_manual_reset_ready",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "after_manual_reset_self_run",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "after_manual_reset_not_early",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "after_manual_reset_on_time",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_rolling_runs_with_manual_reset",
+          "check": "after_manual_reset_visible",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}": {
+      "BM21-F01": [
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_lifted",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_self_run",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_not_early",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_on_time",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_visible",
+          "evidence": "physics"
+        }
+      ],
+      "BM21-F06": [
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_lifted",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_self_run",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_not_early",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_on_time",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_visible",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}": {
+      "BM21-F01": [
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_lifted",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_self_run",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_not_early",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_on_time",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "first_visible",
+          "evidence": "physics"
+        }
+      ],
+      "BM21-F06": [
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_lifted",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_self_run",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_not_early",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_on_time",
+          "evidence": "physics"
+        },
+        {
+          "trial": "two_runs_with_manual_reset",
+          "check": "after_manual_reset_visible",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "rolling_spool",
+      "choices": {
+        "mechanism_kind": "rolling_spool"
+      },
+      "candidate_choices": {
+        "mechanism_kind": "rolling_spool"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM21_timer_r06.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "source_manual_reset_sequence_with_provisional_home_tolerances"
+      },
+      "protocol_values_used": {
+        "mechanism_kind": "rolling_spool",
+        "earliest_s": 9.0,
+        "latest_s": 11.0,
+        "visible_hold_s": 1.5,
+        "reset_wait_s": 0.5,
+        "reset_duration_s": 15.0,
+        "spool_reset_force_n": 0.12,
+        "flag_reset_rad": 0.0,
+        "flag_reset_torque_nm": 0.002,
+        "flag_reset_gain": 0.02,
+        "flag_reset_damping": 0.0002,
+        "spool_home_m": 0.0,
+        "spool_home_tol_m": 0.002,
+        "spool_min_run_m": 0.02,
+        "flag_visible_displacement_m": 0.01
+      },
+      "source_task_ids": [
+        "BM21-F01",
+        "BM21-F06"
+      ],
+      "required_signals": [
+        "spool.position_m",
+        "trigger.first_since_reset_s",
+        "flag.displacement_m"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "two_rolling_runs_with_manual_reset",
+          "duration_s": 40.5,
+          "actions": [
+            {
+              "port": "spool_reset",
+              "start_s": 13.0,
+              "end_s": 28.0,
+              "mode": "effort",
+              "value": 0.12,
+              "max_effort": 0.12,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "flag_reset",
+              "start_s": 13.0,
+              "end_s": 28.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 0.002,
+              "gain": 0.02,
+              "damping": 0.0002,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "first_ready",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "abs(first(window(signal('spool.position_m'), 0.0, 12.5)) - 0.0) <= 0.002",
+              "description": "The source spool is truly at a runnable starting point",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_self_run",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "last(window(signal('spool.position_m'), 0.0, 12.5)) - first(window(signal('spool.position_m'), 0.0, 12.5)) >= 0.02",
+              "description": "After the human force is removed, it truly rolls down along the track",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_not_early",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 0.0, 12.5)) >= 9.0",
+              "description": "The real first trigger is not early",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_on_time",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 0.0, 12.5)) <= 11.0",
+              "description": "The real first trigger is not late",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_visible",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "min(window(signal('flag.displacement_m'), 11.0, 12.5)) >= 0.01",
+              "description": "The actual flag stays visible after the time is reached",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_ready",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "abs(first(window(signal('spool.position_m'), 28.0, 40.5)) - 0.0) <= 0.002",
+              "description": "The source spool is truly at a runnable starting point",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_self_run",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "last(window(signal('spool.position_m'), 28.0, 40.5)) - first(window(signal('spool.position_m'), 28.0, 40.5)) >= 0.02",
+              "description": "After the human force is removed, it truly rolls down along the track",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_not_early",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 28.0, 40.5)) >= 37.0",
+              "description": "The real first trigger is not early",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_on_time",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 28.0, 40.5)) <= 39.0",
+              "description": "The real first trigger is not late",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_visible",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "min(window(signal('flag.displacement_m'), 39.0, 40.5)) >= 0.01",
+              "description": "The actual flag stays visible after the time is reached",
+              "evidence": "physics"
+            }
+          ],
+          "description": "",
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": []
+        }
+      ],
+      "variant_key": "{\"choices\": {\"mechanism_kind\": \"rolling_spool\"}, \"template_variant\": \"rolling_spool\"}"
+    },
+    {
+      "template_variant": "default",
+      "choices": {
+        "reset_motion": "translation",
+        "mechanism_kind": "lifted_weight"
+      },
+      "candidate_choices": {
+        "reset_motion": "translation",
+        "mechanism_kind": "lifted_weight"
+      },
+      "protocol_origin": {
+        "origin": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM21.meta.json::candidate[0]",
+        "kind": "existing_metadata_candidate",
+        "protocol_status": "preserved_candidate_not_new_threshold"
+      },
+      "protocol_values_used": {
+        "mechanism_kind": "lifted_weight",
+        "earliest_s": 2.0,
+        "latest_s": 4.0,
+        "phase_s": 1.0,
+        "visible_hold_s": 1.0,
+        "reset_motion": "translation",
+        "lift_m": 0.1,
+        "lift_force_n": 5.0,
+        "lift_gain": 100.0,
+        "lift_damping": 1.0,
+        "reset_m": 0.01,
+        "reset_force_n": 1.0,
+        "reset_gain": 100.0,
+        "reset_damping": 1.0,
+        "lift_tol_m": 0.001,
+        "min_fall_m": 0.01,
+        "visible_angle_rad": 0.1
+      },
+      "source_task_ids": [
+        "BM21-F01",
+        "BM21-F06"
+      ],
+      "required_signals": [
+        "weight.position_m",
+        "trigger.first_since_reset_s",
+        "flag.angle_rad"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "two_runs_with_manual_reset",
+          "duration_s": 14.0,
+          "actions": [
+            {
+              "port": "weight_lift",
+              "start_s": 0,
+              "end_s": 1.0,
+              "mode": "position",
+              "value": 0.1,
+              "max_effort": 5.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "reset",
+              "start_s": 6.0,
+              "end_s": 7.0,
+              "mode": "position",
+              "value": 0.01,
+              "max_effort": 1.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "reset",
+              "start_s": 7.0,
+              "end_s": 8.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 1.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "weight_lift",
+              "start_s": 8.0,
+              "end_s": 9.0,
+              "mode": "position",
+              "value": 0.1,
+              "max_effort": 5.0,
+              "gain": 100.0,
+              "damping": 1.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "first_lifted",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "abs(first(window(signal('weight.position_m'), 1.0, 6.0)) - 0.1) <= 0.001",
+              "description": "First raise the original counterweight to the specified position",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_self_run",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "first(window(signal('weight.position_m'), 1.0, 6.0)) - last(window(signal('weight.position_m'), 1.0, 6.0)) >= 0.01",
+              "description": "After release, runs autonomously on the original gravity stored energy",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_not_early",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 1.0, 6.0)) >= 3.0",
+              "description": "The first real trigger after this reset must not be early",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_on_time",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 1.0, 6.0)) <= 5.0",
+              "description": "The first real trigger is before the latest time",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_visible",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "min(window(signal('flag.angle_rad'), 5.0, 6.0)) >= 0.1",
+              "description": "After the time is reached the flag stays actually visible",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_lifted",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "abs(first(window(signal('weight.position_m'), 9.0, 14.0)) - 0.1) <= 0.001",
+              "description": "First raise the original counterweight to the specified position",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_self_run",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "first(window(signal('weight.position_m'), 9.0, 14.0)) - last(window(signal('weight.position_m'), 9.0, 14.0)) >= 0.01",
+              "description": "After release, runs autonomously on the original gravity stored energy",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_not_early",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 9.0, 14.0)) >= 11.0",
+              "description": "The first real trigger after this reset must not be early",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_on_time",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 9.0, 14.0)) <= 13.0",
+              "description": "The first real trigger is before the latest time",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_visible",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "min(window(signal('flag.angle_rad'), 13.0, 14.0)) >= 0.1",
+              "description": "After the time is reached the flag stays actually visible",
+              "evidence": "physics"
+            }
+          ],
+          "description": "The same mechanism is reset manually and timed again, with no sustained human drive during timing",
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": []
+        }
+      ],
+      "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"translation\"}, \"template_variant\": \"default\"}"
+    },
+    {
+      "template_variant": "rotation_reset",
+      "choices": {
+        "reset_motion": "rotation",
+        "mechanism_kind": "lifted_weight"
+      },
+      "candidate_choices": {
+        "reset_motion": "rotation",
+        "mechanism_kind": "lifted_weight"
+      },
+      "protocol_origin": {
+        "kind": "independent_Kimi_source_checkpoint",
+        "origin": "benchmark_templates/bindings/BM21_kimi_20260915.py::PROTOCOL",
+        "protocol_status": "source rotary reset with nonfrozen diagnostic controls"
+      },
+      "protocol_values_used": {
+        "mechanism_kind": "lifted_weight",
+        "earliest_s": 26.0,
+        "latest_s": 30.0,
+        "phase_s": 2.0,
+        "visible_hold_s": 2.0,
+        "reset_motion": "rotation",
+        "lift_m": 0.145891951495166,
+        "lift_force_n": 20.0,
+        "lift_gain": 10000.0,
+        "lift_damping": 30.0,
+        "reset_target_rad": 0.0,
+        "reset_torque_nm": 1.0,
+        "reset_rotary_gain": 2.0,
+        "reset_rotary_damping": 0.05,
+        "lift_tol_m": 0.002,
+        "min_fall_m": 0.05,
+        "visible_angle_rad": 0.2
+      },
+      "source_task_ids": [
+        "BM21-F01",
+        "BM21-F06"
+      ],
+      "required_signals": [
+        "weight.position_m",
+        "trigger.first_since_reset_s",
+        "flag.angle_rad"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "two_runs_with_manual_reset",
+          "duration_s": 72.0,
+          "actions": [
+            {
+              "port": "weight_lift",
+              "start_s": 0,
+              "end_s": 2.0,
+              "mode": "position",
+              "value": 0.145891951495166,
+              "max_effort": 20.0,
+              "gain": 10000.0,
+              "damping": 30.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "reset",
+              "start_s": 34.0,
+              "end_s": 38.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 1.0,
+              "gain": 2.0,
+              "damping": 0.05,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "weight_lift",
+              "start_s": 38.0,
+              "end_s": 40.0,
+              "mode": "position",
+              "value": 0.145891951495166,
+              "max_effort": 20.0,
+              "gain": 10000.0,
+              "damping": 30.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "first_lifted",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "abs(first(window(signal('weight.position_m'), 2.0, 34.0)) - 0.145891951495166) <= 0.002",
+              "description": "First raise the original counterweight to the specified position",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_self_run",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "first(window(signal('weight.position_m'), 2.0, 34.0)) - last(window(signal('weight.position_m'), 2.0, 34.0)) >= 0.05",
+              "description": "After release, runs autonomously on the original gravity stored energy",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_not_early",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 2.0, 34.0)) >= 28.0",
+              "description": "The first real trigger after this reset must not be early",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_on_time",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 2.0, 34.0)) <= 32.0",
+              "description": "The first real trigger is before the latest time",
+              "evidence": "physics"
+            },
+            {
+              "id": "first_visible",
+              "task_ids": [
+                "BM21-F01"
+              ],
+              "expression": "min(window(signal('flag.angle_rad'), 32.0, 34.0)) >= 0.2",
+              "description": "After the time is reached the flag stays actually visible",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_lifted",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "abs(first(window(signal('weight.position_m'), 40.0, 72.0)) - 0.145891951495166) <= 0.002",
+              "description": "First raise the original counterweight to the specified position",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_self_run",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "first(window(signal('weight.position_m'), 40.0, 72.0)) - last(window(signal('weight.position_m'), 40.0, 72.0)) >= 0.05",
+              "description": "After release, runs autonomously on the original gravity stored energy",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_not_early",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 40.0, 72.0)) >= 66.0",
+              "description": "The first real trigger after this reset must not be early",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_on_time",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "last(window(signal('trigger.first_since_reset_s'), 40.0, 72.0)) <= 70.0",
+              "description": "The first real trigger is before the latest time",
+              "evidence": "physics"
+            },
+            {
+              "id": "after_manual_reset_visible",
+              "task_ids": [
+                "BM21-F06"
+              ],
+              "expression": "min(window(signal('flag.angle_rad'), 70.0, 72.0)) >= 0.2",
+              "description": "After the time is reached the flag stays actually visible",
+              "evidence": "physics"
+            }
+          ],
+          "description": "The same mechanism is reset manually and timed again, with no sustained human drive during timing",
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": []
+        }
+      ],
+      "variant_key": "{\"choices\": {\"mechanism_kind\": \"lifted_weight\", \"reset_motion\": \"rotation\"}, \"template_variant\": \"rotation_reset\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 20,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416931.692987,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM21.meta.json"
+  },
+  "rotation_reset_revision": {
+    "default_templates_exact": true,
+    "original_10_lifted_checks_unchanged": true,
+    "normal_reset_window": "same2*phase_s",
+    "validation": ".runtime_runs/benchmark_cross_design_20260915/adaptation/BM21/reset_motion_revision/validation.json",
+    "functional_pass": null
+  }
+}

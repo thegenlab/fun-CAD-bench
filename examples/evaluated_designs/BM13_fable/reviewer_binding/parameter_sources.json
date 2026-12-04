@@ -1,0 +1,34 @@
+{
+  "phase_s": {
+    "value": 0.35,
+    "source": "Task requested decisions and source design/template_adjustment.json, parameters.phase_s. Seconds per forward or return phase; constructor-selected wrist stroke duration."
+  },
+  "repeats": {
+    "value": 3,
+    "source": "Task requested decisions and source design/template_adjustment.json, parameters.repeats. Dimensionless count of consecutive forward/return cycles; constructor decision."
+  },
+  "handle_speed_rad_s": {
+    "value": 6.0,
+    "source": "Task requested decisions and source design/template_adjustment.json, parameters.handle_speed_rad_s. rad/s; constructor-selected handle command about +X for the working stroke, -X for return."
+  },
+  "handle_torque_nm": {
+    "value": 1.2,
+    "source": "Task requested decisions and source design/template_adjustment.json, parameters.handle_torque_nm. N m; constructor-selected external wrist torque limit."
+  },
+  "gain": {
+    "value": 0.1,
+    "source": "Task requested decisions and source design/template_adjustment.json, parameters.gain. N m s/rad; constructor-selected explicit speed controller gain, justified for a 0.001 s development step and approximately 2.1e-4 kg m^2 handle inertia."
+  },
+  "resistance_nm": {
+    "value": 0.08,
+    "source": "Task requested decisions and source design/template_adjustment.json, parameters.resistance_nm. N m; constructor-selected constant opposing torque, mapped to -X on bit_shaft. Source screw-thread clutch holding torque is separately 0.25 N m."
+  },
+  "min_advance_rad": {
+    "value": 0.25,
+    "source": "Task requested decisions and source design/template_adjustment.json, parameters.min_advance_rad. rad; constructor-selected minimum measured bit advance in each working phase. This is a threshold, not a prescribed trajectory."
+  },
+  "max_backslide_rad": {
+    "value": 0.05,
+    "source": "Task requested decisions and source design/template_adjustment.json, parameters.max_backslide_rad. rad; constructor-selected maximum measured return-phase backslide, approximately 0.19 of the 24-tooth pitch (2*pi/24 rad)."
+  }
+}

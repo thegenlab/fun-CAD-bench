@@ -1,0 +1,12 @@
+{
+  "family_id": "BM47",
+  "machine": "BM47 Tiltable tabletop mirror stand",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM47-F01: Tilt the mirror frame from the upright position by 30°±3°, then adjust it back to the original position, allowing a return deviation of +/-3°; the base must not wobble or topple, and the mirror frame must not come off the shafts on both sides.",
+  "observations_text": "Turn the mirror frame; record the tilt angle and whether it slips off along the axis. The original problem does not require angle locking, so no extra angle-locking test is added.",
+  "source_task_ids": [
+    "BM47-F01"
+  ],
+  "user_overrides": []
+}

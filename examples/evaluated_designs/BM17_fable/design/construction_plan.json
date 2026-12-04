@@ -1,0 +1,42 @@
+{
+  "schema_version": "bm17_construction_plan_v1",
+  "family": "BM17",
+  "task_ids": ["BM17-F01", "BM17-F04"],
+  "machine": "Horizontal single-cylinder dry piston pump: crank-slider with trunk piston, flywheel, pillow-block crankshaft bearings, cylinder block and ported head on a common base plate.",
+  "mandatory_core_functions": [
+    {"id": "BM17-F01", "function": "Continuous crank rotation (revolute crank_bearing, +Z) drives the piston through repeated full reciprocating strokes along the bore axis (+X toward the head).", "numbers": {"stroke_nominal_m": 0.04, "min_leg_travel_m": 0.039, "return_tolerance_m": 0.001, "cycles_required": 2, "cycle_s": 1.0}},
+    {"id": "BM17-F01", "function": "Piston and connecting rod remain guided and connected: piston_guide (prismatic, finite bore length 44..126 mm), wrist_pin, crank_pin and crank_bearing must stay within their declared connection regions.", "numbers": {"retention_limit_m": 0.001}},
+    {"id": "BM17-F04", "function": "The same strokes complete against the specified piston resistance.", "numbers": {"resistance_n": 30.0, "load_mode": "constant_force toward the crank (-X)", "loaded_drive_torque_limit_nm": 4.0}}
+  ],
+  "explicit_task_numbers_not_changed": "The prompt gives no numeric stroke, speed or resistance; all numbers above are constructor decisions derived from the source geometry and recorded in template_adjustment.json. No mandatory task number was relaxed.",
+  "rigid_bodies": {
+    "frame": {"role": "fixed", "parts": ["base_plate", "pedestal_left", "pedestal_right", "cylinder_block", "cylinder_head"], "basis": "Explicitly declared workbench mounting: the base plate is bolted to a bench; the pedestals, block and head are cast/bolted to it with no relative motion, so they form one fixed rigid body."},
+    "crankshaft": {"role": "dynamic", "parts": ["crankshaft"], "notes": "Journals, two webs, crank pin, thrust collar, hub, rim-and-web flywheel and hand knob are one forged/assembled rigid body."},
+    "connecting_rod": {"role": "dynamic", "parts": ["connecting_rod"]},
+    "piston": {"role": "dynamic", "parts": ["piston"], "notes": "Trunk piston with the wrist pin pressed into its bosses; pin and piston are one rigid body."}
+  },
+  "physical_abstractions_used": [
+    {"kind": "native revolute joints with finite connection regions and shaft/bore support evidence", "where": ["crank_bearing", "crank_pin", "wrist_pin"], "basis": "0.3 mm radial clearance bearings in the source STEP; the Harness checked shaft/bore alignment and clearance (radial_support_checked). Axial retention comes from real geometry: thrust collar and flywheel hub (1 mm float) for the crankshaft, crank webs (0.5 mm each side) for the big end, pin bosses (0.5 mm each side) for the small end. Bearing friction is not modelled (ideal joints)."},
+    {"kind": "native prismatic joint with finite rail-length regions and 2 N s/m passive damping", "where": ["piston_guide"], "basis": "Piston skirt in a 30.6 mm bore with 0.3 mm radial running clearance (dry PTFE-ring fit). The ideal joint carries the guidance; the source surfaces never touch because the ideal motion is exactly coaxial. The small damping stands for ring drag and is not the task resistance."},
+    {"kind": "no contact-based transmission", "basis": "Only the four declared connections transmit motion; no hidden fixation and no contact between bodies (contact.count = 0 in both development traces)."},
+    {"kind": "installed interfaces considered", "supported_joints": "used: every revolute joint carries shaft/bore support evidence (radius, axis, length) that the Harness check verified against the source solids.", "equivalent_elasticity": "not used: no belt, spring or flexible coupling exists in a crank-slider; all links are stiff metal parts.", "spur_gears": "not used: the crank is driven directly; no gear stage is part of the task."}
+  ],
+  "development_tests": {
+    "note": "scene.tests are construction diagnostics only; the BM17 template (reviewer-bound) owns the formal tests.",
+    "unloaded_cycles": {"purpose": "BM17-F01 mirror", "result": "DEVELOPMENT_PHYSICS_PASSED", "measured": {"piston_span_m": 0.04, "cycles_after_1s": 3, "mean_crank_speed_rad_s": 6.282, "peak_drive_torque_nm": 2.0, "contact_count_max": 0, "joints_active": true}, "evidence": ".runtime_runs/author_tools/simulate-c_mak4xx/tests/unloaded_cycles/physical.trace.json"},
+    "loaded_cycles": {"purpose": "BM17-F04 mirror, constant -30 N on the piston", "result": "DEVELOPMENT_PHYSICS_PASSED", "measured": {"piston_span_m": 0.04, "cycles_after_1s": 3, "mean_crank_speed_rad_s": 6.276, "peak_drive_torque_nm": 4.0, "steady_torque_range_nm": [-0.61, 0.61], "contact_count_max": 0, "joints_active": true}, "evidence": ".runtime_runs/author_tools/simulate-qplza86b/tests/loaded_cycles/physical.trace.json", "saved_motion_geometry_audit": ".runtime_runs/author_tools/simulate-qplza86b/tests/loaded_cycles/geometry-audit.json (41 poses at 10 Hz, no violations; development audit, not a certificate)"}
+  },
+  "cost": {"probe_estimate_wall_s": 76, "probe_note": "Probe (.runtime_runs/author_tools/probe-88i3b_vq) was run on the initial revision; the delivered revision has the same body count and joint set, and its measured full runs confirm the estimate.", "measured_wall_s_per_4s_test": [89, 90], "simulation_timeout_s": 300, "geometry_units": "4 bodies, well under 2048 total / 128 per body", "decision": "No simplification needed; both declared tests fit the wall limit with >3x margin."},
+  "plan_history": [
+    {"revision": "initial", "source_preserved_at": ".runtime_runs/author_tools/build-35umcu3d/model.py (development runs simulate-ekjv1liv, simulate-7l5qaqxn)", "plan": "Crank-slider with 40 mm flywheel (Izz 4.1e-4 kg m^2), crank axis at y = 55 mm.", "outcome": "Both development tests passed in the Slim runtime, but the public template runner uses an explicit P speed controller at a 1 ms step; with this inertia any gain above 0.8 N m s/rad would be numerically unstable there, and lower gains give >15% speed droop under load. Also the connecting rod collided with a continuous main journal at bottom dead centre (found by the author's swept clearance check before any simulation)."},
+    {"revision": "delivered", "plan": "Main journal interrupted between the webs; rim-and-web flywheel 150 mm x 16 mm (Izz 5.0e-3 kg m^2), crank axis raised to y = 90 mm with taller pillow blocks and cylinder foot. speed_gain 4.0 chosen so that gain*dt/I = 0.8.", "outcome": "Both development tests passed; saved-motion geometry audit clean."}
+  ],
+  "permitted_test_adjustments": "If the formal template run needs a change, the constructor would accept: startup_s up to 1.5 s, cycle_s in 0.8..1.5 s, stroke_m down to 0.038 m and return_tol_m up to 0.002 m. The 40 mm stroke, the 30 N resistance, two full cycles and joint retention remain the core and are not to be relaxed.",
+  "unsupported_or_unimplemented": [
+    "No fluid, valves or pressure dynamics (task excludes pumping); the head ports are cosmetic blind passages.",
+    "Bearing and ring friction are not simulated; ideal joints plus 2 N s/m guide damping only.",
+    "Contact between the piston and bore is not exercised because the ideal prismatic joint keeps them coaxial; clearance geometry is real (0.3 mm) but no contact evidence is claimed.",
+    "Bolts, keys, piston rings and oil seals are not modelled as separate solids."
+  ],
+  "no_self_verdict": "These are development results; the Harness template run, source audit and program checks decide."
+}

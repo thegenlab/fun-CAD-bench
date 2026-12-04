@@ -1,0 +1,2622 @@
+{
+  "family_id": "W10",
+  "description": "Lifting and tilting workbench: full lift range, tilt angle range, locking under load, and recheck after unlock and readjustment",
+  "source_task_ids": [
+    "W10-F01",
+    "W10-F04",
+    "W10-F06"
+  ],
+  "source_requirement": {
+    "family_id": "W10",
+    "machine": "W10 Lifting and tilting workbench",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "W10-F01: raise the tabletop and then lower it, and check whether the specified height range can be reached.\nW10-F04: adjust the tabletop tilt normally, and check whether the specified angle range can be reached.\nW10-F06: after adjusting, lock it and place the specified load on it, and see whether the height and tilt angle change; then unlock, adjust, lock again and recheck.",
+    "observations_text": "Operate the lifting, tilting and locking parts; record the height, tilt angle and load, and how much the height and angle changed after locking.",
+    "source_task_ids": [
+      "W10-F01",
+      "W10-F04",
+      "W10-F06"
+    ],
+    "user_overrides": []
+  },
+  "parameters": [
+    {
+      "name": "lift_motion",
+      "description": "Real lift operation input type",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": "linear",
+      "choices": [
+        "linear",
+        "rotation"
+      ],
+      "owner": "protocol",
+      "required": false,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": "rotation",
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "linear",
+          "rotation"
+        ]
+      }
+    },
+    {
+      "name": "lock_layout",
+      "description": "One master lock or two independent locks",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": "single",
+      "choices": [
+        "single",
+        "split"
+      ],
+      "owner": "protocol",
+      "required": false,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": "split",
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "single",
+          "split"
+        ]
+      }
+    },
+    {
+      "name": "adjustment_order",
+      "description": "Adjust both at the same time according to the source operation description, or first hold the tabletop level and then lift and adjust the angle",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": "simultaneous",
+      "choices": [
+        "simultaneous",
+        "level_lift_tilt"
+      ],
+      "owner": "protocol",
+      "required": false,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": "level_lift_tilt",
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "simultaneous",
+          "level_lift_tilt"
+        ]
+      }
+    },
+    {
+      "name": "lift_low_input_rad",
+      "description": "Real handwheel angle for lowering to the low position",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 0.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "lift_high_input_rad",
+      "description": "Real handwheel angle for raising to the high position",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 188.49555921538757,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "lift_torque_limit_nm",
+      "description": "Normal torque upper limit of the lift handwheel",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 1.5,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "lift_gain_nm_rad",
+      "description": "Position gain of the lift handwheel",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 0.2,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "lift_damping_nm_s_rad",
+      "description": "Velocity damping of the lift handwheel",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 0.02,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "tilt_level_input_rad",
+      "description": "Normal tilt operation angle for holding the tabletop level",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/level_lift_tilt, linear/split/level_lift_tilt, rotation/single/level_lift_tilt, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/single/level_lift_tilt",
+        "linear/split/level_lift_tilt",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 0.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "tilt_level_rad",
+      "description": "Specified level tilt angle reading when measuring the lift height",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/level_lift_tilt, linear/split/level_lift_tilt, rotation/single/level_lift_tilt, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/single/level_lift_tilt",
+        "linear/split/level_lift_tilt",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 0.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "lift_lock_on_rad",
+      "description": "Locked angle of the lift lock",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 1.3,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "lift_lock_off_rad",
+      "description": "Unlocked angle of the lift lock",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 0.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "lift_lock_effort_limit",
+      "description": "Normal operation torque upper limit of the lift lock",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 2.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "lift_lock_gain",
+      "description": "Position control gain of the lift lock",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 3.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "lift_lock_damping",
+      "description": "Velocity damping of the lift lock",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 0.1,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "tilt_lock_on_rad",
+      "description": "Locked angle of the tilt lock",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 3.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "tilt_lock_off_rad",
+      "description": "Unlocked angle of the tilt lock",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 0.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "tilt_lock_effort_limit",
+      "description": "Normal operation torque upper limit of the tilt lock",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 2.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "tilt_lock_gain",
+      "description": "Position control gain of the tilt lock",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 3.0,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "tilt_lock_damping",
+      "description": "Velocity damping of the tilt lock",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/split/simultaneous, linear/split/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "used_in_variants": [
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ],
+      "diagnostic_value": 0.1,
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "load_tolerance_n",
+      "description": "Allowed deviation of the measured value of the specified load; frozen by the load and measurement protocol",
+      "unit": "N",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "tilt_low_input_rad",
+      "description": "Target angle of the normally operated part when adjusting to the minimum tilt angle",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": -0.20943951023931956,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "tilt_high_input_rad",
+      "description": "Target angle of the normally operated part when adjusting to the maximum tilt angle",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.4363323129985824,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lift_low_input_m",
+      "description": "Target displacement of the normally operated part when lowering to the lowest position",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lift_high_input_m",
+      "description": "Target displacement of the normally operated part when raising to the highest position; it must not be bound to the tabletop",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.2,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Duration of one operation/observation phase; frozen per normal operation before the run",
+      "unit": "s",
+      "minimum": 0.01,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.01,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 5.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "height_low_m",
+      "description": "Lowest target lift height, frame reference",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.18,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "height_high_m",
+      "description": "Highest target lift height",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.3,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "tilt_low_rad",
+      "description": "Lower limit of the tilt angle range",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": -0.20943951023931956,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "tilt_high_rad",
+      "description": "Upper limit of the tilt angle range",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.4363323129985824,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "height_tol_m",
+      "description": "Tolerance for height in-position and lock drift",
+      "unit": "m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.002,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "tilt_tol_rad",
+      "description": "Tolerance for tilt angle in-position and lock drift",
+      "unit": "rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.03490658503988659,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lock_on_rad",
+      "description": "Real coordinate of the locking operation part",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.4,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lock_off_rad",
+      "description": "Real coordinate of the unlocking operation",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "payload_n",
+      "description": "Specified downward load applied after locking",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 150.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lift_effort_limit",
+      "description": "Normal operation upper limit: normal lift operation; the coordinate should be the actual source input displacement",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 30.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lift_gain",
+      "description": "Position control gain: normal lift operation; the coordinate should be the actual source input displacement",
+      "unit": "N/m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 2000.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lift_damping",
+      "description": "Velocity damping: normal lift operation; the coordinate should be the actual source input displacement",
+      "unit": "N s/m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 40.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "tilt_effort_limit",
+      "description": "Normal operation upper limit: normal tilt operation",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 8.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "tilt_gain",
+      "description": "Position control gain: normal tilt operation",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 30.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "tilt_damping",
+      "description": "Velocity damping: normal tilt operation",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, linear/split/simultaneous, linear/split/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt, rotation/split/simultaneous, rotation/split/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "linear/split/simultaneous",
+        "linear/split/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt",
+        "rotation/split/simultaneous",
+        "rotation/split/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lock_effort_limit",
+      "description": "Normal operation upper limit: real locking part",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.2,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lock_gain",
+      "description": "Position control gain: real locking part",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.2,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt"
+      ]
+    },
+    {
+      "name": "lock_damping",
+      "description": "Velocity damping: real locking part",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: linear/single/simultaneous, linear/single/level_lift_tilt, rotation/single/simultaneous, rotation/single/level_lift_tilt",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Frozen before the run according to the original task/source normal operation description; values must not be tuned according to whether tests pass",
+      "evidence_required": "Fill in the source parameter or the protocol basis",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.001,
+      "used_in_variants": [
+        "linear/single/simultaneous",
+        "linear/single/level_lift_tilt",
+        "rotation/single/simultaneous",
+        "rotation/single/level_lift_tilt"
+      ]
+    }
+  ],
+  "ports": {
+    "lift": {
+      "owner": "independent_judge_binding",
+      "allowed_rule": "The original operating member or a stated external load; apply only a finite force and do not force the output",
+      "variants": {
+        "linear/single/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "linear/single/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "linear/split/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "linear/split/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "rotation/single/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/single/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/split/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/split/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        }
+      }
+    },
+    "tilt": {
+      "owner": "independent_judge_binding",
+      "allowed_rule": "The original operating member or a stated external load; apply only a finite force and do not force the output",
+      "variants": {
+        "linear/single/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "linear/single/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "linear/split/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "linear/split/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/single/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/single/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/split/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/split/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        }
+      }
+    },
+    "lock": {
+      "owner": "independent_judge_binding",
+      "allowed_rule": "The original operating member or a stated external load; apply only a finite force and do not force the output",
+      "variants": {
+        "linear/single/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "linear/single/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/single/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/single/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        }
+      }
+    },
+    "table_payload": {
+      "owner": "independent_judge_binding",
+      "allowed_rule": "The original operating member or a stated external load; apply only a finite force and do not force the output",
+      "variants": {
+        "linear/single/simultaneous": {
+          "mode": "effort",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "linear/single/level_lift_tilt": {
+          "mode": "effort",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "linear/split/simultaneous": {
+          "mode": "effort",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "linear/split/level_lift_tilt": {
+          "mode": "effort",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "rotation/single/simultaneous": {
+          "mode": "effort",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "rotation/single/level_lift_tilt": {
+          "mode": "effort",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "rotation/split/simultaneous": {
+          "mode": "effort",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        },
+        "rotation/split/level_lift_tilt": {
+          "mode": "effort",
+          "coordinate_unit": "m",
+          "effort_unit": "N"
+        }
+      }
+    },
+    "lift_lock": {
+      "owner": "independent_judge_binding",
+      "allowed_rule": "The original operating member or a stated external load; apply only a finite force and do not force the output",
+      "variants": {
+        "linear/split/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "linear/split/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/split/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/split/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        }
+      }
+    },
+    "tilt_lock": {
+      "owner": "independent_judge_binding",
+      "allowed_rule": "The original operating member or a stated external load; apply only a finite force and do not force the output",
+      "variants": {
+        "linear/split/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "linear/split/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/split/simultaneous": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        },
+        "rotation/split/level_lift_tilt": {
+          "mode": "position",
+          "coordinate_unit": "rad",
+          "effort_unit": "N m"
+        }
+      }
+    }
+  },
+  "signals": {
+    "table.height_m": {
+      "unit": "m",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/applied load/real lock state, not the command or a pass label",
+      "variants": {
+        "linear/single/simultaneous": [
+          "height_0",
+          "height_hold_0",
+          "height_1",
+          "height_hold_1",
+          "height_range"
+        ],
+        "linear/single/level_lift_tilt": [
+          "height_0",
+          "height_hold_0",
+          "height_1",
+          "height_hold_1",
+          "height_range"
+        ],
+        "linear/split/simultaneous": [
+          "height_0",
+          "height_hold_0",
+          "height_1",
+          "height_hold_1",
+          "height_range"
+        ],
+        "linear/split/level_lift_tilt": [
+          "height_0",
+          "height_hold_0",
+          "height_1",
+          "height_hold_1",
+          "height_range"
+        ],
+        "rotation/single/simultaneous": [
+          "height_0",
+          "height_hold_0",
+          "height_1",
+          "height_hold_1",
+          "height_range"
+        ],
+        "rotation/single/level_lift_tilt": [
+          "height_0",
+          "height_hold_0",
+          "height_1",
+          "height_hold_1",
+          "height_range"
+        ],
+        "rotation/split/simultaneous": [
+          "height_0",
+          "height_hold_0",
+          "height_1",
+          "height_hold_1",
+          "height_range"
+        ],
+        "rotation/split/level_lift_tilt": [
+          "height_0",
+          "height_hold_0",
+          "height_1",
+          "height_hold_1",
+          "height_range"
+        ]
+      }
+    },
+    "table.tilt_rad": {
+      "unit": "rad",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/applied load/real lock state, not the command or a pass label",
+      "variants": {
+        "linear/single/simultaneous": [
+          "tilt_0",
+          "tilt_hold_0",
+          "tilt_1",
+          "tilt_hold_1",
+          "tilt_range"
+        ],
+        "linear/single/level_lift_tilt": [
+          "level_for_height_0",
+          "tilt_0",
+          "tilt_hold_0",
+          "level_for_height_1",
+          "tilt_1",
+          "tilt_hold_1",
+          "tilt_range"
+        ],
+        "linear/split/simultaneous": [
+          "tilt_0",
+          "tilt_hold_0",
+          "tilt_1",
+          "tilt_hold_1",
+          "tilt_range"
+        ],
+        "linear/split/level_lift_tilt": [
+          "level_for_height_0",
+          "tilt_0",
+          "tilt_hold_0",
+          "level_for_height_1",
+          "tilt_1",
+          "tilt_hold_1",
+          "tilt_range"
+        ],
+        "rotation/single/simultaneous": [
+          "tilt_0",
+          "tilt_hold_0",
+          "tilt_1",
+          "tilt_hold_1",
+          "tilt_range"
+        ],
+        "rotation/single/level_lift_tilt": [
+          "level_for_height_0",
+          "tilt_0",
+          "tilt_hold_0",
+          "level_for_height_1",
+          "tilt_1",
+          "tilt_hold_1",
+          "tilt_range"
+        ],
+        "rotation/split/simultaneous": [
+          "tilt_0",
+          "tilt_hold_0",
+          "tilt_1",
+          "tilt_hold_1",
+          "tilt_range"
+        ],
+        "rotation/split/level_lift_tilt": [
+          "level_for_height_0",
+          "tilt_0",
+          "tilt_hold_0",
+          "level_for_height_1",
+          "tilt_1",
+          "tilt_hold_1",
+          "tilt_range"
+        ]
+      }
+    },
+    "lock.engaged": {
+      "unit": "1",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/applied load/real lock state, not the command or a pass label",
+      "variants": {
+        "linear/single/simultaneous": [
+          "locked_0",
+          "unlock_0",
+          "locked_1",
+          "unlock_1"
+        ],
+        "linear/single/level_lift_tilt": [
+          "locked_0",
+          "unlock_0",
+          "locked_1",
+          "unlock_1"
+        ],
+        "linear/split/simultaneous": [
+          "locked_0",
+          "unlock_0",
+          "locked_1",
+          "unlock_1"
+        ],
+        "linear/split/level_lift_tilt": [
+          "locked_0",
+          "unlock_0",
+          "locked_1",
+          "unlock_1"
+        ],
+        "rotation/single/simultaneous": [
+          "locked_0",
+          "unlock_0",
+          "locked_1",
+          "unlock_1"
+        ],
+        "rotation/single/level_lift_tilt": [
+          "locked_0",
+          "unlock_0",
+          "locked_1",
+          "unlock_1"
+        ],
+        "rotation/split/simultaneous": [
+          "locked_0",
+          "unlock_0",
+          "locked_1",
+          "unlock_1"
+        ],
+        "rotation/split/level_lift_tilt": [
+          "locked_0",
+          "unlock_0",
+          "locked_1",
+          "unlock_1"
+        ]
+      }
+    },
+    "table.load_n": {
+      "unit": "N",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/applied load/real lock state, not the command or a pass label",
+      "variants": {
+        "linear/single/simultaneous": [
+          "payload_0",
+          "payload_1"
+        ],
+        "linear/single/level_lift_tilt": [
+          "payload_0",
+          "payload_1"
+        ],
+        "linear/split/simultaneous": [
+          "payload_0",
+          "payload_1"
+        ],
+        "linear/split/level_lift_tilt": [
+          "payload_0",
+          "payload_1"
+        ],
+        "rotation/single/simultaneous": [
+          "payload_0",
+          "payload_1"
+        ],
+        "rotation/single/level_lift_tilt": [
+          "payload_0",
+          "payload_1"
+        ],
+        "rotation/split/simultaneous": [
+          "payload_0",
+          "payload_1"
+        ],
+        "rotation/split/level_lift_tilt": [
+          "payload_0",
+          "payload_1"
+        ]
+      }
+    }
+  },
+  "variant_conditions": {
+    "lift_motion": "Lift input m/N or rad/Nm; inactive fields need not be filled",
+    "lock_layout": "One master lock or two independent locks; both locks must actually tighten/loosen",
+    "adjustment_order": "Choose level_lift_tilt only when the source requires holding level to measure height; this adds an actual level confirmation"
+  },
+  "capability_requests": [],
+  "diagnostic_protocol_path": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\diagnostic_protocols.json",
+  "revision_backup": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\revisions\\before_repair_20260914",
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/W10.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "harness_certified",
+        "known_missing",
+        "physical_simulation",
+        "status",
+        "validation",
+        "variants"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "W10",
+    "machine": "W10 Lifting and tilting workbench",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "W10-F01: raise the tabletop and then lower it, and check whether the specified height range can be reached.\nW10-F04: adjust the tabletop tilt normally, and check whether the specified angle range can be reached.\nW10-F06: after adjusting, lock it and place the specified load on it, and see whether the height and tilt angle change; then unlock, adjust, lock again and recheck.",
+    "observations_text": "Operate the lifting, tilting and locking parts; record the height, tilt angle and load, and how much the height and angle changed after locking.",
+    "source_task_ids": [
+      "W10-F01",
+      "W10-F04",
+      "W10-F06"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/W10/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "W10-F01": {
+      "linear/single/simultaneous": [
+        "height_0",
+        "height_1",
+        "height_range"
+      ],
+      "linear/single/level_lift_tilt": [
+        "level_for_height_0",
+        "height_0",
+        "level_for_height_1",
+        "height_1",
+        "height_range"
+      ],
+      "linear/split/simultaneous": [
+        "height_0",
+        "height_1",
+        "height_range"
+      ],
+      "linear/split/level_lift_tilt": [
+        "level_for_height_0",
+        "height_0",
+        "level_for_height_1",
+        "height_1",
+        "height_range"
+      ],
+      "rotation/single/simultaneous": [
+        "height_0",
+        "height_1",
+        "height_range"
+      ],
+      "rotation/single/level_lift_tilt": [
+        "level_for_height_0",
+        "height_0",
+        "level_for_height_1",
+        "height_1",
+        "height_range"
+      ],
+      "rotation/split/simultaneous": [
+        "height_0",
+        "height_1",
+        "height_range"
+      ],
+      "rotation/split/level_lift_tilt": [
+        "level_for_height_0",
+        "height_0",
+        "level_for_height_1",
+        "height_1",
+        "height_range"
+      ]
+    },
+    "W10-F04": {
+      "linear/single/simultaneous": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "linear/single/level_lift_tilt": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "linear/split/simultaneous": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "linear/split/level_lift_tilt": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "rotation/single/simultaneous": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "rotation/single/level_lift_tilt": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "rotation/split/simultaneous": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "rotation/split/level_lift_tilt": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ]
+    },
+    "W10-F06": {
+      "linear/single/simultaneous": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "linear/single/level_lift_tilt": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "linear/split/simultaneous": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "linear/split/level_lift_tilt": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "rotation/single/simultaneous": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "rotation/single/level_lift_tilt": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "rotation/split/simultaneous": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "rotation/split/level_lift_tilt": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ]
+    }
+  },
+  "coverage_by_variant": {
+    "W10-F01": {
+      "linear/single/simultaneous": [
+        "height_0",
+        "height_1",
+        "height_range"
+      ],
+      "linear/single/level_lift_tilt": [
+        "level_for_height_0",
+        "height_0",
+        "level_for_height_1",
+        "height_1",
+        "height_range"
+      ],
+      "linear/split/simultaneous": [
+        "height_0",
+        "height_1",
+        "height_range"
+      ],
+      "linear/split/level_lift_tilt": [
+        "level_for_height_0",
+        "height_0",
+        "level_for_height_1",
+        "height_1",
+        "height_range"
+      ],
+      "rotation/single/simultaneous": [
+        "height_0",
+        "height_1",
+        "height_range"
+      ],
+      "rotation/single/level_lift_tilt": [
+        "level_for_height_0",
+        "height_0",
+        "level_for_height_1",
+        "height_1",
+        "height_range"
+      ],
+      "rotation/split/simultaneous": [
+        "height_0",
+        "height_1",
+        "height_range"
+      ],
+      "rotation/split/level_lift_tilt": [
+        "level_for_height_0",
+        "height_0",
+        "level_for_height_1",
+        "height_1",
+        "height_range"
+      ]
+    },
+    "W10-F04": {
+      "linear/single/simultaneous": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "linear/single/level_lift_tilt": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "linear/split/simultaneous": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "linear/split/level_lift_tilt": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "rotation/single/simultaneous": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "rotation/single/level_lift_tilt": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "rotation/split/simultaneous": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ],
+      "rotation/split/level_lift_tilt": [
+        "tilt_0",
+        "tilt_1",
+        "tilt_range"
+      ]
+    },
+    "W10-F06": {
+      "linear/single/simultaneous": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "linear/single/level_lift_tilt": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "linear/split/simultaneous": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "linear/split/level_lift_tilt": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "rotation/single/simultaneous": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "rotation/single/level_lift_tilt": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "rotation/split/simultaneous": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ],
+      "rotation/split/level_lift_tilt": [
+        "locked_0",
+        "payload_0",
+        "height_hold_0",
+        "tilt_hold_0",
+        "unlock_0",
+        "locked_1",
+        "payload_1",
+        "height_hold_1",
+        "tilt_hold_1",
+        "unlock_1"
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "variant": "linear/single/simultaneous",
+      "choices": {
+        "lift_motion": "linear",
+        "lock_layout": "single",
+        "adjustment_order": "simultaneous"
+      },
+      "protocol": {
+        "lift_motion": "linear",
+        "lock_layout": "single",
+        "adjustment_order": "simultaneous",
+        "load_tolerance_n": 1.0,
+        "tilt_low_input_rad": -0.20943951023931956,
+        "tilt_high_input_rad": 0.4363323129985824,
+        "lift_low_input_m": 0.0,
+        "lift_high_input_m": 0.2,
+        "phase_s": 5.0,
+        "height_low_m": 0.18,
+        "height_high_m": 0.3,
+        "tilt_low_rad": -0.20943951023931956,
+        "tilt_high_rad": 0.4363323129985824,
+        "height_tol_m": 0.002,
+        "tilt_tol_rad": 0.03490658503988659,
+        "lock_on_rad": 0.4,
+        "lock_off_rad": 0.0,
+        "payload_n": 150.0,
+        "lift_effort_limit": 30.0,
+        "lift_gain": 2000.0,
+        "lift_damping": 40.0,
+        "tilt_effort_limit": 8.0,
+        "tilt_gain": 30.0,
+        "tilt_damping": 1.0,
+        "lock_effort_limit": 0.2,
+        "lock_gain": 0.2,
+        "lock_damping": 0.001
+      },
+      "task_ids": [
+        "W10-F01",
+        "W10-F04",
+        "W10-F06"
+      ],
+      "trials": [
+        {
+          "id": "adjust_lock_load_readjust",
+          "duration_s": 40.0,
+          "checks": 16
+        }
+      ]
+    },
+    {
+      "variant": "linear/single/level_lift_tilt",
+      "choices": {
+        "lift_motion": "linear",
+        "lock_layout": "single",
+        "adjustment_order": "level_lift_tilt"
+      },
+      "protocol": {
+        "lift_motion": "linear",
+        "lock_layout": "single",
+        "adjustment_order": "level_lift_tilt",
+        "tilt_level_input_rad": 0.0,
+        "tilt_level_rad": 0.0,
+        "load_tolerance_n": 1.0,
+        "tilt_low_input_rad": -0.20943951023931956,
+        "tilt_high_input_rad": 0.4363323129985824,
+        "lift_low_input_m": 0.0,
+        "lift_high_input_m": 0.2,
+        "phase_s": 5.0,
+        "height_low_m": 0.18,
+        "height_high_m": 0.3,
+        "tilt_low_rad": -0.20943951023931956,
+        "tilt_high_rad": 0.4363323129985824,
+        "height_tol_m": 0.002,
+        "tilt_tol_rad": 0.03490658503988659,
+        "lock_on_rad": 0.4,
+        "lock_off_rad": 0.0,
+        "payload_n": 150.0,
+        "lift_effort_limit": 30.0,
+        "lift_gain": 2000.0,
+        "lift_damping": 40.0,
+        "tilt_effort_limit": 8.0,
+        "tilt_gain": 30.0,
+        "tilt_damping": 1.0,
+        "lock_effort_limit": 0.2,
+        "lock_gain": 0.2,
+        "lock_damping": 0.001
+      },
+      "task_ids": [
+        "W10-F01",
+        "W10-F04",
+        "W10-F06"
+      ],
+      "trials": [
+        {
+          "id": "adjust_lock_load_readjust",
+          "duration_s": 60.0,
+          "checks": 18
+        }
+      ]
+    },
+    {
+      "variant": "linear/split/simultaneous",
+      "choices": {
+        "lift_motion": "linear",
+        "lock_layout": "split",
+        "adjustment_order": "simultaneous"
+      },
+      "protocol": {
+        "lift_motion": "linear",
+        "lock_layout": "split",
+        "adjustment_order": "simultaneous",
+        "lift_lock_on_rad": 1.3,
+        "lift_lock_off_rad": 0.0,
+        "lift_lock_effort_limit": 2.0,
+        "lift_lock_gain": 3.0,
+        "lift_lock_damping": 0.1,
+        "tilt_lock_on_rad": 3.0,
+        "tilt_lock_off_rad": 0.0,
+        "tilt_lock_effort_limit": 2.0,
+        "tilt_lock_gain": 3.0,
+        "tilt_lock_damping": 0.1,
+        "load_tolerance_n": 1.0,
+        "tilt_low_input_rad": -0.20943951023931956,
+        "tilt_high_input_rad": 0.4363323129985824,
+        "lift_low_input_m": 0.0,
+        "lift_high_input_m": 0.2,
+        "phase_s": 5.0,
+        "height_low_m": 0.18,
+        "height_high_m": 0.3,
+        "tilt_low_rad": -0.20943951023931956,
+        "tilt_high_rad": 0.4363323129985824,
+        "height_tol_m": 0.002,
+        "tilt_tol_rad": 0.03490658503988659,
+        "payload_n": 150.0,
+        "lift_effort_limit": 30.0,
+        "lift_gain": 2000.0,
+        "lift_damping": 40.0,
+        "tilt_effort_limit": 8.0,
+        "tilt_gain": 30.0,
+        "tilt_damping": 1.0
+      },
+      "task_ids": [
+        "W10-F01",
+        "W10-F04",
+        "W10-F06"
+      ],
+      "trials": [
+        {
+          "id": "adjust_lock_load_readjust",
+          "duration_s": 40.0,
+          "checks": 16
+        }
+      ]
+    },
+    {
+      "variant": "linear/split/level_lift_tilt",
+      "choices": {
+        "lift_motion": "linear",
+        "lock_layout": "split",
+        "adjustment_order": "level_lift_tilt"
+      },
+      "protocol": {
+        "lift_motion": "linear",
+        "lock_layout": "split",
+        "adjustment_order": "level_lift_tilt",
+        "tilt_level_input_rad": 0.0,
+        "tilt_level_rad": 0.0,
+        "lift_lock_on_rad": 1.3,
+        "lift_lock_off_rad": 0.0,
+        "lift_lock_effort_limit": 2.0,
+        "lift_lock_gain": 3.0,
+        "lift_lock_damping": 0.1,
+        "tilt_lock_on_rad": 3.0,
+        "tilt_lock_off_rad": 0.0,
+        "tilt_lock_effort_limit": 2.0,
+        "tilt_lock_gain": 3.0,
+        "tilt_lock_damping": 0.1,
+        "load_tolerance_n": 1.0,
+        "tilt_low_input_rad": -0.20943951023931956,
+        "tilt_high_input_rad": 0.4363323129985824,
+        "lift_low_input_m": 0.0,
+        "lift_high_input_m": 0.2,
+        "phase_s": 5.0,
+        "height_low_m": 0.18,
+        "height_high_m": 0.3,
+        "tilt_low_rad": -0.20943951023931956,
+        "tilt_high_rad": 0.4363323129985824,
+        "height_tol_m": 0.002,
+        "tilt_tol_rad": 0.03490658503988659,
+        "payload_n": 150.0,
+        "lift_effort_limit": 30.0,
+        "lift_gain": 2000.0,
+        "lift_damping": 40.0,
+        "tilt_effort_limit": 8.0,
+        "tilt_gain": 30.0,
+        "tilt_damping": 1.0
+      },
+      "task_ids": [
+        "W10-F01",
+        "W10-F04",
+        "W10-F06"
+      ],
+      "trials": [
+        {
+          "id": "adjust_lock_load_readjust",
+          "duration_s": 60.0,
+          "checks": 18
+        }
+      ]
+    },
+    {
+      "variant": "rotation/single/simultaneous",
+      "choices": {
+        "lift_motion": "rotation",
+        "lock_layout": "single",
+        "adjustment_order": "simultaneous"
+      },
+      "protocol": {
+        "lift_motion": "rotation",
+        "lock_layout": "single",
+        "adjustment_order": "simultaneous",
+        "lift_low_input_rad": 0.0,
+        "lift_high_input_rad": 188.49555921538757,
+        "lift_torque_limit_nm": 1.5,
+        "lift_gain_nm_rad": 0.2,
+        "lift_damping_nm_s_rad": 0.02,
+        "load_tolerance_n": 1.0,
+        "tilt_low_input_rad": -0.20943951023931956,
+        "tilt_high_input_rad": 0.4363323129985824,
+        "phase_s": 5.0,
+        "height_low_m": 0.18,
+        "height_high_m": 0.3,
+        "tilt_low_rad": -0.20943951023931956,
+        "tilt_high_rad": 0.4363323129985824,
+        "height_tol_m": 0.002,
+        "tilt_tol_rad": 0.03490658503988659,
+        "lock_on_rad": 0.4,
+        "lock_off_rad": 0.0,
+        "payload_n": 150.0,
+        "tilt_effort_limit": 8.0,
+        "tilt_gain": 30.0,
+        "tilt_damping": 1.0,
+        "lock_effort_limit": 0.2,
+        "lock_gain": 0.2,
+        "lock_damping": 0.001
+      },
+      "task_ids": [
+        "W10-F01",
+        "W10-F04",
+        "W10-F06"
+      ],
+      "trials": [
+        {
+          "id": "adjust_lock_load_readjust",
+          "duration_s": 40.0,
+          "checks": 16
+        }
+      ]
+    },
+    {
+      "variant": "rotation/single/level_lift_tilt",
+      "choices": {
+        "lift_motion": "rotation",
+        "lock_layout": "single",
+        "adjustment_order": "level_lift_tilt"
+      },
+      "protocol": {
+        "lift_motion": "rotation",
+        "lock_layout": "single",
+        "adjustment_order": "level_lift_tilt",
+        "lift_low_input_rad": 0.0,
+        "lift_high_input_rad": 188.49555921538757,
+        "lift_torque_limit_nm": 1.5,
+        "lift_gain_nm_rad": 0.2,
+        "lift_damping_nm_s_rad": 0.02,
+        "tilt_level_input_rad": 0.0,
+        "tilt_level_rad": 0.0,
+        "load_tolerance_n": 1.0,
+        "tilt_low_input_rad": -0.20943951023931956,
+        "tilt_high_input_rad": 0.4363323129985824,
+        "phase_s": 5.0,
+        "height_low_m": 0.18,
+        "height_high_m": 0.3,
+        "tilt_low_rad": -0.20943951023931956,
+        "tilt_high_rad": 0.4363323129985824,
+        "height_tol_m": 0.002,
+        "tilt_tol_rad": 0.03490658503988659,
+        "lock_on_rad": 0.4,
+        "lock_off_rad": 0.0,
+        "payload_n": 150.0,
+        "tilt_effort_limit": 8.0,
+        "tilt_gain": 30.0,
+        "tilt_damping": 1.0,
+        "lock_effort_limit": 0.2,
+        "lock_gain": 0.2,
+        "lock_damping": 0.001
+      },
+      "task_ids": [
+        "W10-F01",
+        "W10-F04",
+        "W10-F06"
+      ],
+      "trials": [
+        {
+          "id": "adjust_lock_load_readjust",
+          "duration_s": 60.0,
+          "checks": 18
+        }
+      ]
+    },
+    {
+      "variant": "rotation/split/simultaneous",
+      "choices": {
+        "lift_motion": "rotation",
+        "lock_layout": "split",
+        "adjustment_order": "simultaneous"
+      },
+      "protocol": {
+        "lift_motion": "rotation",
+        "lock_layout": "split",
+        "adjustment_order": "simultaneous",
+        "lift_low_input_rad": 0.0,
+        "lift_high_input_rad": 188.49555921538757,
+        "lift_torque_limit_nm": 1.5,
+        "lift_gain_nm_rad": 0.2,
+        "lift_damping_nm_s_rad": 0.02,
+        "lift_lock_on_rad": 1.3,
+        "lift_lock_off_rad": 0.0,
+        "lift_lock_effort_limit": 2.0,
+        "lift_lock_gain": 3.0,
+        "lift_lock_damping": 0.1,
+        "tilt_lock_on_rad": 3.0,
+        "tilt_lock_off_rad": 0.0,
+        "tilt_lock_effort_limit": 2.0,
+        "tilt_lock_gain": 3.0,
+        "tilt_lock_damping": 0.1,
+        "load_tolerance_n": 1.0,
+        "tilt_low_input_rad": -0.20943951023931956,
+        "tilt_high_input_rad": 0.4363323129985824,
+        "phase_s": 5.0,
+        "height_low_m": 0.18,
+        "height_high_m": 0.3,
+        "tilt_low_rad": -0.20943951023931956,
+        "tilt_high_rad": 0.4363323129985824,
+        "height_tol_m": 0.002,
+        "tilt_tol_rad": 0.03490658503988659,
+        "payload_n": 150.0,
+        "tilt_effort_limit": 8.0,
+        "tilt_gain": 30.0,
+        "tilt_damping": 1.0
+      },
+      "task_ids": [
+        "W10-F01",
+        "W10-F04",
+        "W10-F06"
+      ],
+      "trials": [
+        {
+          "id": "adjust_lock_load_readjust",
+          "duration_s": 40.0,
+          "checks": 16
+        }
+      ]
+    },
+    {
+      "variant": "rotation/split/level_lift_tilt",
+      "choices": {
+        "lift_motion": "rotation",
+        "lock_layout": "split",
+        "adjustment_order": "level_lift_tilt"
+      },
+      "protocol": {
+        "lift_motion": "rotation",
+        "lock_layout": "split",
+        "adjustment_order": "level_lift_tilt",
+        "lift_low_input_rad": 0.0,
+        "lift_high_input_rad": 188.49555921538757,
+        "lift_torque_limit_nm": 1.5,
+        "lift_gain_nm_rad": 0.2,
+        "lift_damping_nm_s_rad": 0.02,
+        "tilt_level_input_rad": 0.0,
+        "tilt_level_rad": 0.0,
+        "lift_lock_on_rad": 1.3,
+        "lift_lock_off_rad": 0.0,
+        "lift_lock_effort_limit": 2.0,
+        "lift_lock_gain": 3.0,
+        "lift_lock_damping": 0.1,
+        "tilt_lock_on_rad": 3.0,
+        "tilt_lock_off_rad": 0.0,
+        "tilt_lock_effort_limit": 2.0,
+        "tilt_lock_gain": 3.0,
+        "tilt_lock_damping": 0.1,
+        "load_tolerance_n": 1.0,
+        "tilt_low_input_rad": -0.20943951023931956,
+        "tilt_high_input_rad": 0.4363323129985824,
+        "phase_s": 5.0,
+        "height_low_m": 0.18,
+        "height_high_m": 0.3,
+        "tilt_low_rad": -0.20943951023931956,
+        "tilt_high_rad": 0.4363323129985824,
+        "height_tol_m": 0.002,
+        "tilt_tol_rad": 0.03490658503988659,
+        "payload_n": 150.0,
+        "tilt_effort_limit": 8.0,
+        "tilt_gain": 30.0,
+        "tilt_damping": 1.0
+      },
+      "task_ids": [
+        "W10-F01",
+        "W10-F04",
+        "W10-F06"
+      ],
+      "trials": [
+        {
+          "id": "adjust_lock_load_readjust",
+          "duration_s": 60.0,
+          "checks": 18
+        }
+      ]
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "variants": 8,
+    "all_original_task_ids_preserved": true,
+    "not_physical_pass": true
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "scope": "8 actual build/validate/evaluate variants, static only",
+    "evidence": "adaptation/W10/variant_validation.json"
+  },
+  "holding_contract": "The actual initial value of the post-lock loading window is the drift baseline; the F01/F04 in-position and range checks are kept independent"
+}

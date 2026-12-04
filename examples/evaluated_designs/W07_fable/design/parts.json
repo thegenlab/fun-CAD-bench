@@ -1,0 +1,155 @@
+{
+  "description": "W07 reduction hand winch: 17/68 spur reduction (4.0:1), rope drum of 30 mm barrel radius (32 mm rope pitch radius), 24-tooth ratchet on the input shaft with a gravity-seated pawl whose tail is the release lever. Z up, gravity -Z. Winding = drum +rotation about +Y; rope hangs from x = -32 mm.",
+  "parts": [
+    {
+      "name": "back_plate",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "back_plate:solid_1"
+      ]
+    },
+    {
+      "name": "bearing_drum_outer_a",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "bearing_drum_outer_a:solid_1"
+      ]
+    },
+    {
+      "name": "bearing_drum_outer_b",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "bearing_drum_outer_b:solid_1"
+      ]
+    },
+    {
+      "name": "bearing_input_outer_a",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "bearing_input_outer_a:solid_1"
+      ]
+    },
+    {
+      "name": "bearing_input_outer_b",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "bearing_input_outer_b:solid_1"
+      ]
+    },
+    {
+      "name": "cheek_a",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "cheek_a:solid_1"
+      ]
+    },
+    {
+      "name": "cheek_b",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "cheek_b:solid_1"
+      ]
+    },
+    {
+      "name": "crank_arm",
+      "body": "input",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "crank_arm:solid_1"
+      ]
+    },
+    {
+      "name": "drum_gear",
+      "body": "drum",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "drum_gear:solid_1"
+      ]
+    },
+    {
+      "name": "drum_weldment",
+      "body": "drum",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "drum_weldment:solid_1"
+      ]
+    },
+    {
+      "name": "grip",
+      "body": "input",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "grip:solid_1"
+      ]
+    },
+    {
+      "name": "input_shaft",
+      "body": "input",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "input_shaft:solid_1"
+      ]
+    },
+    {
+      "name": "pawl",
+      "body": "pawl",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "pawl:solid_1"
+      ]
+    },
+    {
+      "name": "pawl_pin",
+      "body": "frame",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "pawl_pin:solid_1"
+      ]
+    },
+    {
+      "name": "pinion",
+      "body": "input",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "pinion:solid_1"
+      ]
+    },
+    {
+      "name": "ratchet_wheel",
+      "body": "input",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "ratchet_wheel:solid_1"
+      ]
+    }
+  ],
+  "body_sources": {
+    "drum": "body-001.step",
+    "frame": "body-002.step",
+    "input": "body-003.step",
+    "pawl": "body-004.step"
+  }
+}

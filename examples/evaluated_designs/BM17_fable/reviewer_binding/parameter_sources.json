@@ -1,0 +1,62 @@
+{
+  "nominal_stroke_m": {
+    "value": 0.04,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.nominal_stroke_m. model.py CRANK_R=20 mm and ROD_L=80 mm; in-line crank-slider nominal travel is twice the crank radius."
+  },
+  "stroke_m": {
+    "value": 0.039,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.stroke_m. Constructor minimum measured travel per leg: 39 mm for the 40 mm nominal stroke."
+  },
+  "return_tol_m": {
+    "value": 0.001,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.return_tol_m. Constructor cycle closure tolerance: 1 mm."
+  },
+  "endpoint_neighborhood_m": {
+    "value": 0.004,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.endpoint_neighborhood_m. Constructor excludes positions within 4 mm of either geometry-defined dead centre from stall timing."
+  },
+  "cycle_s": {
+    "value": 1.0,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.cycle_s. README.md normal operation: 60 rpm, one reciprocation per revolution."
+  },
+  "startup_s": {
+    "value": 1.0,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.startup_s. Constructor acceleration allowance of 1 s; prepared crankshaft Izz=0.004990027698996738 kg m^2. Acceleration claims are estimates, not reviewer measurements."
+  },
+  "stall_speed_m_s": {
+    "value": 0.004,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.stall_speed_m_s. Constructor threshold 0.004 m/s (10 percent of nominal stroke divided by cycle time)."
+  },
+  "stall_limit_s": {
+    "value": 0.2,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.stall_limit_s. Constructor allowed continuous nonturning stall duration: 0.2 s after startup."
+  },
+  "drive_torque_nm": {
+    "value": 2.0,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.drive_torque_nm. Constructor and scene.json unloaded drive torque cap: 2 N m."
+  },
+  "loaded_drive_torque_nm": {
+    "value": 4.0,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.loaded_drive_torque_nm. Constructor and scene.json loaded drive torque cap: 4 N m."
+  },
+  "speed_gain": {
+    "value": 4.0,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.speed_gain. Constructor and scene.json speed gain: 4 N m s/rad, intended for 1 ms stepping."
+  },
+  "damping": {
+    "value": 0.05,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.damping. Constructor and scene.json drive controller damping: 0.05 N m s/rad; distinct from unchanged 2 N s/m piston guide damping."
+  },
+  "load_mode": {
+    "value": "constant_force",
+    "source": "Task requested decisions and design/template_adjustment.json parameters.load_mode. Constructor and scene.json: constant force along world -X, resisting delivery and assisting return; no fluid model."
+  },
+  "resistance_n": {
+    "value": 30.0,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.resistance_n. Constructor and scene.json piston load: 30 N, approximately 42 kPa times the 30 mm diameter piston area. Applied as external force, not pressure simulation."
+  },
+  "retention_limit_m": {
+    "value": 0.001,
+    "source": "Task requested decisions and design/template_adjustment.json parameters.retention_limit_m. Constructor limit: 1 mm maximum joint-anchor mismatch or guide departure; source radial clearances are 0.3 mm. Ideal joints remain source assumptions."
+  }
+}

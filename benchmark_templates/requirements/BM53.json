@@ -1,0 +1,12 @@
+{
+  "family_id": "BM53",
+  "machine": "BM53 Spring latch-bolt door handle lock",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM53-F01: turn the door handle so the beveled latch bolt retracts and open the door; after release the bolt should extend by itself. Then close the door: the bolt should first be pressed back by the bevel contact and, once in position, spring into the strike plate and lock again. Repeat opening and closing and check whether every step is normal.",
+  "observations_text": "Operate the door handle and close the door; record the bolt extension/retraction distance, the door position, and when the bolt touches or enters the strike plate.",
+  "source_task_ids": [
+    "BM53-F01"
+  ],
+  "user_overrides": []
+}

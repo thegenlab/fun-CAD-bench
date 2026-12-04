@@ -1,0 +1,13 @@
+{
+  "family_id": "BM10",
+  "machine": "BM10 Kitchen tongs",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM10-F01: Grip the tongs to pick up the block on the table, keep holding after lifting it off the tabletop, and check whether the block slips.\nBM10-F04: Release, and check whether the tongs open by themselves so that the block drops back onto the table.",
+  "observations_text": "Operate the tongs and lift the whole pair of tongs; record the jaw opening size, block height, whether it slides, and whether it touches the tabletop.",
+  "source_task_ids": [
+    "BM10-F01",
+    "BM10-F04"
+  ],
+  "user_overrides": []
+}

@@ -1,0 +1,12 @@
+{
+  "family_id": "BM11",
+  "machine": "BM11 Click ballpoint pen",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM11-F01: Do two consecutive extend-retract rounds: press once and release, and the tip extends and stays out; press once more and release, and the tip retracts. Check that both rounds switch in this order.",
+  "observations_text": "Operate the rear button; record the number of presses, the button position after release, and whether the tip is extended or retracted.",
+  "source_task_ids": [
+    "BM11-F01"
+  ],
+  "user_overrides": []
+}

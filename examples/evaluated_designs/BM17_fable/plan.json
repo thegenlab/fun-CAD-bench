@@ -1,0 +1,163 @@
+{
+  "family_id": "BM17",
+  "variant": "default",
+  "source_task_ids": [
+    "BM17-F01",
+    "BM17-F04"
+  ],
+  "protocol": {
+    "endpoint_neighborhood_m": 0.004,
+    "nominal_stroke_m": 0.04,
+    "stall_speed_m_s": 0.004,
+    "cycle_s": 1.0,
+    "startup_s": 1.0,
+    "drive_torque_nm": 2.0,
+    "speed_gain": 4.0,
+    "damping": 0.05,
+    "stroke_m": 0.039,
+    "return_tol_m": 0.001,
+    "retention_limit_m": 0.001,
+    "stall_limit_s": 0.2,
+    "loaded_drive_torque_nm": 4.0,
+    "load_mode": "constant_force",
+    "resistance_n": 30.0
+  },
+  "required_signals": [
+    "slider.position_m",
+    "mechanism.separation_m",
+    "slider.nonturning_stall_s",
+    "resistance.force_n",
+    "resistance.power_w"
+  ],
+  "trials": [
+    {
+      "id": "unloaded",
+      "duration_s": 4.0,
+      "actions": [
+        {
+          "port": "crank",
+          "start_s": 0,
+          "end_s": 4.0,
+          "mode": "speed",
+          "value": 6.283185307179586,
+          "max_effort": 2.0,
+          "gain": 4.0,
+          "damping": 0.05,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        }
+      ],
+      "checks": [
+        {
+          "id": "two_cycles",
+          "task_ids": [
+            "BM17-F01"
+          ],
+          "expression": "cycles(window(signal('slider.position_m'), 1.0, 4.0), 0.039, 0.001) >= 2",
+          "description": "Measure two full round trips, with both legs reaching the travel",
+          "evidence": "physics"
+        },
+        {
+          "id": "retained",
+          "task_ids": [
+            "BM17-F01"
+          ],
+          "expression": "max(signal('mechanism.separation_m')) <= 0.001",
+          "description": "The guide and the connecting rod do not come apart",
+          "evidence": "physics"
+        },
+        {
+          "id": "no_stall",
+          "task_ids": [
+            "BM17-F01"
+          ],
+          "expression": "max(signal('slider.nonturning_stall_s')) <= 0.2",
+          "description": "No sustained stall after excluding the normal zero velocity at reversal",
+          "evidence": "physics"
+        }
+      ],
+      "description": "Original source runs continuous reciprocation, not pumping performance",
+      "gravity": null,
+      "required_signals": [],
+      "sample_times": []
+    },
+    {
+      "id": "loaded",
+      "duration_s": 4.0,
+      "actions": [
+        {
+          "port": "crank",
+          "start_s": 0,
+          "end_s": 4.0,
+          "mode": "speed",
+          "value": 6.283185307179586,
+          "max_effort": 4.0,
+          "gain": 4.0,
+          "damping": 0.05,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "resistance",
+          "start_s": 0,
+          "end_s": 4.0,
+          "mode": "effort",
+          "value": -30.0,
+          "max_effort": 30.0,
+          "gain": 0.0,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        }
+      ],
+      "checks": [
+        {
+          "id": "two_cycles",
+          "task_ids": [
+            "BM17-F04"
+          ],
+          "expression": "cycles(window(signal('slider.position_m'), 1.0, 4.0), 0.039, 0.001) >= 2",
+          "description": "Measure two full round trips, with both legs reaching the travel",
+          "evidence": "physics"
+        },
+        {
+          "id": "retained",
+          "task_ids": [
+            "BM17-F04"
+          ],
+          "expression": "max(signal('mechanism.separation_m')) <= 0.001",
+          "description": "The guide and the connecting rod do not come apart",
+          "evidence": "physics"
+        },
+        {
+          "id": "no_stall",
+          "task_ids": [
+            "BM17-F04"
+          ],
+          "expression": "max(signal('slider.nonturning_stall_s')) <= 0.2",
+          "description": "No sustained stall after excluding the normal zero velocity at reversal",
+          "evidence": "physics"
+        },
+        {
+          "id": "load_present",
+          "task_ids": [
+            "BM17-F04"
+          ],
+          "expression": "max(abs(signal('resistance.force_n'))) >= 30.0",
+          "description": "Reaches the source-specified load magnitude; the constant negative X force can assist on the return stroke",
+          "evidence": "physics"
+        }
+      ],
+      "description": "Original source runs continuous reciprocation, not pumping performance",
+      "gravity": null,
+      "required_signals": [],
+      "sample_times": []
+    }
+  ]
+}

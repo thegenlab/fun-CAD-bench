@@ -1,0 +1,1265 @@
+{
+  "family_id": "BM58",
+  "description": "Folding shopping cart: loaded pulling, handle folding and unfolding, then resuming pulling",
+  "source_task_ids": [
+    "BM58-F01",
+    "BM58-F03"
+  ],
+  "source_requirement": {
+    "family_id": "BM58",
+    "machine": "BM58 Folding shopping cart (Medium-01)",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM58-F01: put the specified weight in the cart bed and pull the cart forward; check whether the wheels roll normally and whether the bed and the frame can bear the load.\nBM58-F03: fold the handle and unfold it again; check that it can be used again, and the cart body must not come apart during the whole process.",
+    "observations_text": "Operate the pull handle and the folding handle; record how far the cart traveled, how much load it carried, the frame support condition and the handle angle. So far only the handle folding is confirmed; the whole-machine folding range still awaits review of the original task.",
+    "source_task_ids": [
+      "BM58-F01",
+      "BM58-F03"
+    ],
+    "user_overrides": []
+  },
+  "parameters": [
+    {
+      "name": "phase_s",
+      "description": "Duration of one operation/observation phase; frozen per normal operation before the run",
+      "unit": "s",
+      "minimum": 0.01,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.01,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "travel_m",
+      "description": "Minimum effective distance of each pulling segment",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.1,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "payload_kg",
+      "description": "Real test load mass of the cart bed",
+      "unit": "kg",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 2,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "mass_tol_kg",
+      "description": "Load measurement tolerance",
+      "unit": "kg",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "fold_angle_rad",
+      "description": "Target angle of the handle folded",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.2,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "use_angle_rad",
+      "description": "Target angle of the handle in use",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "angle_tol_rad",
+      "description": "Allowed angle error of the handle in position",
+      "unit": "rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.03,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "deflection_limit_m",
+      "description": "Upper limit of the relative load-bearing deformation of the cart bed and frame",
+      "unit": "m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.005,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "wheel_rotation_rad",
+      "description": "Minimum wheel rotation angle per pull",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.2,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "pull_effort_limit",
+      "description": "Normal operation upper limit: forward operation of the real pull handle",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "pull_gain",
+      "description": "Position control gain: forward operation of the real pull handle",
+      "unit": "N/m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "pull_damping",
+      "description": "Velocity damping: forward operation of the real pull handle",
+      "unit": "N s/m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "fold_effort_limit",
+      "description": "Normal operation upper limit: handle folding operation",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 10.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "fold_gain",
+      "description": "Position control gain: handle folding operation",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "fold_damping",
+      "description": "Velocity damping: handle folding operation",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "always",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null,
+        "cross_parameter_rules": "build() Explicitly check the relation between the threshold and the travel/range."
+      },
+      "selection_rule": "Chosen before the run by the benchmark protocol from the original requirement, the normal operation range, the source design target and the measurement resolution; the same comparison group follows the same rule, and parameters must not be tuned according to simulation results.",
+      "evidence_required": "Frozen protocol version and the provenance note of this value; control gain/operation upper limit must have a basis in the normal input-side range.",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "pull": {
+      "definition": "Forward operation of the real pull handle",
+      "preserved_source_definition": {
+        "name": "pull",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "modes": [
+          "position"
+        ],
+        "coordinate_unit": "m",
+        "effort_unit": "N",
+        "definition": "Forward operation of the real pull handle",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "loaded_pull_fold_reopen",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_pull_fold_reopen",
+              "action_index": 3,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "pull_effort_limit"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "fold": {
+      "definition": "Handle folding operation",
+      "preserved_source_definition": {
+        "name": "fold",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "modes": [
+          "position"
+        ],
+        "coordinate_unit": "rad",
+        "effort_unit": "N m",
+        "definition": "Handle folding operation",
+        "owner": "independent_judge_binding",
+        "allowed_rule": "Bind to the normal operation or an explicit test external-load port on the original source object, keeping the original mechanism, internal force callbacks, friction and contact; the desired motion must not be set directly on the output part.",
+        "evidence_required": "Original object path, axis/local reference frame, coordinate zero and sign, actual point of application."
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "loaded_pull_fold_reopen",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_pull_fold_reopen",
+              "action_index": 2,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "fold_effort_limit"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "payload.mass_kg": {
+      "unit": "kg",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Total mass of the rigid bodies of the real load loaded in",
+      "preserved_source_definition": {
+        "name": "payload.mass_kg",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "kg",
+        "physical_definition": "Total mass of the rigid bodies of the real load loaded in",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "payload",
+            "description": "The cart bed has the specified mass"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "frame.deflection_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Maximum deformation of each load-bearing point of the cart bed/frame relative to the initial shape, excluding the rigid body motion of the whole machine",
+      "preserved_source_definition": {
+        "name": "frame.deflection_m",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "m",
+        "physical_definition": "Maximum deformation of each load-bearing point of the cart bed/frame relative to the initial shape, excluding the rigid body motion of the whole machine",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "support",
+            "description": "The frame and cart bed support the load"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "handle.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Angle of the handle relative to the cart body",
+      "preserved_source_definition": {
+        "name": "handle.angle_rad",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "rad",
+        "physical_definition": "Angle of the handle relative to the cart body",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "fold",
+            "description": "The handle folds normally"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "unfold",
+            "description": "Unfolds back to the use position"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "assembly.separation_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Maximum separation distance of all connection points that must stay connected",
+      "preserved_source_definition": {
+        "name": "assembly.separation_m",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "m",
+        "physical_definition": "Maximum separation distance of all connection points that must stay connected",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "connected",
+            "description": "The connections stay together and do not come apart throughout"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "cart.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Forward position of the frame in the ground reference",
+      "preserved_source_definition": {
+        "name": "cart.position_m",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "m",
+        "physical_definition": "Forward position of the frame in the ground reference",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "roll_0",
+            "description": "Loaded pulling and recovery of use after unfolding"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "roll_1",
+            "description": "Loaded pulling and recovery of use after unfolding"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "wheel.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Continuous rotation angle of the load-bearing wheel relative to the frame",
+      "preserved_source_definition": {
+        "name": "wheel.angle_rad",
+        "required": true,
+        "variants": [
+          "default"
+        ],
+        "unit": "rad",
+        "physical_definition": "Continuous rotation angle of the load-bearing wheel relative to the frame",
+        "owner": "independent_judge_binding",
+        "source": "Original PyChrono state, specified contact pair or source event state; source_scalar allows only these actual physical observations.",
+        "allowed_rule": "Must not return a desired trajectory, a design target constant or a pass label; accumulated events must be traceable to the raw events and object identities.",
+        "evidence_required": "Reading function, original object/event source, local reference frame and sampling time; a complex aggregation must provide the full range and the algorithm."
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "wheel_0",
+            "description": "The load-bearing wheel actually rolls"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "wheel_1",
+            "description": "The load-bearing wheel actually rolls"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 1,
+    "choice_parameters": [],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "capability_requests": [],
+  "diagnostic_protocol_path": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\diagnostic_protocols.json",
+  "revision_backup": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\revisions\\before_repair_20260914",
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM58.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "harness_certified",
+        "known_missing",
+        "physical_simulation",
+        "status",
+        "validation",
+        "variants"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM58",
+    "machine": "BM58 Folding shopping cart (Medium-01)",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM58-F01: put the specified weight in the cart bed and pull the cart forward; check whether the wheels roll normally and whether the bed and the frame can bear the load.\nBM58-F03: fold the handle and unfold it again; check that it can be used again, and the cart body must not come apart during the whole process.",
+    "observations_text": "Operate the pull handle and the folding handle; record how far the cart traveled, how much load it carried, the frame support condition and the handle angle. So far only the handle folding is confirmed; the whole-machine folding range still awaits review of the original task.",
+    "source_task_ids": [
+      "BM58-F01",
+      "BM58-F03"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM58/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM58-F01": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "payload",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "support",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "roll_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "wheel_0",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "roll_1",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "wheel_1",
+        "evidence": "physics"
+      }
+    ],
+    "BM58-F03": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "fold",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "unfold",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "connected",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "loaded_pull_fold_reopen",
+        "check": "roll_1",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {}, \"template_variant\": \"default\"}": {
+      "BM58-F01": [
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "payload",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "support",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "roll_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "wheel_0",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "roll_1",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "wheel_1",
+          "evidence": "physics"
+        }
+      ],
+      "BM58-F03": [
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "fold",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "unfold",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "connected",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded_pull_fold_reopen",
+          "check": "roll_1",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "default",
+      "choices": {},
+      "candidate_choices": {},
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM58_reference.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_reference_design_protocol_not_group_member_CAD"
+      },
+      "protocol_values_used": {
+        "phase_s": 2.0,
+        "travel_m": 0.1,
+        "payload_kg": 2.0,
+        "mass_tol_kg": 0.001,
+        "fold_angle_rad": 1.5707963267948966,
+        "use_angle_rad": 0.0,
+        "angle_tol_rad": 0.15,
+        "deflection_limit_m": 0.01,
+        "wheel_rotation_rad": 1.0,
+        "pull_effort_limit": 8.0,
+        "pull_gain": 30.0,
+        "pull_damping": 12.0,
+        "fold_effort_limit": 15.0,
+        "fold_gain": 35.0,
+        "fold_damping": 2.0
+      },
+      "source_task_ids": [
+        "BM58-F01",
+        "BM58-F03"
+      ],
+      "required_signals": [],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "loaded_pull_fold_reopen",
+          "description": "",
+          "duration_s": 8.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "pull",
+              "start_s": 0,
+              "end_s": 2.0,
+              "mode": "position",
+              "value": 0.2,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 12.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "fold",
+              "start_s": 2.0,
+              "end_s": 4.0,
+              "mode": "position",
+              "value": 1.5707963267948966,
+              "max_effort": 15.0,
+              "gain": 35.0,
+              "damping": 2.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "fold",
+              "start_s": 4.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0.0,
+              "max_effort": 15.0,
+              "gain": 35.0,
+              "damping": 2.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "pull",
+              "start_s": 6.0,
+              "end_s": 8.0,
+              "mode": "position",
+              "value": 0.4,
+              "max_effort": 8.0,
+              "gain": 30.0,
+              "damping": 12.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "payload",
+              "task_ids": [
+                "BM58-F01"
+              ],
+              "expression": "max(abs(signal('payload.mass_kg') - 2.0)) <= 0.001",
+              "description": "The cart bed has the specified mass",
+              "evidence": "physics"
+            },
+            {
+              "id": "support",
+              "task_ids": [
+                "BM58-F01"
+              ],
+              "expression": "max(abs(signal('frame.deflection_m'))) <= 0.01",
+              "description": "The frame and cart bed support the load",
+              "evidence": "physics"
+            },
+            {
+              "id": "fold",
+              "task_ids": [
+                "BM58-F03"
+              ],
+              "expression": "abs(last(window(signal('handle.angle_rad'), 2.0, 4.0)) - 1.5707963267948966) <= 0.15",
+              "description": "The handle folds normally",
+              "evidence": "physics"
+            },
+            {
+              "id": "unfold",
+              "task_ids": [
+                "BM58-F03"
+              ],
+              "expression": "abs(last(window(signal('handle.angle_rad'), 4.0, 6.0)) - 0.0) <= 0.15",
+              "description": "Unfolds back to the use position",
+              "evidence": "physics"
+            },
+            {
+              "id": "connected",
+              "task_ids": [
+                "BM58-F03"
+              ],
+              "expression": "max(signal('assembly.separation_m')) <= 0.01",
+              "description": "The connections stay together and do not come apart throughout",
+              "evidence": "physics"
+            },
+            {
+              "id": "roll_0",
+              "task_ids": [
+                "BM58-F01"
+              ],
+              "expression": "last(window(signal('cart.position_m'), 0, 2.0)) - first(window(signal('cart.position_m'), 0, 2.0)) >= 0.1",
+              "description": "Loaded pulling and recovery of use after unfolding",
+              "evidence": "physics"
+            },
+            {
+              "id": "wheel_0",
+              "task_ids": [
+                "BM58-F01"
+              ],
+              "expression": "span(window(signal('wheel.angle_rad'), 0, 2.0)) >= 1.0",
+              "description": "The load-bearing wheel actually rolls",
+              "evidence": "physics"
+            },
+            {
+              "id": "roll_1",
+              "task_ids": [
+                "BM58-F01",
+                "BM58-F03"
+              ],
+              "expression": "last(window(signal('cart.position_m'), 6.0, 8.0)) - first(window(signal('cart.position_m'), 6.0, 8.0)) >= 0.1",
+              "description": "Loaded pulling and recovery of use after unfolding",
+              "evidence": "physics"
+            },
+            {
+              "id": "wheel_1",
+              "task_ids": [
+                "BM58-F01"
+              ],
+              "expression": "span(window(signal('wheel.angle_rad'), 6.0, 8.0)) >= 1.0",
+              "description": "The load-bearing wheel actually rolls",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "pull": {
+          "operations": [
+            {
+              "trial": "loaded_pull_fold_reopen",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_pull_fold_reopen",
+              "action_index": 3,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "pull_effort_limit"
+          ]
+        },
+        "fold": {
+          "operations": [
+            {
+              "trial": "loaded_pull_fold_reopen",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "loaded_pull_fold_reopen",
+              "action_index": 2,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "fold_effort_limit"
+          ]
+        }
+      },
+      "signal_uses": {
+        "payload.mass_kg": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "payload",
+            "description": "The cart bed has the specified mass"
+          }
+        ],
+        "frame.deflection_m": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "support",
+            "description": "The frame and cart bed support the load"
+          }
+        ],
+        "handle.angle_rad": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "fold",
+            "description": "The handle folds normally"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "unfold",
+            "description": "Unfolds back to the use position"
+          }
+        ],
+        "assembly.separation_m": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "connected",
+            "description": "The connections stay together and do not come apart throughout"
+          }
+        ],
+        "cart.position_m": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "roll_0",
+            "description": "Loaded pulling and recovery of use after unfolding"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "roll_1",
+            "description": "Loaded pulling and recovery of use after unfolding"
+          }
+        ],
+        "wheel.angle_rad": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "wheel_0",
+            "description": "The load-bearing wheel actually rolls"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "wheel_1",
+            "description": "The load-bearing wheel actually rolls"
+          }
+        ]
+      },
+      "coverage": {
+        "BM58-F01": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "payload",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "support",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "roll_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "wheel_0",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "roll_1",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "wheel_1",
+            "evidence": "physics"
+          }
+        ],
+        "BM58-F03": [
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "fold",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "unfold",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "connected",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded_pull_fold_reopen",
+            "check": "roll_1",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 9,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 1,
+    "physics_expressions_evaluated": 9,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416932.3034768,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM58.meta.json"
+  }
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "probe_id": "phase_001",
+    "preceding_actions": [],
+    "active_actions": [
+      {
+        "port": "input",
+        "start_s": 0,
+        "end_s": 4.8,
+        "mode": "speed",
+        "value": 4.71238898038469,
+        "max_effort": 0.3,
+        "gain": 0.05,
+        "damping": 0.0,
+        "min_effort": null,
+        "stop_at": null,
+        "stop_direction": 1,
+        "bias_effort": 0.0
+      }
+    ],
+    "gravity": null,
+    "original_stages": [
+      {
+        "trial": "continuous_wiping",
+        "start_s": 0.0,
+        "end_s": 4.8,
+        "task_ids": [
+          "BM03-F01",
+          "BM03-F03",
+          "BM03-F04",
+          "BM03-F05"
+        ]
+      }
+    ],
+    "required_signals": [
+      "input.angle_rad",
+      "input.completed_turns",
+      "link.max_separation_m",
+      "wiper.angle_rad",
+      "wiper.max_cycle_return_error_rad"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "family_id": "BM09",
+  "machine": "BM09 Purely mechanical alarm clock",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM09-F01: After winding the spring, release, and check whether the clock keeps running by itself; the hour and minute hands must both move, with a correct displayed time relationship.\nBM09-F06: Set the time manually, and check whether the hands are set to the set time.\nBM09-F07: Set the alarm time separately, and check whether the setting is retained, while normal timekeeping must not stop.\nBM09-F09: Let the clock run past the set time: no ringing before the time, the bell strikes by itself after the time; then stop the ringing normally. Normal timekeeping must not stop during ringing and stopping.",
+  "observations_text": "Operate the parts for winding, time setting, alarm setting and alarm stopping; record the hands, set times, bell striking action and alarm stop result; the bell sound is checked separately with the physical object.",
+  "source_task_ids": [
+    "BM09-F01",
+    "BM09-F06",
+    "BM09-F07",
+    "BM09-F09"
+  ],
+  "user_overrides": [
+    "Only effective striking is detected, with no real sound test; this takes precedence over the physical bell sound wording in the old observation column.",
+    "The seconds hand is an optional observation, while the hour/minute hands are required per the original task; the observation list is not equal to the part list."
+  ]
+}

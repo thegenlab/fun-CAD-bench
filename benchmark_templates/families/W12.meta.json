@@ -1,0 +1,2278 @@
+{
+  "family_id": "W12",
+  "description": "Interchangeable-tune music box: normal power supply, sequential plucking recovery, stopping, and solid tune score swapping",
+  "source_task_ids": [
+    "W12-F01",
+    "W12-F06"
+  ],
+  "source_requirement": {
+    "family_id": "W12",
+    "machine": "W12 Interchangeable-tune music box",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "W12-F01: supply power or wind up normally, let the music box play and then stop; check the rotation direction and rhythm of the score part, whether the corresponding sounding parts are plucked in order, whether the sounding parts recover and can sound again, and whether it can stop normally.\nW12-F06: swap in the part of another tune in the normal way and seat it in place; check whether plucking follows the new score; listen to the physical unit to see whether the corresponding melody can be recognized.",
+    "observations_text": "Operate the power supply, stop and tune-change parts; record where the score has traveled, the plucking order and the action of the sounding parts; check the melody by listening to the physical unit.",
+    "source_task_ids": [
+      "W12-F01",
+      "W12-F06"
+    ],
+    "user_overrides": []
+  },
+  "parameters": [
+    {
+      "name": "pluck_motion_min_m",
+      "description": "Minimum actual movement of the reed relative to its pre-contact position during real pin contact",
+      "unit": "m",
+      "minimum": 1e-12,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ],
+      "diagnostic_value": 1e-06,
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "allowed_rule": {
+        "minimum": 1e-12,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "wind_release",
+      "description": "The stop lever may be released at the same time during winding, or only after winding is complete",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": "simultaneous",
+      "choices": [
+        "simultaneous",
+        "after_winding"
+      ],
+      "owner": "protocol",
+      "required": false,
+      "required_when": "active variants: A_wind, A_wind_wind_before_release, B_wind, B_wind_wind_before_release",
+      "used_in_variants": [
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ],
+      "diagnostic_value": "after_winding",
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "simultaneous",
+          "after_winding"
+        ]
+      }
+    },
+    {
+      "name": "phase_s",
+      "description": "Duration of one operation/observation phase; frozen per normal operation before the run",
+      "unit": "s",
+      "minimum": 0.01,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0.01,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 1.0,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "song",
+      "description": "The solid score played first; another one must be swapped in afterwards",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": [
+        "A",
+        "B"
+      ],
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "A",
+          "B"
+        ]
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": "A",
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "power_mode",
+      "description": "Normal power supply mode; after winding, the manual input is removed and the source spring motor is kept",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": [
+        "continuous",
+        "wind"
+      ],
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "continuous",
+          "wind"
+        ]
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": "wind",
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "power_turn_rad",
+      "description": "Normal winding target angle",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_wind, A_wind_wind_before_release, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 12.566370614359172,
+      "used_in_variants": [
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "power_torque_nm",
+      "description": "Normal input torque for continuous power supply",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, B_continuous",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.0015,
+      "used_in_variants": [
+        "A_continuous",
+        "B_continuous"
+      ]
+    },
+    {
+      "name": "score_a_m",
+      "description": "Normal installation part coordinate of score A",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.0,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "score_b_m",
+      "description": "Normal installation part coordinate of score B",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.056,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "stop_on_rad",
+      "description": "Normal stop part operation angle",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": -0.4,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "stop_off_rad",
+      "description": "Resume playing operation angle",
+      "unit": "rad",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.0,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "score_rotation_min_rad",
+      "description": "Minimum score travel per tune played",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 6.283185307179586,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "score_speed_min_rad_s",
+      "description": "Minimum rhythm speed for stable playing",
+      "unit": "rad/s",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.2,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "score_speed_max_rad_s",
+      "description": "Maximum rhythm speed for stable playing",
+      "unit": "rad/s",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 4.0,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "stop_speed_max_rad_s",
+      "description": "Residual speed allowed after stopping",
+      "unit": "rad/s",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.01,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "phase_gap_tol_rad",
+      "description": "Maximum event phase difference when plucking in the real score pin sequence",
+      "unit": "rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.1,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "restore_tol_m",
+      "description": "Tolerance on the residual displacement closest to the free position between two actual pluckings",
+      "unit": "m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.0002,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "pluck_min_count",
+      "description": "Minimum number of real pluckings per tune, integer at least 2",
+      "unit": "1",
+      "minimum": 2,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 2,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 2,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "power_effort_limit",
+      "description": "Normal operation upper limit: normal power supply or winding input",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_wind, A_wind_wind_before_release, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.08,
+      "used_in_variants": [
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "power_gain",
+      "description": "Position control gain: normal power supply or winding input",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_wind, A_wind_wind_before_release, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.02,
+      "used_in_variants": [
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "power_damping",
+      "description": "Velocity damping: normal power supply or winding input",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_wind, A_wind_wind_before_release, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.001,
+      "used_in_variants": [
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "stop_effort_limit",
+      "description": "Normal operation upper limit: actual stop part",
+      "unit": "N m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.05,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "stop_gain",
+      "description": "Position control gain: actual stop part",
+      "unit": "N m/rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.1,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "stop_damping",
+      "description": "Velocity damping: actual stop part",
+      "unit": "N m s/rad",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 0.002,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "score_change_effort_limit",
+      "description": "Normal operation upper limit: normal solid score removal and installation path",
+      "unit": "N",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 5.0,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "score_change_gain",
+      "description": "Position control gain: normal solid score removal and installation path",
+      "unit": "N/m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 100.0,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    },
+    {
+      "name": "score_change_damping",
+      "description": "Velocity damping: normal solid score removal and installation path",
+      "unit": "N s/m",
+      "minimum": 0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: A_continuous, A_wind, A_wind_wind_before_release, B_continuous, B_wind, B_wind_wind_before_release",
+      "source": "internal-spec / 7.2",
+      "allowed_rule": {
+        "minimum": 0,
+        "maximum": null,
+        "choices": null
+      },
+      "selection_rule": "Filled in before testing according to the source normal operation and the unified parameter rules; the value in this example is a diagnostic parameter and is not tuned by results",
+      "evidence_required": "Original parameter, source operation description or pre-approved measurement resolution",
+      "freeze_status": "unresolved_until_instance_protocol_is_reviewed",
+      "diagnostic_value": 2.0,
+      "used_in_variants": [
+        "A_continuous",
+        "A_wind",
+        "A_wind_wind_before_release",
+        "B_continuous",
+        "B_wind",
+        "B_wind_wind_before_release"
+      ]
+    }
+  ],
+  "ports": {
+    "stop": {
+      "owner": "independent_judge_binding",
+      "definition": "Original stop control part",
+      "allowed_rule": "Bounded input on the actual source operating member; the output is not forced",
+      "variants": {
+        "A_continuous": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 9,
+              "mode": "position"
+            }
+          ]
+        },
+        "A_wind": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 9,
+              "mode": "position"
+            }
+          ]
+        },
+        "A_wind_wind_before_release": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 9,
+              "mode": "position"
+            }
+          ]
+        },
+        "B_continuous": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 9,
+              "mode": "position"
+            }
+          ]
+        },
+        "B_wind": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 9,
+              "mode": "position"
+            }
+          ]
+        },
+        "B_wind_wind_before_release": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 0,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 4,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 5,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 7,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 9,
+              "mode": "position"
+            }
+          ]
+        }
+      }
+    },
+    "score_change": {
+      "owner": "independent_judge_binding",
+      "definition": "Original solid score swap path",
+      "allowed_rule": "Bounded input on the actual source operating member; the output is not forced",
+      "variants": {
+        "A_continuous": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ]
+        },
+        "A_wind": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ]
+        },
+        "A_wind_wind_before_release": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ]
+        },
+        "B_continuous": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ]
+        },
+        "B_wind": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ]
+        },
+        "B_wind_wind_before_release": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 1,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 6,
+              "mode": "position"
+            }
+          ]
+        }
+      }
+    },
+    "power": {
+      "owner": "independent_judge_binding",
+      "definition": "Original power supply/winding part",
+      "allowed_rule": "Bounded input on the actual source operating member; the output is not forced",
+      "variants": {
+        "A_continuous": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 3,
+              "mode": "effort"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 8,
+              "mode": "effort"
+            }
+          ]
+        },
+        "A_wind": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 8,
+              "mode": "position"
+            }
+          ]
+        },
+        "A_wind_wind_before_release": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 8,
+              "mode": "position"
+            }
+          ]
+        },
+        "B_continuous": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 3,
+              "mode": "effort"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 8,
+              "mode": "effort"
+            }
+          ]
+        },
+        "B_wind": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 8,
+              "mode": "position"
+            }
+          ]
+        },
+        "B_wind_wind_before_release": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "operations": [
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 3,
+              "mode": "position"
+            },
+            {
+              "trial": "play_stop_change_play",
+              "action_index": 8,
+              "mode": "position"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "signals": {
+    "score.speed_rad_s": {
+      "unit": "rad/s",
+      "source": "Real native state, or an event proven by identity, real contact or measured displacement",
+      "owner": "independent_judge_binding",
+      "variants": {
+        "A_continuous": [
+          "stopped_during_change_0",
+          "rhythm_min_0",
+          "rhythm_max_0",
+          "stop_0",
+          "stopped_during_change_1",
+          "rhythm_min_1",
+          "rhythm_max_1",
+          "stop_1"
+        ],
+        "A_wind": [
+          "stopped_during_change_0",
+          "rhythm_min_0",
+          "rhythm_max_0",
+          "stop_0",
+          "stopped_during_change_1",
+          "rhythm_min_1",
+          "rhythm_max_1",
+          "stop_1"
+        ],
+        "A_wind_wind_before_release": [
+          "stopped_during_change_0",
+          "rhythm_min_0",
+          "rhythm_max_0",
+          "stop_0",
+          "stopped_during_change_1",
+          "rhythm_min_1",
+          "rhythm_max_1",
+          "stop_1"
+        ],
+        "B_continuous": [
+          "stopped_during_change_0",
+          "rhythm_min_0",
+          "rhythm_max_0",
+          "stop_0",
+          "stopped_during_change_1",
+          "rhythm_min_1",
+          "rhythm_max_1",
+          "stop_1"
+        ],
+        "B_wind": [
+          "stopped_during_change_0",
+          "rhythm_min_0",
+          "rhythm_max_0",
+          "stop_0",
+          "stopped_during_change_1",
+          "rhythm_min_1",
+          "rhythm_max_1",
+          "stop_1"
+        ],
+        "B_wind_wind_before_release": [
+          "stopped_during_change_0",
+          "rhythm_min_0",
+          "rhythm_max_0",
+          "stop_0",
+          "stopped_during_change_1",
+          "rhythm_min_1",
+          "rhythm_max_1",
+          "stop_1"
+        ]
+      }
+    },
+    "score.installed_id": {
+      "unit": "1",
+      "source": "Real native state, or an event proven by identity, real contact or measured displacement",
+      "owner": "independent_judge_binding",
+      "variants": {
+        "A_continuous": [
+          "installed_0",
+          "installed_1"
+        ],
+        "A_wind": [
+          "installed_0",
+          "installed_1"
+        ],
+        "A_wind_wind_before_release": [
+          "installed_0",
+          "installed_1"
+        ],
+        "B_continuous": [
+          "installed_0",
+          "installed_1"
+        ],
+        "B_wind": [
+          "installed_0",
+          "installed_1"
+        ],
+        "B_wind_wind_before_release": [
+          "installed_0",
+          "installed_1"
+        ]
+      }
+    },
+    "score.angle_rad": {
+      "unit": "rad",
+      "source": "Real native state, or an event proven by identity, real contact or measured displacement",
+      "owner": "independent_judge_binding",
+      "variants": {
+        "A_continuous": [
+          "rotation_0",
+          "rotation_1"
+        ],
+        "A_wind": [
+          "rotation_0",
+          "rotation_1"
+        ],
+        "A_wind_wind_before_release": [
+          "rotation_0",
+          "rotation_1"
+        ],
+        "B_continuous": [
+          "rotation_0",
+          "rotation_1"
+        ],
+        "B_wind": [
+          "rotation_0",
+          "rotation_1"
+        ],
+        "B_wind_wind_before_release": [
+          "rotation_0",
+          "rotation_1"
+        ]
+      }
+    },
+    "sound.pluck_count": {
+      "unit": "1",
+      "source": "Real native state, or an event proven by identity, real contact or measured displacement",
+      "owner": "independent_judge_binding",
+      "variants": {
+        "A_continuous": [
+          "plucked_0",
+          "plucked_1"
+        ],
+        "A_wind": [
+          "plucked_0",
+          "plucked_1"
+        ],
+        "A_wind_wind_before_release": [
+          "plucked_0",
+          "plucked_1"
+        ],
+        "B_continuous": [
+          "plucked_0",
+          "plucked_1"
+        ],
+        "B_wind": [
+          "plucked_0",
+          "plucked_1"
+        ],
+        "B_wind_wind_before_release": [
+          "plucked_0",
+          "plucked_1"
+        ]
+      }
+    },
+    "sound.event_tine_note_id": {
+      "unit": "1",
+      "source": "Real native state, or an event proven by identity, real contact or measured displacement",
+      "owner": "independent_judge_binding",
+      "variants": {
+        "A_continuous": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "A_wind": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "A_wind_wind_before_release": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "B_continuous": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "B_wind": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "B_wind_wind_before_release": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ]
+      }
+    },
+    "sound.event_pin_note_id": {
+      "unit": "1",
+      "source": "Real native state, or an event proven by identity, real contact or measured displacement",
+      "owner": "independent_judge_binding",
+      "variants": {
+        "A_continuous": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "A_wind": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "A_wind_wind_before_release": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "B_continuous": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "B_wind": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ],
+        "B_wind_wind_before_release": [
+          "correct_tine_0",
+          "correct_tine_1"
+        ]
+      }
+    },
+    "sound.event_phase_gap_rad": {
+      "unit": "rad",
+      "source": "Real native state, or an event proven by identity, real contact or measured displacement",
+      "owner": "independent_judge_binding",
+      "variants": {
+        "A_continuous": [
+          "order_0",
+          "order_1"
+        ],
+        "A_wind": [
+          "order_0",
+          "order_1"
+        ],
+        "A_wind_wind_before_release": [
+          "order_0",
+          "order_1"
+        ],
+        "B_continuous": [
+          "order_0",
+          "order_1"
+        ],
+        "B_wind": [
+          "order_0",
+          "order_1"
+        ],
+        "B_wind_wind_before_release": [
+          "order_0",
+          "order_1"
+        ]
+      }
+    },
+    "sound.restore_error_m": {
+      "unit": "m",
+      "source": "Real native state, or an event proven by identity, real contact or measured displacement",
+      "owner": "independent_judge_binding",
+      "variants": {
+        "A_continuous": [
+          "restored_0",
+          "restored_1"
+        ],
+        "A_wind": [
+          "restored_0",
+          "restored_1"
+        ],
+        "A_wind_wind_before_release": [
+          "restored_0",
+          "restored_1"
+        ],
+        "B_continuous": [
+          "restored_0",
+          "restored_1"
+        ],
+        "B_wind": [
+          "restored_0",
+          "restored_1"
+        ],
+        "B_wind_wind_before_release": [
+          "restored_0",
+          "restored_1"
+        ]
+      }
+    },
+    "sound.repluck_count": {
+      "unit": "1",
+      "source": "Real native state, or an event proven by identity, real contact or measured displacement",
+      "owner": "independent_judge_binding",
+      "variants": {
+        "A_continuous": [
+          "repluck_0",
+          "repluck_1"
+        ],
+        "A_wind": [
+          "repluck_0",
+          "repluck_1"
+        ],
+        "A_wind_wind_before_release": [
+          "repluck_0",
+          "repluck_1"
+        ],
+        "B_continuous": [
+          "repluck_0",
+          "repluck_1"
+        ],
+        "B_wind": [
+          "repluck_0",
+          "repluck_1"
+        ],
+        "B_wind_wind_before_release": [
+          "repluck_0",
+          "repluck_1"
+        ]
+      }
+    }
+  },
+  "variant_conditions": {
+    "song": "Choose A or B first, then the other solid score must be swapped in",
+    "power_mode": "Continuous input or release after winding; inactive parameters are inert",
+    "wind_release": "Use after_winding when the source needs the brake applied after winding; otherwise keep the simultaneous default action"
+  },
+  "capability_requests": [],
+  "diagnostic_protocol_path": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\diagnostic_protocols.json",
+  "revision_backup": "F:\\works\\cad-harness\\.runtime_runs\\benchmark_template_full_20260914\\group3\\revisions\\before_repair_20260914",
+  "manual_evidence_requirements": [
+    {
+      "check_id": "recognizable_melody",
+      "task_ids": [
+        "W12-F06"
+      ],
+      "evidence": "manual",
+      "description": "The melody after swapping can be recognized by listening to the physical unit",
+      "state": "awaiting_manual_evidence",
+      "effect": "Even if all mechanical criteria are met, the overall F06/template functional_pass=True cannot be set; wait until the listening-check evidence is complete."
+    }
+  ],
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/W12.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "harness_certified",
+        "known_missing",
+        "physical_simulation",
+        "status",
+        "validation",
+        "variants"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "W12",
+    "machine": "W12 Interchangeable-tune music box",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "W12-F01: supply power or wind up normally, let the music box play and then stop; check the rotation direction and rhythm of the score part, whether the corresponding sounding parts are plucked in order, whether the sounding parts recover and can sound again, and whether it can stop normally.\nW12-F06: swap in the part of another tune in the normal way and seat it in place; check whether plucking follows the new score; listen to the physical unit to see whether the corresponding melody can be recognized.",
+    "observations_text": "Operate the power supply, stop and tune-change parts; record where the score has traveled, the plucking order and the action of the sounding parts; check the melody by listening to the physical unit.",
+    "source_task_ids": [
+      "W12-F01",
+      "W12-F06"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/W12/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "W12-F01": {
+      "A_continuous": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "A_wind": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "A_wind_wind_before_release": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "B_continuous": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "B_wind": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "B_wind_wind_before_release": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ]
+    },
+    "W12-F06": {
+      "A_continuous": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "A_wind": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "A_wind_wind_before_release": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "B_continuous": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "B_wind": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "B_wind_wind_before_release": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ]
+    }
+  },
+  "coverage_by_variant": {
+    "W12-F01": {
+      "A_continuous": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "A_wind": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "A_wind_wind_before_release": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "B_continuous": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "B_wind": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ],
+      "B_wind_wind_before_release": [
+        "stopped_during_change_0",
+        "installed_0",
+        "rotation_0",
+        "rhythm_min_0",
+        "rhythm_max_0",
+        "plucked_0",
+        "correct_tine_0",
+        "order_0",
+        "restored_0",
+        "repluck_0",
+        "stop_0",
+        "stop_1"
+      ]
+    },
+    "W12-F06": {
+      "A_continuous": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "A_wind": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "A_wind_wind_before_release": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "B_continuous": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "B_wind": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ],
+      "B_wind_wind_before_release": [
+        "stopped_during_change_1",
+        "installed_1",
+        "rotation_1",
+        "rhythm_min_1",
+        "rhythm_max_1",
+        "plucked_1",
+        "correct_tine_1",
+        "order_1",
+        "restored_1",
+        "repluck_1",
+        "recognizable_melody"
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "variant": "A_continuous",
+      "choices": {
+        "song": "A",
+        "power_mode": "continuous"
+      },
+      "protocol": {
+        "power_mode": "continuous",
+        "pluck_motion_min_m": 1e-06,
+        "phase_s": 1.0,
+        "song": "A",
+        "power_torque_nm": 0.0015,
+        "score_a_m": 0.0,
+        "score_b_m": 0.056,
+        "stop_on_rad": -0.4,
+        "stop_off_rad": 0.0,
+        "score_rotation_min_rad": 6.283185307179586,
+        "score_speed_min_rad_s": 0.2,
+        "score_speed_max_rad_s": 4.0,
+        "stop_speed_max_rad_s": 0.01,
+        "phase_gap_tol_rad": 0.1,
+        "restore_tol_m": 0.0002,
+        "pluck_min_count": 2,
+        "stop_effort_limit": 0.05,
+        "stop_gain": 0.1,
+        "stop_damping": 0.002,
+        "score_change_effort_limit": 5.0,
+        "score_change_gain": 100.0,
+        "score_change_damping": 2.0
+      },
+      "task_ids": [
+        "W12-F01",
+        "W12-F06"
+      ],
+      "trials": [
+        {
+          "id": "play_stop_change_play",
+          "duration_s": 14.0,
+          "checks": 23
+        }
+      ]
+    },
+    {
+      "variant": "A_wind",
+      "choices": {
+        "song": "A",
+        "power_mode": "wind",
+        "wind_release": "simultaneous"
+      },
+      "protocol": {
+        "power_mode": "wind",
+        "pluck_motion_min_m": 1e-06,
+        "wind_release": "simultaneous",
+        "phase_s": 1.0,
+        "song": "A",
+        "power_turn_rad": 12.566370614359172,
+        "score_a_m": 0.0,
+        "score_b_m": 0.056,
+        "stop_on_rad": -0.4,
+        "stop_off_rad": 0.0,
+        "score_rotation_min_rad": 6.283185307179586,
+        "score_speed_min_rad_s": 0.2,
+        "score_speed_max_rad_s": 4.0,
+        "stop_speed_max_rad_s": 0.01,
+        "phase_gap_tol_rad": 0.1,
+        "restore_tol_m": 0.0002,
+        "pluck_min_count": 2,
+        "power_effort_limit": 0.08,
+        "power_gain": 0.02,
+        "power_damping": 0.001,
+        "stop_effort_limit": 0.05,
+        "stop_gain": 0.1,
+        "stop_damping": 0.002,
+        "score_change_effort_limit": 5.0,
+        "score_change_gain": 100.0,
+        "score_change_damping": 2.0
+      },
+      "task_ids": [
+        "W12-F01",
+        "W12-F06"
+      ],
+      "trials": [
+        {
+          "id": "play_stop_change_play",
+          "duration_s": 14.0,
+          "checks": 23
+        }
+      ]
+    },
+    {
+      "variant": "A_wind_wind_before_release",
+      "choices": {
+        "song": "A",
+        "power_mode": "wind",
+        "wind_release": "after_winding"
+      },
+      "protocol": {
+        "power_mode": "wind",
+        "pluck_motion_min_m": 1e-06,
+        "wind_release": "after_winding",
+        "phase_s": 1.0,
+        "song": "A",
+        "power_turn_rad": 12.566370614359172,
+        "score_a_m": 0.0,
+        "score_b_m": 0.056,
+        "stop_on_rad": -0.4,
+        "stop_off_rad": 0.0,
+        "score_rotation_min_rad": 6.283185307179586,
+        "score_speed_min_rad_s": 0.2,
+        "score_speed_max_rad_s": 4.0,
+        "stop_speed_max_rad_s": 0.01,
+        "phase_gap_tol_rad": 0.1,
+        "restore_tol_m": 0.0002,
+        "pluck_min_count": 2,
+        "power_effort_limit": 0.08,
+        "power_gain": 0.02,
+        "power_damping": 0.001,
+        "stop_effort_limit": 0.05,
+        "stop_gain": 0.1,
+        "stop_damping": 0.002,
+        "score_change_effort_limit": 5.0,
+        "score_change_gain": 100.0,
+        "score_change_damping": 2.0
+      },
+      "task_ids": [
+        "W12-F01",
+        "W12-F06"
+      ],
+      "trials": [
+        {
+          "id": "play_stop_change_play",
+          "duration_s": 16.0,
+          "checks": 23
+        }
+      ]
+    },
+    {
+      "variant": "B_continuous",
+      "choices": {
+        "song": "B",
+        "power_mode": "continuous"
+      },
+      "protocol": {
+        "power_mode": "continuous",
+        "pluck_motion_min_m": 1e-06,
+        "phase_s": 1.0,
+        "song": "B",
+        "power_torque_nm": 0.0015,
+        "score_a_m": 0.0,
+        "score_b_m": 0.056,
+        "stop_on_rad": -0.4,
+        "stop_off_rad": 0.0,
+        "score_rotation_min_rad": 6.283185307179586,
+        "score_speed_min_rad_s": 0.2,
+        "score_speed_max_rad_s": 4.0,
+        "stop_speed_max_rad_s": 0.01,
+        "phase_gap_tol_rad": 0.1,
+        "restore_tol_m": 0.0002,
+        "pluck_min_count": 2,
+        "stop_effort_limit": 0.05,
+        "stop_gain": 0.1,
+        "stop_damping": 0.002,
+        "score_change_effort_limit": 5.0,
+        "score_change_gain": 100.0,
+        "score_change_damping": 2.0
+      },
+      "task_ids": [
+        "W12-F01",
+        "W12-F06"
+      ],
+      "trials": [
+        {
+          "id": "play_stop_change_play",
+          "duration_s": 14.0,
+          "checks": 23
+        }
+      ]
+    },
+    {
+      "variant": "B_wind",
+      "choices": {
+        "song": "B",
+        "power_mode": "wind",
+        "wind_release": "simultaneous"
+      },
+      "protocol": {
+        "power_mode": "wind",
+        "pluck_motion_min_m": 1e-06,
+        "wind_release": "simultaneous",
+        "phase_s": 1.0,
+        "song": "B",
+        "power_turn_rad": 12.566370614359172,
+        "score_a_m": 0.0,
+        "score_b_m": 0.056,
+        "stop_on_rad": -0.4,
+        "stop_off_rad": 0.0,
+        "score_rotation_min_rad": 6.283185307179586,
+        "score_speed_min_rad_s": 0.2,
+        "score_speed_max_rad_s": 4.0,
+        "stop_speed_max_rad_s": 0.01,
+        "phase_gap_tol_rad": 0.1,
+        "restore_tol_m": 0.0002,
+        "pluck_min_count": 2,
+        "power_effort_limit": 0.08,
+        "power_gain": 0.02,
+        "power_damping": 0.001,
+        "stop_effort_limit": 0.05,
+        "stop_gain": 0.1,
+        "stop_damping": 0.002,
+        "score_change_effort_limit": 5.0,
+        "score_change_gain": 100.0,
+        "score_change_damping": 2.0
+      },
+      "task_ids": [
+        "W12-F01",
+        "W12-F06"
+      ],
+      "trials": [
+        {
+          "id": "play_stop_change_play",
+          "duration_s": 14.0,
+          "checks": 23
+        }
+      ]
+    },
+    {
+      "variant": "B_wind_wind_before_release",
+      "choices": {
+        "song": "B",
+        "power_mode": "wind",
+        "wind_release": "after_winding"
+      },
+      "protocol": {
+        "power_mode": "wind",
+        "pluck_motion_min_m": 1e-06,
+        "wind_release": "after_winding",
+        "phase_s": 1.0,
+        "song": "B",
+        "power_turn_rad": 12.566370614359172,
+        "score_a_m": 0.0,
+        "score_b_m": 0.056,
+        "stop_on_rad": -0.4,
+        "stop_off_rad": 0.0,
+        "score_rotation_min_rad": 6.283185307179586,
+        "score_speed_min_rad_s": 0.2,
+        "score_speed_max_rad_s": 4.0,
+        "stop_speed_max_rad_s": 0.01,
+        "phase_gap_tol_rad": 0.1,
+        "restore_tol_m": 0.0002,
+        "pluck_min_count": 2,
+        "power_effort_limit": 0.08,
+        "power_gain": 0.02,
+        "power_damping": 0.001,
+        "stop_effort_limit": 0.05,
+        "stop_gain": 0.1,
+        "stop_damping": 0.002,
+        "score_change_effort_limit": 5.0,
+        "score_change_gain": 100.0,
+        "score_change_damping": 2.0
+      },
+      "task_ids": [
+        "W12-F01",
+        "W12-F06"
+      ],
+      "trials": [
+        {
+          "id": "play_stop_change_play",
+          "duration_s": 16.0,
+          "checks": 23
+        }
+      ]
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "variants": 6,
+    "tasks_preserved": [
+      "W12-F01",
+      "W12-F06"
+    ],
+    "manual_melody_required": true
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "variants_constructed_evaluated": 6,
+    "scope": "static API coverage, not six CAD designs or functional PASS"
+  },
+  "motion_observation_contract": {
+    "minimum_parameter": "pluck_motion_min_m",
+    "rule": "Plucking is confirmed only when there is real pin-reed contact and the measured 3D displacement within that same contact exceeds the threshold",
+    "diagnostic_value_m": 1e-06,
+    "source_events_in_short_traces": 0,
+    "positive_branches": "separate synthetic observer tests, not physical pluck evidence"
+  },
+  "recovery_observation_contract": "Minimum residual displacement between the end of real contact and the next contact; not applicable to the first event, which keeps the original displacement; intervals not observed keep a missing-evidence flag",
+  "current_review": "two source interfaces reviewed; metadata refreshed from actual six valid branches"
+}

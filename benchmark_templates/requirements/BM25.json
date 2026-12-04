@@ -1,0 +1,13 @@
+{
+  "family_id": "BM25",
+  "machine": "BM25 Three-stage gear reducer",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM25-F01: Drive only the input shaft, and see whether the two intermediate shafts and the final output shaft are driven by the gears, whether the rotation direction is correct, and whether the speed meets the per-stage 3∶1, total 27∶1 reduction requirement.\nBM25-F05: Apply light, medium and heavy braking resistance respectively and check whether it keeps rotating; at each level remove the input drive force, then see whether each shaft decelerates naturally according to the remaining energy and the braking resistance.",
+  "observations_text": "Operate the input shaft; record how much each shaft turned, how fast it turned, how much energy was input, and how much energy the braking consumed.",
+  "source_task_ids": [
+    "BM25-F01",
+    "BM25-F05"
+  ],
+  "user_overrides": []
+}

@@ -1,0 +1,13 @@
+{
+  "family_id": "BM17",
+  "machine": "BM17 Dry piston pump mechanism",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM17-F01: Turn the crank continuously and check whether the piston can move back and forth, cover the required distance, and return to the corresponding position after each round trip; the piston and connecting rod must not leave the guide or come apart.\nBM17-F04: Apply the specified resistance to the piston, repeat the round trips above, and check whether it can still cover the required distance.",
+  "observations_text": "Turn the crank; record the piston forward and backward positions, the distance of each round trip, the period, and the applied resistance. Only dry reciprocating motion is checked here, not pumping.",
+  "source_task_ids": [
+    "BM17-F01",
+    "BM17-F04"
+  ],
+  "user_overrides": []
+}

@@ -1,0 +1,51 @@
+{
+  "duration_s": 0.002,
+  "step_s": 0.001,
+  "preparation_end_s": 4.8,
+  "operations": [
+    {
+      "actuator": "input",
+      "start_s": 0,
+      "end_s": 4.8,
+      "mode": "speed",
+      "value": 4.71238898038469,
+      "max_effort": 0.3,
+      "gain": 0.05,
+      "damping": 0.0,
+      "min_effort": null,
+      "stop_at": null,
+      "stop_direction": 1,
+      "bias_effort": 0.0
+    }
+  ],
+  "scope": "Native whole-source loading/startup only; not functional PASS or Harness certification; source tests not executed by this benchmark loader",
+  "initial_state": "Original assembled geometry, declared fixed groups, source internal preload and gravity; t=0",
+  "functional_verdict": null,
+  "input_columns": {
+    "input.<port>": "requested generalized effort after operation limit",
+    "input_actual.<port>": "generalized effort actually applied by port after source hand-force mapping limit"
+  },
+  "status": "completed",
+  "error": null,
+  "actual_time_s": 0.002,
+  "steps": 2,
+  "wall_s": 0.0385032850317657,
+  "initial": {
+    "input.angle_rad": 0.0,
+    "wiper.angle_rad": 0.0,
+    "link.max_separation_m": 0.0,
+    "input.completed_turns": 0.0,
+    "wiper.max_cycle_return_error_rad": 0.0
+  },
+  "final": {
+    "input.angle_rad": 0.009477933424797413,
+    "wiper.angle_rad": 4.053341311927028e-05,
+    "link.max_separation_m": 1.853554454460049e-07,
+    "input.completed_turns": 0.0,
+    "wiper.max_cycle_return_error_rad": 0.0
+  },
+  "release_state": null,
+  "delta_after_release": null,
+  "events": [],
+  "observation_events": []
+}

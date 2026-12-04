@@ -1,0 +1,14 @@
+{
+  "family_id": "BM23",
+  "machine": "BM23 Gravity ratchet turntable",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM23-F01: Turn the turntable forward so that the pawl crosses a tooth; check whether the pawl can fall back into the tooth gap under its own weight.\nBM23-F03: Twist the turntable in reverse with the specified force and see whether the pawl can block it and stop it from rotating back; then turn forward and see whether it can still keep turning.\nBM23-E01(Low-gravity extension, to be verified): Under 1g and under low gravity respectively do: forward rotation across a tooth -> release -> reverse twist and hold -> forward rotation again. Check whether the pawl falls in place in time, whether it blocks the reverse direction, and whether forward rotation still works. The pawl must not be moved by hand, nor may a script switch it between locked and released.",
+  "observations_text": "Operate the turntable; record the forward and reverse rotation angles, the position and time at which the pawl drops, and the reverse torque applied.\n Environment: suggest comparing 9.81 and 1.62 m/s², with the gravity direction unchanged. The frame fixing method, operation and reverse torque stay the same; the load must not be reduced because gravity is smaller. Fix the allowed seating time, allowed back-rotation angle and hold time in advance; this result is recorded separately and does not change the original problem score.",
+  "source_task_ids": [
+    "BM23-F01",
+    "BM23-F03",
+    "BM23-E01"
+  ],
+  "user_overrides": []
+}

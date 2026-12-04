@@ -1,0 +1,332 @@
+{
+  "family_id": "W07",
+  "variant": "gravity_mass",
+  "source_task_ids": [
+    "W07-F01",
+    "W07-F04",
+    "W07-F06"
+  ],
+  "protocol": {
+    "load_mode": "gravity_mass",
+    "load_tolerance_n": 3,
+    "phase_s": 1.25,
+    "handle_turn_rad": 3.14159,
+    "release_open_rad": 0.3,
+    "release_closed_rad": 0,
+    "load_n": 29.43,
+    "reverse_nm": 0.5,
+    "lift_min_m": 0.012,
+    "hold_tol_m": 0.006,
+    "payout_min_m": 0.01,
+    "payout_speed_max_m_s": 0.15,
+    "ratio": 4,
+    "ratio_tol_rad": 0.15,
+    "speed_ratio_tol_rad_s": 1.5,
+    "torque_gain_min": 2,
+    "torque_gain_max": 5,
+    "handle_effort_limit": 1.5,
+    "handle_gain": 1.2,
+    "handle_damping": 0.5,
+    "release_effort_limit": 2.5,
+    "release_gain": 30,
+    "release_damping": 0.1
+  },
+  "required_signals": [],
+  "trials": [
+    {
+      "id": "wind_hold_release_reengage",
+      "duration_s": 8.75,
+      "actions": [
+        {
+          "port": "handle",
+          "start_s": 0,
+          "end_s": 1.25,
+          "mode": "position",
+          "value": 3.14159,
+          "max_effort": 1.5,
+          "gain": 1.2,
+          "damping": 0.5,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "drum_reverse",
+          "start_s": 1.25,
+          "end_s": 2.5,
+          "mode": "effort",
+          "value": -0.5,
+          "max_effort": 0.5,
+          "gain": 0.0,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "release",
+          "start_s": 2.5,
+          "end_s": 5.0,
+          "mode": "position",
+          "value": 0.3,
+          "max_effort": 2.5,
+          "gain": 30,
+          "damping": 0.1,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 2.5,
+          "end_s": 5.0,
+          "mode": "position",
+          "value": 0,
+          "max_effort": 1.5,
+          "gain": 1.2,
+          "damping": 0.5,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "release",
+          "start_s": 5.0,
+          "end_s": 6.25,
+          "mode": "position",
+          "value": 0,
+          "max_effort": 2.5,
+          "gain": 30,
+          "damping": 0.1,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "drum_reverse",
+          "start_s": 5.0,
+          "end_s": 6.25,
+          "mode": "effort",
+          "value": -0.5,
+          "max_effort": 0.5,
+          "gain": 0.0,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 6.25,
+          "end_s": 7.5,
+          "mode": "position",
+          "value": 3.14159,
+          "max_effort": 1.5,
+          "gain": 1.2,
+          "damping": 0.5,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "drum_reverse",
+          "start_s": 7.5,
+          "end_s": 8.75,
+          "mode": "effort",
+          "value": -0.5,
+          "max_effort": 0.5,
+          "gain": 0.0,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        }
+      ],
+      "checks": [
+        {
+          "id": "load",
+          "task_ids": [
+            "W07-F01"
+          ],
+          "expression": "mean(window(signal('load.force_n'), 0, 1.25)) >= 26.43",
+          "description": "Real loaded lifting",
+          "evidence": "physics"
+        },
+        {
+          "id": "angle_ratio",
+          "task_ids": [
+            "W07-F01"
+          ],
+          "expression": "abs(last(window(signal('handle.angle_rad'), 0, 1.25)) - first(window(signal('handle.angle_rad'), 0, 1.25)) - 4 * (last(window(signal('drum.angle_rad'), 0, 1.25)) - first(window(signal('drum.angle_rad'), 0, 1.25)))) <= 0.15",
+          "description": "Real reduction relation between the input and the drum",
+          "evidence": "physics"
+        },
+        {
+          "id": "speed_ratio",
+          "task_ids": [
+            "W07-F01"
+          ],
+          "expression": "rms(window(signal('handle.speed_rad_s'), 0, 1.25) - 4 * window(signal('drum.speed_rad_s'), 0, 1.25)) <= 1.5",
+          "description": "Actual speed relation",
+          "evidence": "physics"
+        },
+        {
+          "id": "torque_lower",
+          "task_ids": [
+            "W07-F01"
+          ],
+          "expression": "mean(abs(window(signal('drum.torque_nm'), 0.3125, 0.9375))) >= 2 * mean(abs(window(signal('handle.torque_nm'), 0.3125, 0.9375)))",
+          "description": "Actual output torque meets the lower bound of reduction torque amplification",
+          "evidence": "physics"
+        },
+        {
+          "id": "torque_upper",
+          "task_ids": [
+            "W07-F01"
+          ],
+          "expression": "mean(abs(window(signal('drum.torque_nm'), 0.3125, 0.9375))) <= 5 * mean(abs(window(signal('handle.torque_nm'), 0.3125, 0.9375)))",
+          "description": "Actual output torque meets the protocol upper bound",
+          "evidence": "physics"
+        },
+        {
+          "id": "released",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "last(window(signal('pawl.engaged'), 2.5, 3.75)) <= 0",
+          "description": "The reverse lock is actually released by normal operation",
+          "evidence": "physics"
+        },
+        {
+          "id": "payout",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "first(window(signal('load.position_m'), 2.5, 5.0)) - last(window(signal('load.position_m'), 2.5, 5.0)) >= 0.01",
+          "description": "The load descends in a controlled manner after release",
+          "evidence": "physics"
+        },
+        {
+          "id": "payout_speed",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "max(abs(window(signal('load.speed_m_s'), 2.5, 5.0))) <= 0.15",
+          "description": "The rope payout speed is controlled",
+          "evidence": "physics"
+        },
+        {
+          "id": "lift_0",
+          "task_ids": [
+            "W07-F01"
+          ],
+          "expression": "last(window(signal('load.position_m'), 0, 1.25)) - first(window(signal('load.position_m'), 0, 1.25)) >= 0.012",
+          "description": "Winds in again after the first lift or after re-engagement",
+          "evidence": "physics"
+        },
+        {
+          "id": "lift_1",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "last(window(signal('load.position_m'), 6.25, 7.5)) - first(window(signal('load.position_m'), 6.25, 7.5)) >= 0.012",
+          "description": "Winds in again after the first lift or after re-engagement",
+          "evidence": "physics"
+        },
+        {
+          "id": "hold_0",
+          "task_ids": [
+            "W07-F04"
+          ],
+          "expression": "max(first(window(signal('load.position_m'), 1.25, 2.5)) - window(signal('load.position_m'), 1.25, 2.5)) <= 0.006",
+          "description": "With no crank input the load does not slip down under the reverse force",
+          "evidence": "physics"
+        },
+        {
+          "id": "rope_0",
+          "task_ids": [
+            "W07-F04"
+          ],
+          "expression": "max(window(signal('rope.payout_m'), 1.25, 2.5) - first(window(signal('rope.payout_m'), 1.25, 2.5))) <= 0.006",
+          "description": "The rope does not pay out by itself",
+          "evidence": "physics"
+        },
+        {
+          "id": "pawl_0",
+          "task_ids": [
+            "W07-F04"
+          ],
+          "expression": "min(window(signal('pawl.engaged'), 1.25, 2.5)) >= 1",
+          "description": "The reverse lock engages through the source mechanism",
+          "evidence": "physics"
+        },
+        {
+          "id": "hold_1",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "max(first(window(signal('load.position_m'), 5.3125, 6.25)) - window(signal('load.position_m'), 5.3125, 6.25)) <= 0.006",
+          "description": "With no crank input the load does not slip down under the reverse force",
+          "evidence": "physics"
+        },
+        {
+          "id": "rope_1",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "max(window(signal('rope.payout_m'), 5.3125, 6.25) - first(window(signal('rope.payout_m'), 5.3125, 6.25))) <= 0.006",
+          "description": "The rope does not pay out by itself",
+          "evidence": "physics"
+        },
+        {
+          "id": "pawl_1",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "min(window(signal('pawl.engaged'), 5.3125, 6.25)) >= 1",
+          "description": "The reverse lock engages through the source mechanism",
+          "evidence": "physics"
+        },
+        {
+          "id": "hold_2",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "max(first(window(signal('load.position_m'), 7.5, 8.75)) - window(signal('load.position_m'), 7.5, 8.75)) <= 0.006",
+          "description": "With no crank input the load does not slip down under the reverse force",
+          "evidence": "physics"
+        },
+        {
+          "id": "rope_2",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "max(window(signal('rope.payout_m'), 7.5, 8.75) - first(window(signal('rope.payout_m'), 7.5, 8.75))) <= 0.006",
+          "description": "The rope does not pay out by itself",
+          "evidence": "physics"
+        },
+        {
+          "id": "pawl_2",
+          "task_ids": [
+            "W07-F06"
+          ],
+          "expression": "min(window(signal('pawl.engaged'), 7.5, 8.75)) >= 1",
+          "description": "The reverse lock engages through the source mechanism",
+          "evidence": "physics"
+        }
+      ],
+      "description": "",
+      "gravity": null,
+      "required_signals": [],
+      "sample_times": []
+    }
+  ]
+}

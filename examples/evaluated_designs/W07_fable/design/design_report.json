@@ -1,0 +1,79 @@
+{
+  "units": "mm unless suffixed",
+  "reduction_ratio_input_over_drum": 4.0,
+  "module_mm": 2.0,
+  "teeth_pinion": 17,
+  "teeth_gear": 68,
+  "centre_distance_mm": 85.0,
+  "drum_axis_world": {
+    "point_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "direction": [
+      0,
+      1,
+      0
+    ]
+  },
+  "input_axis_world": {
+    "point_mm": [
+      42.50000000000001,
+      0.0,
+      73.61215932167728
+    ],
+    "direction": [
+      0,
+      1,
+      0
+    ]
+  },
+  "pawl_pivot_world_mm": [
+    81.8369962833355,
+    -76.0,
+    101.5994179323157
+  ],
+  "pawl_release_knob_world_mm": [
+    74.41997363682326,
+    -76.0,
+    151.04623557573058
+  ],
+  "barrel_radius_mm": 30.0,
+  "rope_diameter_mm": 4.0,
+  "rope_pitch_radius_m": 0.032,
+  "rope_departure_point_world_mm": [
+    -32.0,
+    0.0,
+    0.0
+  ],
+  "rope_direction": "straight down (-Z) from the -X tangent of the barrel, mid-barrel (Y = 0)",
+  "winding_sense": "drum positive rotation about +Y winds the rope in; the input then rotates negatively about +Y",
+  "ratchet": {
+    "teeth": 24,
+    "tip_radius_mm": 22.0,
+    "root_radius_mm": 19.0,
+    "pitch_rad": 0.2617993877991494,
+    "max_backlash_drop_at_drum_rad": 0.06544984694978735,
+    "max_backlash_payout_m": 0.0020943951023931952
+  },
+  "pawl": {
+    "nose_clears_tooth_tips_above_rad": 0.15,
+    "recommended_release_open_rad": 0.3,
+    "release_closed_rad": 0.0,
+    "positive_rotation_about_plus_Y": "lifts the nose (release)",
+    "self_seating_moment_arm_mm": 0.5,
+    "seating": "gravity (pawl centre of mass ahead of the pivot) plus the 0.5 mm self-seating offset (0.5 mm); release under load needs N*(offset + 0.3*40 mm)"
+  },
+  "handle": {
+    "crank_radius_mm": 110.0,
+    "grip_centre_world_mm_at_assembly": [
+      42.50000000000001,
+      139.0,
+      -36.38784067832272
+    ],
+    "winding_direction": "negative rotation about +Y (looking from +Y toward -Y: clockwise... see README)"
+  },
+  "payload_clear_zone": "below Z = -90 mm for |X| <= 200 mm, |Y| <= 200 mm; nothing of the winch is there",
+  "mount_basis": "back plate bolted (4 x M8) to a rigid vertical post no wider than 136 mm (Y), face at X = 108 mm"
+}

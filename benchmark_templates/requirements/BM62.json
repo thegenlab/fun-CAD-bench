@@ -1,0 +1,12 @@
+{
+  "family_id": "BM62",
+  "machine": "BM62 Four-station intermittent indexing table (classmate M08)",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM62-F01: rotate the input shaft continuously so the tabletop goes through one round of stations. Check whether it turns a bit and stops a bit, stopping at the specified position each time, with no disengagement or jamming in the process.",
+  "observations_text": "Rotate the input shaft; record the tabletop angle and the time of each stop. The task states four stations, but the actual number of stations and the allowed error still need to be checked against the source file.",
+  "source_task_ids": [
+    "BM62-F01"
+  ],
+  "user_overrides": []
+}

@@ -1,0 +1,518 @@
+{
+  "schema_version": "slim_scene_v1",
+  "units": "mm",
+  "bodies": [
+    {
+      "id": "connecting_rod",
+      "source": "body-001.step",
+      "fixed": false,
+      "density_kg_m3": 7800.0,
+      "color": [
+        0.2,
+        0.45,
+        0.8
+      ]
+    },
+    {
+      "id": "crankshaft",
+      "source": "body-002.step",
+      "fixed": false,
+      "density_kg_m3": 7800.0,
+      "color": [
+        0.75,
+        0.55,
+        0.2
+      ]
+    },
+    {
+      "id": "frame",
+      "source": "body-003.step",
+      "fixed": true,
+      "density_kg_m3": 7200.0,
+      "color": [
+        0.35,
+        0.35,
+        0.38
+      ]
+    },
+    {
+      "id": "piston",
+      "source": "body-004.step",
+      "fixed": false,
+      "density_kg_m3": 2700.0,
+      "color": [
+        0.8,
+        0.25,
+        0.25
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "id": "crank_bearing",
+      "type": "revolute",
+      "body_a": "crankshaft",
+      "body_b": "frame",
+      "anchor": [
+        0.0,
+        90.0,
+        -24.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "region_a": {
+        "points": [
+          [
+            0.0,
+            90.0,
+            -30.0
+          ],
+          [
+            0.0,
+            90.0,
+            -18.0
+          ]
+        ],
+        "radius": 7.0
+      },
+      "region_b": {
+        "points": [
+          [
+            0.0,
+            90.0,
+            -30.0
+          ],
+          [
+            0.0,
+            90.0,
+            -18.0
+          ]
+        ],
+        "radius": 7.0
+      },
+      "support": {
+        "shaft": {
+          "body": "crankshaft",
+          "center": [
+            0.0,
+            90.0,
+            -24.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 6.0,
+          "length": 12.0
+        },
+        "bore": {
+          "body": "frame",
+          "center": [
+            0.0,
+            90.0,
+            -24.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 6.3,
+          "length": 12.0
+        },
+        "max_clearance": 0.4
+      },
+      "description": "Crankshaft main bearing in the left pillow block (the right block is a second radial support); axial float limited to 1 mm by the thrust collar and flywheel hub. This is the drive input: +coordinate = counter-clockwise seen from +Z."
+    },
+    {
+      "id": "crank_pin",
+      "type": "revolute",
+      "body_a": "connecting_rod",
+      "body_b": "crankshaft",
+      "anchor": [
+        20.0,
+        90.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "region_a": {
+        "points": [
+          [
+            20.0,
+            90.0,
+            -4.0
+          ],
+          [
+            20.0,
+            90.0,
+            4.0
+          ]
+        ],
+        "radius": 6.0
+      },
+      "region_b": {
+        "points": [
+          [
+            20.0,
+            90.0,
+            -4.0
+          ],
+          [
+            20.0,
+            90.0,
+            4.0
+          ]
+        ],
+        "radius": 6.0
+      },
+      "support": {
+        "shaft": {
+          "body": "crankshaft",
+          "center": [
+            20.0,
+            90.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 5.0,
+          "length": 8.0
+        },
+        "bore": {
+          "body": "connecting_rod",
+          "center": [
+            20.0,
+            90.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 5.3,
+          "length": 8.0
+        },
+        "max_clearance": 0.4
+      },
+      "description": "Big-end bearing on the crank pin; the rod is held axially between the two crank webs (0.5 mm each side)."
+    },
+    {
+      "id": "wrist_pin",
+      "type": "revolute",
+      "body_a": "piston",
+      "body_b": "connecting_rod",
+      "anchor": [
+        100.0,
+        90.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "region_a": {
+        "points": [
+          [
+            100.0,
+            90.0,
+            -4.0
+          ],
+          [
+            100.0,
+            90.0,
+            4.0
+          ]
+        ],
+        "radius": 5.0
+      },
+      "region_b": {
+        "points": [
+          [
+            100.0,
+            90.0,
+            -4.0
+          ],
+          [
+            100.0,
+            90.0,
+            4.0
+          ]
+        ],
+        "radius": 5.0
+      },
+      "support": {
+        "shaft": {
+          "body": "piston",
+          "center": [
+            100.0,
+            90.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 4.0,
+          "length": 8.0
+        },
+        "bore": {
+          "body": "connecting_rod",
+          "center": [
+            100.0,
+            90.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 4.3,
+          "length": 8.0
+        },
+        "max_clearance": 0.4
+      },
+      "description": "Small-end bearing on the wrist pin pressed into the piston; the small end is held axially between the two pin bosses (0.5 mm each side)."
+    },
+    {
+      "id": "piston_guide",
+      "type": "prismatic",
+      "body_a": "piston",
+      "body_b": "frame",
+      "anchor": [
+        100.0,
+        90.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "region_a": {
+        "points": [
+          [
+            88.0,
+            90.0,
+            0.0
+          ],
+          [
+            124.0,
+            90.0,
+            0.0
+          ]
+        ],
+        "radius": 16.0
+      },
+      "region_b": {
+        "points": [
+          [
+            44.0,
+            90.0,
+            0.0
+          ],
+          [
+            126.0,
+            90.0,
+            0.0
+          ]
+        ],
+        "radius": 16.0
+      },
+      "damping": 2.0,
+      "description": "Piston skirt guided in the cylinder bore over the finite bore length (44..126 mm). +coordinate = toward the head. Damping 2 N s/m represents dry PTFE ring drag (order 0.5 N at nominal speed) and is not the specified task resistance."
+    }
+  ],
+  "gravity_m_s2": [
+    0.0,
+    -9.81,
+    0.0
+  ],
+  "authoring_sources": [
+    "model.py",
+    "parts.json"
+  ],
+  "tests": [
+    {
+      "id": "unloaded_cycles",
+      "purpose": "BM17-F01 development check: continuous crank rotation drives repeated full strokes with the joints retained",
+      "duration_s": 4.0,
+      "step_s": 0.001,
+      "inputs": [
+        {
+          "joint": "crank_bearing",
+          "mode": "speed",
+          "value": 6.283185307179586,
+          "max_effort": 2.0,
+          "gain": 4.0,
+          "damping": 0.05
+        }
+      ],
+      "loads": [],
+      "assertions": [
+        {
+          "id": "two_full_cycles",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Piston completes at least two consecutive full reciprocations after the startup window",
+          "expression": "cycles(window(signal('piston.position.x_m'), 1.0, 4.0), 0.038, 0.002) >= 2"
+        },
+        {
+          "id": "travel_matches_crank",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Total piston travel equals the 40 mm crank stroke within 1 mm",
+          "expression": "abs(span(signal('piston.position.x_m')) - 0.04) <= 0.001"
+        },
+        {
+          "id": "wrist_pin_retained",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Small-end connection never releases",
+          "expression": "min(signal('wrist_pin.active')) >= 1"
+        },
+        {
+          "id": "crank_pin_retained",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Big-end connection never releases",
+          "expression": "min(signal('crank_pin.active')) >= 1"
+        },
+        {
+          "id": "guide_retained",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Piston stays inside the bore guide",
+          "expression": "min(signal('piston_guide.active')) >= 1"
+        },
+        {
+          "id": "no_lateral_drift",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Piston axis stays on the bore axis (y, z within 0.1 mm)",
+          "expression": "span(signal('piston.position.y_m')) + span(signal('piston.position.z_m')) <= 0.0002"
+        },
+        {
+          "id": "crank_turned_three_times",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "The speed-controlled crank actually completed about three revolutions",
+          "expression": "last(signal('crank_bearing.coordinate')) >= 15.707963267948966"
+        }
+      ]
+    },
+    {
+      "id": "loaded_cycles",
+      "purpose": "BM17-F04 development check: the same strokes against a constant 30 N piston resistance toward the crank (constant_force load mode)",
+      "duration_s": 4.0,
+      "step_s": 0.001,
+      "inputs": [
+        {
+          "joint": "crank_bearing",
+          "mode": "speed",
+          "value": 6.283185307179586,
+          "max_effort": 4.0,
+          "gain": 4.0,
+          "damping": 0.05
+        }
+      ],
+      "loads": [
+        {
+          "body": "piston",
+          "force_n": [
+            -30.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "assertions": [
+        {
+          "id": "two_full_cycles",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Piston completes at least two consecutive full reciprocations after the startup window",
+          "expression": "cycles(window(signal('piston.position.x_m'), 1.0, 4.0), 0.038, 0.002) >= 2"
+        },
+        {
+          "id": "travel_matches_crank",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Total piston travel equals the 40 mm crank stroke within 1 mm",
+          "expression": "abs(span(signal('piston.position.x_m')) - 0.04) <= 0.001"
+        },
+        {
+          "id": "wrist_pin_retained",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Small-end connection never releases",
+          "expression": "min(signal('wrist_pin.active')) >= 1"
+        },
+        {
+          "id": "crank_pin_retained",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Big-end connection never releases",
+          "expression": "min(signal('crank_pin.active')) >= 1"
+        },
+        {
+          "id": "guide_retained",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Piston stays inside the bore guide",
+          "expression": "min(signal('piston_guide.active')) >= 1"
+        },
+        {
+          "id": "no_lateral_drift",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Piston axis stays on the bore axis (y, z within 0.1 mm)",
+          "expression": "span(signal('piston.position.y_m')) + span(signal('piston.position.z_m')) <= 0.0002"
+        },
+        {
+          "id": "crank_turned_three_times",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "The speed-controlled crank actually completed about three revolutions",
+          "expression": "last(signal('crank_bearing.coordinate')) >= 15.707963267948966"
+        },
+        {
+          "id": "drive_effort_bounded",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Crank torque stays within the 4 N m loaded limit",
+          "expression": "max(abs(signal('input.crank_bearing.effort'))) <= 4.0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "duration_s": 0.01,
+  "step_s": 0.001,
+  "preparation_end_s": 0.01,
+  "operations": [
+    {
+      "actuator": "crank",
+      "start_s": 0,
+      "end_s": 0.01,
+      "mode": "speed",
+      "value": 6.283185307179586,
+      "max_effort": 4,
+      "gain": 4,
+      "damping": 0.05,
+      "min_effort": null,
+      "stop_at": null,
+      "stop_direction": 1,
+      "bias_effort": 0.0
+    },
+    {
+      "actuator": "resistance",
+      "start_s": 0,
+      "end_s": 0.01,
+      "mode": "effort",
+      "value": -30,
+      "max_effort": 30,
+      "gain": 0.0,
+      "damping": 0.0,
+      "min_effort": null,
+      "stop_at": null,
+      "stop_direction": 1,
+      "bias_effort": 0.0
+    }
+  ],
+  "scope": "Native whole-source loading/startup only; not functional PASS or Harness certification; source tests not executed by this benchmark loader",
+  "initial_state": "Original assembled geometry, declared fixed groups, source internal preload and gravity; t=0",
+  "functional_verdict": null,
+  "input_columns": {
+    "input.<port>": "requested generalized effort after operation limit",
+    "input_actual.<port>": "generalized effort actually applied by port after source hand-force mapping limit"
+  },
+  "status": "completed",
+  "error": null,
+  "actual_time_s": 0.01,
+  "steps": 10,
+  "wall_s": 0.17445733398199081,
+  "initial": {
+    "slider.position_m": 0.1078485651695577,
+    "slider.speed_m_s": 0.0,
+    "mechanism.separation_m": 3.469446951953614e-18,
+    "slider.nonturning_stall_s": 0.0,
+    "resistance.force_n": 0.0,
+    "resistance.power_w": 0.0,
+    "crank.angle_rad": 0.0,
+    "crank_bearing.active": 1.0,
+    "crank_pin.active": 1.0,
+    "wrist_pin.active": 1.0,
+    "piston_guide.active": 1.0
+  },
+  "final": {
+    "slider.position_m": 0.10782824541396734,
+    "slider.speed_m_s": -0.005840587132979993,
+    "mechanism.separation_m": 4.103664585544394e-07,
+    "slider.nonturning_stall_s": 0.0,
+    "resistance.force_n": -30.0,
+    "resistance.power_w": 0.17521761398939978,
+    "crank.angle_rad": 0.04079666087775102,
+    "crank_bearing.active": 1.0,
+    "crank_pin.active": 1.0,
+    "wrist_pin.active": 1.0,
+    "piston_guide.active": 1.0
+  },
+  "release_state": {
+    "slider.position_m": 0.10782824541396734,
+    "slider.speed_m_s": -0.005840587132979993,
+    "mechanism.separation_m": 4.103664585544394e-07,
+    "slider.nonturning_stall_s": 0.0,
+    "resistance.force_n": -30.0,
+    "resistance.power_w": 0.17521761398939978,
+    "crank.angle_rad": 0.04079666087775102,
+    "crank_bearing.active": 1.0,
+    "crank_pin.active": 1.0,
+    "wrist_pin.active": 1.0,
+    "piston_guide.active": 1.0
+  },
+  "delta_after_release": {
+    "slider.position_m": 0.0,
+    "slider.speed_m_s": 0.0,
+    "mechanism.separation_m": 0.0,
+    "slider.nonturning_stall_s": 0.0,
+    "resistance.force_n": 0.0,
+    "resistance.power_w": 0.0,
+    "crank.angle_rad": 0.0,
+    "crank_bearing.active": 0.0,
+    "crank_pin.active": 0.0,
+    "wrist_pin.active": 0.0,
+    "piston_guide.active": 0.0
+  },
+  "events": [],
+  "observation_events": []
+}

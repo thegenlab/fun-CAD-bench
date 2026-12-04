@@ -1,0 +1,1457 @@
+{
+  "family_id": "BM22",
+  "source_task_ids": [
+    "BM22-F01",
+    "BM22-F04"
+  ],
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM22/source.json",
+  "parameters": [
+    {
+      "name": "loaded_drive_torque_nm",
+      "description": "Upper limit of the crank torque under the source loaded condition",
+      "unit": "N m",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "load_mode",
+      "description": "Original load constitutive law: constant negative-X force or bidirectional dynamic resistance",
+      "unit": "enum",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": [
+        "constant_force",
+        "dynamic_resistance"
+      ],
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "nominal_stroke_m",
+      "description": "Nominal full travel determined by the source crank radius and connecting rod geometry",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "endpoint_neighborhood_m",
+      "description": "Neighborhood width excluded for reversal at both ends of the source nominal travel",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "stall_speed_m_s",
+      "description": "Small fraction of the nominal average travel speed; frozen in advance",
+      "unit": "m/s",
+      "minimum": 1e-09,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "startup_s",
+      "description": "Startup segment frozen according to the normal-input acceleration characteristics",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "cycle_s",
+      "description": "One round-trip period; determined by the normal crank speed",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "stroke_m",
+      "description": "Minimum one-way distance for each full round trip",
+      "unit": "m",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "return_tol_m",
+      "description": "Return-to-start tolerance per period",
+      "unit": "m",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "drive_torque_nm",
+      "description": "Upper limit of the normal crank input torque",
+      "unit": "N m",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "speed_gain",
+      "description": "Crank speed control gain",
+      "unit": "N m s/rad",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "damping",
+      "description": "Crank input damping",
+      "unit": "N m s/rad",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "resistance_n",
+      "description": "Specified load resistance magnitude",
+      "unit": "N",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "retention_limit_m",
+      "description": "Allowed separation distance between the guide and the connecting rod",
+      "unit": "m",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "stall_limit_s",
+      "description": "Longest stall time allowed in the non-reversing region",
+      "unit": "s",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "crank": {
+      "definition": "Only the driving source crank",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Only the driving source crank"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "unloaded",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded",
+              "action_index": 0,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "drive_torque_nm",
+            "loaded_drive_torque_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "unloaded",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded",
+              "action_index": 0,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "drive_torque_nm",
+            "loaded_drive_torque_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "resistance": {
+      "definition": "Constant-magnitude dynamic resistance end on the real slider, positive coordinate consistent with slider.position_m; the common resistance mode opposes the measured velocity and is zero when the velocity is zero, with no static friction simulated",
+      "preserved_source_definition": {
+        "unit": "m / N",
+        "definition": "Constant-magnitude dynamic resistance end on the real slider, positive coordinate consistent with slider.position_m; the common resistance mode opposes the measured velocity and is zero when the velocity is zero, with no static friction simulated"
+      },
+      "preserved_unit_definition": "m / N",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "loaded",
+              "action_index": 1,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "resistance_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "loaded",
+              "action_index": 1,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "resistance_n"
+          ],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "slider.position_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual travel coordinate of the slider relative to the source guide",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "Actual travel coordinate of the slider relative to the source guide"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "unloaded",
+            "check": "three_cycles",
+            "description": "Measure three full round trips, with both legs reaching the travel"
+          },
+          {
+            "trial": "loaded",
+            "check": "three_cycles",
+            "description": "Measure three full round trips, with both legs reaching the travel"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "unloaded",
+            "check": "three_cycles",
+            "description": "Measure three full round trips, with both legs reaching the travel"
+          },
+          {
+            "trial": "loaded",
+            "check": "three_cycles",
+            "description": "Measure three full round trips, with both legs reaching the travel"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "mechanism.separation_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Maximum actual separation distance of the guide-rod connection",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "Maximum actual separation distance of the guide-rod connection"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "unloaded",
+            "check": "retained",
+            "description": "The guide and the connecting rod do not come apart"
+          },
+          {
+            "trial": "loaded",
+            "check": "retained",
+            "description": "The guide and the connecting rod do not come apart"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "unloaded",
+            "check": "retained",
+            "description": "The guide and the connecting rod do not come apart"
+          },
+          {
+            "trial": "loaded",
+            "check": "retained",
+            "description": "The guide and the connecting rod do not come apart"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "slider.nonturning_stall_s": {
+      "unit": "s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Compute the continuous stall duration in the non-reversing region from the actual trajectory, based on the frozen velocity threshold and the endpoint neighborhood; a pass boolean must not be used",
+      "preserved_source_definition": {
+        "unit": "s",
+        "definition": "Compute the continuous stall duration in the non-reversing region from the actual trajectory, based on the frozen velocity threshold and the endpoint neighborhood; a pass boolean must not be used"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "unloaded",
+            "check": "no_stall",
+            "description": "No sustained stall after excluding the normal zero velocity at reversal"
+          },
+          {
+            "trial": "loaded",
+            "check": "no_stall",
+            "description": "No sustained stall after excluding the normal zero velocity at reversal"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "unloaded",
+            "check": "no_stall",
+            "description": "No sustained stall after excluding the normal zero velocity at reversal"
+          },
+          {
+            "trial": "loaded",
+            "check": "no_stall",
+            "description": "No sustained stall after excluding the normal zero velocity at reversal"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "resistance.force_n": {
+      "unit": "N",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Resistance actually applied to the slider",
+      "preserved_source_definition": {
+        "unit": "N",
+        "definition": "Resistance actually applied to the slider"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded",
+            "check": "load_present",
+            "description": "Reaches the source-specified load magnitude; the constant negative X force can assist on the return stroke"
+          }
+        ],
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded",
+            "check": "load_present",
+            "description": "Reaches the source-specified load magnitude; the constant negative X force can assist on the return stroke"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "resistance.power_w": {
+      "unit": "W",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Product of the actual resistance and the actual slider velocity",
+      "preserved_source_definition": {
+        "unit": "W",
+        "definition": "Product of the actual resistance and the actual slider velocity"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}": [],
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "loaded",
+            "check": "dissipative_load",
+            "description": "The bidirectional dynamic resistance only dissipates energy; the return-stroke assist of the constant negative X force is not bound by this assertion"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 2,
+    "choice_parameters": [
+      "load_mode"
+    ],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "previous_revisions": [
+    {
+      "reason": "After saving the actual old source code, correct the operation and measurement semantics found by self-check",
+      "source_text": "# This template fixes the operation and criteria; the binding only selects native inputs/signals and fills in the frozen protocol.\n# Does not construct the mechanism or advance time; all results must come from real motion recorded by the common runner.\nfrom math import pi\nfrom benchmark_templates.runtime import Parameter, Action, Check, Trial, Template, run_cli\n\nPARAMETERS = (\n    Parameter('cycle_s', 'One round-trip period; determined by the normal crank speed', 's', minimum=0.001),\n    Parameter('stroke_m', 'Minimum one-way distance for each full round trip', 'm', minimum=1e-06),\n    Parameter('return_tol_m', 'Return-to-start tolerance per period', 'm', minimum=0.0),\n    Parameter('drive_torque_nm', 'Upper limit of the normal crank input torque', 'N m', minimum=0.001),\n    Parameter('speed_gain', 'Crank speed control gain', 'N m s/rad', minimum=0.001),\n    Parameter('damping', 'Crank input damping', 'N m s/rad', minimum=0.0),\n    Parameter('resistance_n', 'Specified load resistance magnitude', 'N', minimum=0.001),\n    Parameter('retention_limit_m', 'Allowed separation distance between the guide and the connecting rod', 'm', minimum=0.0),\n    Parameter('stall_limit_s', 'Longest stall time allowed in the non-reversing region', 's', minimum=0.0),\n)\n\ndef build(p):\n    t = p['cycle_s']\n    tasks = ('BM22-F01', 'BM22-F04')\n    trials = []\n    # One complete three-period trajectory each for unloaded and specified resistance; the load end only consumes energy.\n    for loaded in (False, True):\n        ids = (tasks[1],) if loaded else (tasks[0],)\n        actions = [Action('crank', 0, 3*t, 'speed', 2*pi/t, p['drive_torque_nm'], gain=p['speed_gain'], damping=p['damping'])]\n        if loaded:\n            actions.append(Action('resistance', 0, 3*t, 'resistance', p['resistance_n'], p['resistance_n']))\n        checks = [Check('three_cycles', ids, f\"cycles(signal('slider.position_m'), {p['stroke_m']}, {p['return_tol_m']}) >= 3\", 'Measure three full round trips, with both legs reaching the travel'),\n                  Check('retained', ids, f\"max(signal('mechanism.separation_m')) <= {p['retention_limit_m']}\", 'The guide and the connecting rod do not come apart'),\n                  Check('no_stall', ids, f\"max(signal('slider.nonturning_stall_s')) <= {p['stall_limit_s']}\", 'No sustained stall after excluding the normal zero velocity at reversal')]\n        for i in range(3):\n            checks.append(Check(f'cycle_{i}_return', ids, f\"abs(last(window(signal('slider.position_m'), {i*t}, {(i+1)*t}))-first(window(signal('slider.position_m'), {i*t}, {(i+1)*t}))) <= {p['return_tol_m']}\", 'Returns to the start point of the current period in every period'))\n        if loaded:\n            checks.append(Check('load_present', ids, f\"max(abs(signal('resistance.force_n'))) >= {p['resistance_n']}\", 'Reaches the specified constant resistance magnitude; no force is applied at instantaneous zero velocity'))\n            checks.append(Check('dissipative_load', ids, \"max(signal('resistance.power_w')) <= 0\", 'The load only dissipates energy and does not actively help the output'))\n        trials.append(Trial('loaded' if loaded else 'unloaded', 3*t, tuple(actions), tuple(checks), 'Original source runs continuous reciprocation, not pumping performance'))\n    return Template('BM22', tasks, ('slider.position_m','mechanism.separation_m','slider.nonturning_stall_s','resistance.force_n','resistance.power_w'), tuple(trials), description='Push rod three-period motion and travel under the specified resistance')\n\n\nif __name__ == \"__main__\":\n    run_cli(build, PARAMETERS)\n"
+    }
+  ],
+  "source_alignment": "Add an explicit load constitutive law: the source constant -5N opposes on the +X stroke and assists on the return; keep the real load and do not substitute bidirectional dissipation. Round-trip closure is judged by the actual extremum cycles, not by forcing the return phase from the commanded period.",
+  "stall_rule": "The original source does not specify a stall channel: the endpoint neighborhood width is taken as 5% of the source nominal travel; the low-speed threshold is taken as 5% of stroke_m/cycle_s; the duration upper limit is taken as 15% of cycle_s. These are three explicit protocol values, the startup segment is not accumulated; all are diagnostic rules pending review, not filled with zero or claimed as the original standard.",
+  "native_source_bindings": {
+    "BM22_light_r03": {
+      "source": "F:\\works\\cad-harness\\.runtime_runs\\light_four_20260912\\cases\\light_crank_slider\\workspace\\.runtime_runs\\projects\\light_crank_slider\\runs\\r03\\design\\scene.json",
+      "protocol": {
+        "loaded_drive_torque_nm": 0.35,
+        "load_mode": "constant_force",
+        "nominal_stroke_m": 0.036,
+        "endpoint_neighborhood_m": 0.0018,
+        "stall_speed_m_s": 0.00075,
+        "startup_s": 0.5,
+        "cycle_s": 1.3333333333333333,
+        "stroke_m": 0.02,
+        "return_tol_m": 0.001,
+        "drive_torque_nm": 0.35,
+        "speed_gain": 1.0,
+        "damping": 0.0,
+        "resistance_n": 5.0,
+        "retention_limit_m": 0.0005,
+        "stall_limit_s": 0.19999999999999998
+      },
+      "build_check": "passed actual runtime types",
+      "physics": "pending"
+    },
+    "BM22_grok_r01": {
+      "source": "F:\\works\\cad-harness\\.runtime_runs\\light_dashboard_grok_20260913\\downloads\\light_crank_slider\\scene.json",
+      "protocol": {
+        "loaded_drive_torque_nm": 8.0,
+        "load_mode": "constant_force",
+        "nominal_stroke_m": 0.044,
+        "endpoint_neighborhood_m": 0.0022,
+        "stall_speed_m_s": 0.0034000000000000002,
+        "startup_s": 0.5,
+        "cycle_s": 0.5,
+        "stroke_m": 0.034,
+        "return_tol_m": 0.006,
+        "drive_torque_nm": 4.0,
+        "speed_gain": 1.0,
+        "damping": 0.0,
+        "resistance_n": 10.0,
+        "retention_limit_m": 0.0005,
+        "stall_limit_s": 0.075
+      },
+      "build_check": "passed actual runtime types",
+      "physics": "pending"
+    }
+  },
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM22.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "coverage",
+        "execution_status",
+        "known_missing",
+        "status",
+        "validation"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM22",
+    "machine": "BM22 Slider-crank push rod",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM22-F01: With no load, turn the crank continuously so that the push rod goes back and forth for three periods. Check whether the forward and backward distances are sufficient, whether each period returns to the start, and whether it stalls in the middle.\nBM22-F04: Apply the specified load, repeat the round trips above, and check that it still covers the required distance.",
+    "observations_text": "Turn the crank; record the slider position, the number of round trips, the travel of each stroke and the applied load.",
+    "source_task_ids": [
+      "BM22-F01",
+      "BM22-F04"
+    ],
+    "user_overrides": []
+  },
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM22-F01": [
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "trial": "unloaded",
+        "check": "three_cycles",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "trial": "unloaded",
+        "check": "retained",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "trial": "unloaded",
+        "check": "no_stall",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}",
+        "trial": "unloaded",
+        "check": "three_cycles",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}",
+        "trial": "unloaded",
+        "check": "retained",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}",
+        "trial": "unloaded",
+        "check": "no_stall",
+        "evidence": "physics"
+      }
+    ],
+    "BM22-F04": [
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "trial": "loaded",
+        "check": "three_cycles",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "trial": "loaded",
+        "check": "retained",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "trial": "loaded",
+        "check": "no_stall",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}",
+        "trial": "loaded",
+        "check": "load_present",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}",
+        "trial": "loaded",
+        "check": "three_cycles",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}",
+        "trial": "loaded",
+        "check": "retained",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}",
+        "trial": "loaded",
+        "check": "no_stall",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}",
+        "trial": "loaded",
+        "check": "load_present",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}",
+        "trial": "loaded",
+        "check": "dissipative_load",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}": {
+      "BM22-F01": [
+        {
+          "trial": "unloaded",
+          "check": "three_cycles",
+          "evidence": "physics"
+        },
+        {
+          "trial": "unloaded",
+          "check": "retained",
+          "evidence": "physics"
+        },
+        {
+          "trial": "unloaded",
+          "check": "no_stall",
+          "evidence": "physics"
+        }
+      ],
+      "BM22-F04": [
+        {
+          "trial": "loaded",
+          "check": "three_cycles",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded",
+          "check": "retained",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded",
+          "check": "no_stall",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded",
+          "check": "load_present",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}": {
+      "BM22-F01": [
+        {
+          "trial": "unloaded",
+          "check": "three_cycles",
+          "evidence": "physics"
+        },
+        {
+          "trial": "unloaded",
+          "check": "retained",
+          "evidence": "physics"
+        },
+        {
+          "trial": "unloaded",
+          "check": "no_stall",
+          "evidence": "physics"
+        }
+      ],
+      "BM22-F04": [
+        {
+          "trial": "loaded",
+          "check": "three_cycles",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded",
+          "check": "retained",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded",
+          "check": "no_stall",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded",
+          "check": "load_present",
+          "evidence": "physics"
+        },
+        {
+          "trial": "loaded",
+          "check": "dissipative_load",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "default",
+      "choices": {
+        "load_mode": "constant_force"
+      },
+      "candidate_choices": {
+        "load_mode": "constant_force"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM22_grok_r01.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_source_derived_not_original_certification"
+      },
+      "protocol_values_used": {
+        "endpoint_neighborhood_m": 0.0022,
+        "nominal_stroke_m": 0.044,
+        "stall_speed_m_s": 0.0034000000000000002,
+        "cycle_s": 0.5,
+        "startup_s": 0.5,
+        "drive_torque_nm": 4.0,
+        "speed_gain": 1.0,
+        "damping": 0.0,
+        "stroke_m": 0.034,
+        "return_tol_m": 0.006,
+        "retention_limit_m": 0.0005,
+        "stall_limit_s": 0.075,
+        "loaded_drive_torque_nm": 8.0,
+        "load_mode": "constant_force",
+        "resistance_n": 10.0
+      },
+      "source_task_ids": [
+        "BM22-F01",
+        "BM22-F04"
+      ],
+      "required_signals": [
+        "slider.position_m",
+        "mechanism.separation_m",
+        "slider.nonturning_stall_s",
+        "resistance.force_n",
+        "resistance.power_w"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "unloaded",
+          "description": "Original source runs continuous reciprocation, not pumping performance",
+          "duration_s": 2.5,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "crank",
+              "start_s": 0,
+              "end_s": 2.5,
+              "mode": "speed",
+              "value": 12.566370614359172,
+              "max_effort": 4.0,
+              "gain": 1.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "three_cycles",
+              "task_ids": [
+                "BM22-F01"
+              ],
+              "expression": "cycles(window(signal('slider.position_m'), 0.5, 2.5), 0.034, 0.006) >= 3",
+              "description": "Measure three full round trips, with both legs reaching the travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "retained",
+              "task_ids": [
+                "BM22-F01"
+              ],
+              "expression": "max(signal('mechanism.separation_m')) <= 0.0005",
+              "description": "The guide and the connecting rod do not come apart",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_stall",
+              "task_ids": [
+                "BM22-F01"
+              ],
+              "expression": "max(signal('slider.nonturning_stall_s')) <= 0.075",
+              "description": "No sustained stall after excluding the normal zero velocity at reversal",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "loaded",
+          "description": "Original source runs continuous reciprocation, not pumping performance",
+          "duration_s": 2.5,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "crank",
+              "start_s": 0,
+              "end_s": 2.5,
+              "mode": "speed",
+              "value": 12.566370614359172,
+              "max_effort": 8.0,
+              "gain": 1.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "resistance",
+              "start_s": 0,
+              "end_s": 2.5,
+              "mode": "effort",
+              "value": -10.0,
+              "max_effort": 10.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "three_cycles",
+              "task_ids": [
+                "BM22-F04"
+              ],
+              "expression": "cycles(window(signal('slider.position_m'), 0.5, 2.5), 0.034, 0.006) >= 3",
+              "description": "Measure three full round trips, with both legs reaching the travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "retained",
+              "task_ids": [
+                "BM22-F04"
+              ],
+              "expression": "max(signal('mechanism.separation_m')) <= 0.0005",
+              "description": "The guide and the connecting rod do not come apart",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_stall",
+              "task_ids": [
+                "BM22-F04"
+              ],
+              "expression": "max(signal('slider.nonturning_stall_s')) <= 0.075",
+              "description": "No sustained stall after excluding the normal zero velocity at reversal",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_present",
+              "task_ids": [
+                "BM22-F04"
+              ],
+              "expression": "max(abs(signal('resistance.force_n'))) >= 10.0",
+              "description": "Reaches the source-specified load magnitude; the constant negative X force can assist on the return stroke",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "crank": {
+          "operations": [
+            {
+              "trial": "unloaded",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded",
+              "action_index": 0,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "drive_torque_nm",
+            "loaded_drive_torque_nm"
+          ]
+        },
+        "resistance": {
+          "operations": [
+            {
+              "trial": "loaded",
+              "action_index": 1,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "resistance_n"
+          ]
+        }
+      },
+      "signal_uses": {
+        "slider.position_m": [
+          {
+            "trial": "unloaded",
+            "check": "three_cycles",
+            "description": "Measure three full round trips, with both legs reaching the travel"
+          },
+          {
+            "trial": "loaded",
+            "check": "three_cycles",
+            "description": "Measure three full round trips, with both legs reaching the travel"
+          }
+        ],
+        "mechanism.separation_m": [
+          {
+            "trial": "unloaded",
+            "check": "retained",
+            "description": "The guide and the connecting rod do not come apart"
+          },
+          {
+            "trial": "loaded",
+            "check": "retained",
+            "description": "The guide and the connecting rod do not come apart"
+          }
+        ],
+        "slider.nonturning_stall_s": [
+          {
+            "trial": "unloaded",
+            "check": "no_stall",
+            "description": "No sustained stall after excluding the normal zero velocity at reversal"
+          },
+          {
+            "trial": "loaded",
+            "check": "no_stall",
+            "description": "No sustained stall after excluding the normal zero velocity at reversal"
+          }
+        ],
+        "resistance.force_n": [
+          {
+            "trial": "loaded",
+            "check": "load_present",
+            "description": "Reaches the source-specified load magnitude; the constant negative X force can assist on the return stroke"
+          }
+        ],
+        "resistance.power_w": []
+      },
+      "coverage": {
+        "BM22-F01": [
+          {
+            "trial": "unloaded",
+            "check": "three_cycles",
+            "evidence": "physics"
+          },
+          {
+            "trial": "unloaded",
+            "check": "retained",
+            "evidence": "physics"
+          },
+          {
+            "trial": "unloaded",
+            "check": "no_stall",
+            "evidence": "physics"
+          }
+        ],
+        "BM22-F04": [
+          {
+            "trial": "loaded",
+            "check": "three_cycles",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded",
+            "check": "retained",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded",
+            "check": "no_stall",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded",
+            "check": "load_present",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 7,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {\"load_mode\": \"constant_force\"}, \"template_variant\": \"default\"}"
+    },
+    {
+      "template_variant": "default",
+      "choices": {
+        "load_mode": "dynamic_resistance"
+      },
+      "candidate_choices": {
+        "load_mode": "dynamic_resistance"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM22_grok_r01.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_source_derived_not_original_certification"
+      },
+      "protocol_values_used": {
+        "endpoint_neighborhood_m": 0.0022,
+        "nominal_stroke_m": 0.044,
+        "stall_speed_m_s": 0.0034000000000000002,
+        "cycle_s": 0.5,
+        "startup_s": 0.5,
+        "drive_torque_nm": 4.0,
+        "speed_gain": 1.0,
+        "damping": 0.0,
+        "stroke_m": 0.034,
+        "return_tol_m": 0.006,
+        "retention_limit_m": 0.0005,
+        "stall_limit_s": 0.075,
+        "loaded_drive_torque_nm": 8.0,
+        "load_mode": "dynamic_resistance",
+        "resistance_n": 10.0
+      },
+      "source_task_ids": [
+        "BM22-F01",
+        "BM22-F04"
+      ],
+      "required_signals": [
+        "slider.position_m",
+        "mechanism.separation_m",
+        "slider.nonturning_stall_s",
+        "resistance.force_n",
+        "resistance.power_w"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "unloaded",
+          "description": "Original source runs continuous reciprocation, not pumping performance",
+          "duration_s": 2.5,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "crank",
+              "start_s": 0,
+              "end_s": 2.5,
+              "mode": "speed",
+              "value": 12.566370614359172,
+              "max_effort": 4.0,
+              "gain": 1.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "three_cycles",
+              "task_ids": [
+                "BM22-F01"
+              ],
+              "expression": "cycles(window(signal('slider.position_m'), 0.5, 2.5), 0.034, 0.006) >= 3",
+              "description": "Measure three full round trips, with both legs reaching the travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "retained",
+              "task_ids": [
+                "BM22-F01"
+              ],
+              "expression": "max(signal('mechanism.separation_m')) <= 0.0005",
+              "description": "The guide and the connecting rod do not come apart",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_stall",
+              "task_ids": [
+                "BM22-F01"
+              ],
+              "expression": "max(signal('slider.nonturning_stall_s')) <= 0.075",
+              "description": "No sustained stall after excluding the normal zero velocity at reversal",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "loaded",
+          "description": "Original source runs continuous reciprocation, not pumping performance",
+          "duration_s": 2.5,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "crank",
+              "start_s": 0,
+              "end_s": 2.5,
+              "mode": "speed",
+              "value": 12.566370614359172,
+              "max_effort": 8.0,
+              "gain": 1.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "resistance",
+              "start_s": 0,
+              "end_s": 2.5,
+              "mode": "resistance",
+              "value": 10.0,
+              "max_effort": 10.0,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "three_cycles",
+              "task_ids": [
+                "BM22-F04"
+              ],
+              "expression": "cycles(window(signal('slider.position_m'), 0.5, 2.5), 0.034, 0.006) >= 3",
+              "description": "Measure three full round trips, with both legs reaching the travel",
+              "evidence": "physics"
+            },
+            {
+              "id": "retained",
+              "task_ids": [
+                "BM22-F04"
+              ],
+              "expression": "max(signal('mechanism.separation_m')) <= 0.0005",
+              "description": "The guide and the connecting rod do not come apart",
+              "evidence": "physics"
+            },
+            {
+              "id": "no_stall",
+              "task_ids": [
+                "BM22-F04"
+              ],
+              "expression": "max(signal('slider.nonturning_stall_s')) <= 0.075",
+              "description": "No sustained stall after excluding the normal zero velocity at reversal",
+              "evidence": "physics"
+            },
+            {
+              "id": "load_present",
+              "task_ids": [
+                "BM22-F04"
+              ],
+              "expression": "max(abs(signal('resistance.force_n'))) >= 10.0",
+              "description": "Reaches the source-specified load magnitude; the constant negative X force can assist on the return stroke",
+              "evidence": "physics"
+            },
+            {
+              "id": "dissipative_load",
+              "task_ids": [
+                "BM22-F04"
+              ],
+              "expression": "max(signal('resistance.power_w')) <= 0",
+              "description": "The bidirectional dynamic resistance only dissipates energy; the return-stroke assist of the constant negative X force is not bound by this assertion",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "crank": {
+          "operations": [
+            {
+              "trial": "unloaded",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "loaded",
+              "action_index": 0,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "drive_torque_nm",
+            "loaded_drive_torque_nm"
+          ]
+        },
+        "resistance": {
+          "operations": [
+            {
+              "trial": "loaded",
+              "action_index": 1,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N"
+          ],
+          "parameter_refs": [
+            "resistance_n"
+          ]
+        }
+      },
+      "signal_uses": {
+        "slider.position_m": [
+          {
+            "trial": "unloaded",
+            "check": "three_cycles",
+            "description": "Measure three full round trips, with both legs reaching the travel"
+          },
+          {
+            "trial": "loaded",
+            "check": "three_cycles",
+            "description": "Measure three full round trips, with both legs reaching the travel"
+          }
+        ],
+        "mechanism.separation_m": [
+          {
+            "trial": "unloaded",
+            "check": "retained",
+            "description": "The guide and the connecting rod do not come apart"
+          },
+          {
+            "trial": "loaded",
+            "check": "retained",
+            "description": "The guide and the connecting rod do not come apart"
+          }
+        ],
+        "slider.nonturning_stall_s": [
+          {
+            "trial": "unloaded",
+            "check": "no_stall",
+            "description": "No sustained stall after excluding the normal zero velocity at reversal"
+          },
+          {
+            "trial": "loaded",
+            "check": "no_stall",
+            "description": "No sustained stall after excluding the normal zero velocity at reversal"
+          }
+        ],
+        "resistance.force_n": [
+          {
+            "trial": "loaded",
+            "check": "load_present",
+            "description": "Reaches the source-specified load magnitude; the constant negative X force can assist on the return stroke"
+          }
+        ],
+        "resistance.power_w": [
+          {
+            "trial": "loaded",
+            "check": "dissipative_load",
+            "description": "The bidirectional dynamic resistance only dissipates energy; the return-stroke assist of the constant negative X force is not bound by this assertion"
+          }
+        ]
+      },
+      "coverage": {
+        "BM22-F01": [
+          {
+            "trial": "unloaded",
+            "check": "three_cycles",
+            "evidence": "physics"
+          },
+          {
+            "trial": "unloaded",
+            "check": "retained",
+            "evidence": "physics"
+          },
+          {
+            "trial": "unloaded",
+            "check": "no_stall",
+            "evidence": "physics"
+          }
+        ],
+        "BM22-F04": [
+          {
+            "trial": "loaded",
+            "check": "three_cycles",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded",
+            "check": "retained",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded",
+            "check": "no_stall",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded",
+            "check": "load_present",
+            "evidence": "physics"
+          },
+          {
+            "trial": "loaded",
+            "check": "dissipative_load",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 8,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": false,
+      "variant_key": "{\"choices\": {\"load_mode\": \"dynamic_resistance\"}, \"template_variant\": \"default\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 15,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416931.7219365,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM22.meta.json"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "family_id": "BM07",
+  "machine": "BM07 Bicycle",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM07-F01: Pedal, and check whether the rear wheel is driven and whether the wheels roll normally on the ground; also check the speed ratio, body stability, and whether the chain and wheels come off.\nBM07-F03: Turn the handlebar, and check whether the front wheel steers as required.\nBM07-F04: Operate the bicycle bell, and check whether it rings normally.\nBM07-F05(cargo task): Place the specified weight at the cargo position of the bicycle, then pedal forward and steer; check whether it can ride normally under load, whether the cargo position holds up, and whether the wheels and frame separate or become noticeably unstable.",
+  "observations_text": "Operate the pedals, handlebar and bell; record wheel rotation, front wheel steering, body position and tilt, wheel ground contact, and check the bell sound. The cargo task additionally records the load size, placement position and body tilt; two-wheel or three-wheel is a structural variant, select one first, and it does not count as a separate class of machine.",
+  "source_task_ids": [
+    "BM07-F01",
+    "BM07-F03",
+    "BM07-F04",
+    "BM07-F05"
+  ],
+  "user_overrides": []
+}

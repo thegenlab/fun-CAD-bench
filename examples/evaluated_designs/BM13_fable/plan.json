@@ -1,0 +1,408 @@
+{
+  "family_id": "BM13",
+  "variant": "default",
+  "source_task_ids": [
+    "BM13-F01",
+    "BM13-F04"
+  ],
+  "protocol": {
+    "phase_s": 0.35,
+    "repeats": 3,
+    "handle_speed_rad_s": 6.0,
+    "handle_torque_nm": 1.2,
+    "gain": 0.1,
+    "min_advance_rad": 0.25,
+    "max_backslide_rad": 0.05,
+    "resistance_nm": 0.08
+  },
+  "required_signals": [
+    "bit.angle_rad",
+    "handle.angle_rad"
+  ],
+  "trials": [
+    {
+      "id": "normal_ratchet",
+      "duration_s": 2.1,
+      "actions": [
+        {
+          "port": "handle",
+          "start_s": 0.0,
+          "end_s": 0.35,
+          "mode": "speed",
+          "value": 6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 0.35,
+          "end_s": 0.7,
+          "mode": "speed",
+          "value": -6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 0.7,
+          "end_s": 1.05,
+          "mode": "speed",
+          "value": 6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 1.05,
+          "end_s": 1.4,
+          "mode": "speed",
+          "value": -6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 1.4,
+          "end_s": 1.75,
+          "mode": "speed",
+          "value": 6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 1.75,
+          "end_s": 2.1,
+          "mode": "speed",
+          "value": -6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        }
+      ],
+      "checks": [
+        {
+          "id": "advance_0",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - first(window(signal('bit.angle_rad'), 0.0, 0.0)) >= 0.25",
+          "description": "The bit actually advances in every forward turn",
+          "evidence": "physics"
+        },
+        {
+          "id": "no_return_drive_0",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - min(window(signal('bit.angle_rad'), 0.35, 0.7)) <= 0.05",
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "evidence": "physics"
+        },
+        {
+          "id": "handle_reversed_0",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "expression": "first(window(signal('handle.angle_rad'), 0.35, 0.35)) - first(window(signal('handle.angle_rad'), 0.7, 0.7)) > 0",
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "evidence": "physics"
+        },
+        {
+          "id": "advance_1",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - first(window(signal('bit.angle_rad'), 0.7, 0.7)) >= 0.25",
+          "description": "The bit actually advances in every forward turn",
+          "evidence": "physics"
+        },
+        {
+          "id": "no_return_drive_1",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - min(window(signal('bit.angle_rad'), 1.05, 1.4)) <= 0.05",
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "evidence": "physics"
+        },
+        {
+          "id": "handle_reversed_1",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "expression": "first(window(signal('handle.angle_rad'), 1.05, 1.05)) - first(window(signal('handle.angle_rad'), 1.4, 1.4)) > 0",
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "evidence": "physics"
+        },
+        {
+          "id": "advance_2",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - first(window(signal('bit.angle_rad'), 1.4, 1.4)) >= 0.25",
+          "description": "The bit actually advances in every forward turn",
+          "evidence": "physics"
+        },
+        {
+          "id": "no_return_drive_2",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - min(window(signal('bit.angle_rad'), 1.75, 2.1)) <= 0.05",
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "evidence": "physics"
+        },
+        {
+          "id": "handle_reversed_2",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "expression": "first(window(signal('handle.angle_rad'), 1.75, 1.75)) - first(window(signal('handle.angle_rad'), 2.1, 2.1)) > 0",
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "evidence": "physics"
+        }
+      ],
+      "description": "",
+      "gravity": null,
+      "required_signals": [],
+      "sample_times": [
+        0.0,
+        0.35,
+        0.7,
+        1.05,
+        1.4,
+        1.75,
+        2.1
+      ]
+    },
+    {
+      "id": "loaded_ratchet",
+      "duration_s": 2.1,
+      "actions": [
+        {
+          "port": "handle",
+          "start_s": 0.0,
+          "end_s": 0.35,
+          "mode": "speed",
+          "value": 6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 0.35,
+          "end_s": 0.7,
+          "mode": "speed",
+          "value": -6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 0.7,
+          "end_s": 1.05,
+          "mode": "speed",
+          "value": 6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 1.05,
+          "end_s": 1.4,
+          "mode": "speed",
+          "value": -6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 1.4,
+          "end_s": 1.75,
+          "mode": "speed",
+          "value": 6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "handle",
+          "start_s": 1.75,
+          "end_s": 2.1,
+          "mode": "speed",
+          "value": -6.0,
+          "max_effort": 1.2,
+          "gain": 0.1,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        },
+        {
+          "port": "bit_load",
+          "start_s": 0,
+          "end_s": 2.1,
+          "mode": "effort",
+          "value": 0.08,
+          "max_effort": 0.08,
+          "gain": 0.0,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        }
+      ],
+      "checks": [
+        {
+          "id": "advance_0",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - first(window(signal('bit.angle_rad'), 0.0, 0.0)) >= 0.25",
+          "description": "The bit actually advances in every forward turn",
+          "evidence": "physics"
+        },
+        {
+          "id": "no_return_drive_0",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - min(window(signal('bit.angle_rad'), 0.35, 0.7)) <= 0.05",
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "evidence": "physics"
+        },
+        {
+          "id": "handle_reversed_0",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "expression": "first(window(signal('handle.angle_rad'), 0.35, 0.35)) - first(window(signal('handle.angle_rad'), 0.7, 0.7)) > 0",
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "evidence": "physics"
+        },
+        {
+          "id": "advance_1",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - first(window(signal('bit.angle_rad'), 0.7, 0.7)) >= 0.25",
+          "description": "The bit actually advances in every forward turn",
+          "evidence": "physics"
+        },
+        {
+          "id": "no_return_drive_1",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - min(window(signal('bit.angle_rad'), 1.05, 1.4)) <= 0.05",
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "evidence": "physics"
+        },
+        {
+          "id": "handle_reversed_1",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "expression": "first(window(signal('handle.angle_rad'), 1.05, 1.05)) - first(window(signal('handle.angle_rad'), 1.4, 1.4)) > 0",
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "evidence": "physics"
+        },
+        {
+          "id": "advance_2",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - first(window(signal('bit.angle_rad'), 1.4, 1.4)) >= 0.25",
+          "description": "The bit actually advances in every forward turn",
+          "evidence": "physics"
+        },
+        {
+          "id": "no_return_drive_2",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - min(window(signal('bit.angle_rad'), 1.75, 2.1)) <= 0.05",
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "evidence": "physics"
+        },
+        {
+          "id": "handle_reversed_2",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "expression": "first(window(signal('handle.angle_rad'), 1.75, 1.75)) - first(window(signal('handle.angle_rad'), 2.1, 2.1)) > 0",
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "evidence": "physics"
+        }
+      ],
+      "description": "",
+      "gravity": null,
+      "required_signals": [],
+      "sample_times": [
+        0.0,
+        0.35,
+        0.7,
+        1.05,
+        1.4,
+        1.75,
+        2.1
+      ]
+    }
+  ]
+}

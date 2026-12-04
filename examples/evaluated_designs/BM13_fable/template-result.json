@@ -1,0 +1,2630 @@
+{
+  "status": "PASS",
+  "issues": [],
+  "attempt": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001",
+  "tests": [
+    {
+      "test_id": "normal_ratchet",
+      "execution_started": true,
+      "physical_pass": true,
+      "execution_status": "completed",
+      "assertions": [
+        {
+          "id": "advance_0",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - first(window(signal('bit.angle_rad'), 0.0, 0.0)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            1.2210417038168107,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_0",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - min(window(signal('bit.angle_rad'), 0.35, 0.7)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            1.3917249956918454e-06,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_0",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 0.35, 0.35)) - first(window(signal('handle.angle_rad'), 0.7, 0.7)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.069042988702611,
+            0.0
+          ]
+        },
+        {
+          "id": "advance_1",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - first(window(signal('bit.angle_rad'), 0.7, 0.7)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            1.0792164021193917,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_1",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - min(window(signal('bit.angle_rad'), 1.05, 1.4)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            2.3920363769747155e-06,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_1",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 1.05, 1.05)) - first(window(signal('handle.angle_rad'), 1.4, 1.4)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.0723809408064713,
+            0.0
+          ]
+        },
+        {
+          "id": "advance_2",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - first(window(signal('bit.angle_rad'), 1.4, 1.4)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            1.074101138441237,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_2",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - min(window(signal('bit.angle_rad'), 1.75, 2.1)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            3.065432352400421e-10,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_2",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 1.75, 1.75)) - first(window(signal('handle.angle_rad'), 2.1, 2.1)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.075089747460147,
+            0.0
+          ]
+        }
+      ],
+      "native_summary_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/summary.json",
+      "native_csv_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/motion.csv",
+      "native_poses_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/body_poses.jsonl",
+      "geometry_audit": {
+        "schema_version": "slim_geometry_audit_v2",
+        "passed": true,
+        "audit_implementation_sha256": "584697a376ca5e0b092399a14d214ac7601fb0dccbf43f0e19e48c36bfbd6604",
+        "checked_solver_samples": 22,
+        "available_solver_samples": 109,
+        "intersecting_candidates": 19,
+        "max_overlap_m3": 0.0,
+        "boolean_checks": 19,
+        "clearance_queries": 4,
+        "clearance_queries_deferred": 17,
+        "cached_proof_samples": 0,
+        "cached_proof_solver_samples": 0,
+        "cached_proof_pairs": {},
+        "unchanged_pair_checks_reused": 0,
+        "unchanged_pair_policy": "Exact unchanged relative pose and identical active local exclusions within this source-bound audit; moving-to-static pairs remain checked",
+        "containment": {
+          "source_part_counts": {
+            "bit_shaft": 4,
+            "handle": 2,
+            "pawl": 1,
+            "workbench": 3
+          },
+          "witness_counts": {
+            "bit_shaft": 4,
+            "handle": 2,
+            "pawl": 1,
+            "workbench": 3
+          },
+          "step_classification_queries": 88,
+          "mesh_part_contains_calls": 0,
+          "step_classifier_tolerance_mm": 1e-07,
+          "material_semantics": "union of original closed parts; cavities retained within each part"
+        },
+        "clearance_proof_policy": {
+          "source": "original_step_brep",
+          "numerical_margin_m": 1e-08,
+          "motion_bound": "relative translation + 2*source radius*sin(relative rotation angle/2)",
+          "uses_assumed_joint_rigidity": false,
+          "counter_unit": "body_pair_at_solver_sample"
+        },
+        "boolean_roundoff_volume_m3": 1e-12,
+        "violations": [],
+        "scope": "Original geometry at uniform 10 Hz saved poses with exact endpoints; no claim for unsampled states or continuous time",
+        "elapsed_seconds": 1.167543794028461,
+        "validation_scope": {
+          "schema_version": "slim_validation_scope_v1",
+          "mode": "equivalent_elastic",
+          "display_name": "Functional verification under the equivalent elastic model",
+          "elastic_reference_body_ids": [
+            "pawl_spring"
+          ],
+          "rigid_body_ids": [
+            "bit_shaft",
+            "handle",
+            "pawl",
+            "workbench"
+          ],
+          "flexible_contact_regions": [
+            {
+              "id": "screw_thread_engagement",
+              "body_pair": [
+                "bit_shaft",
+                "workbench"
+              ],
+              "region_owner_body": "bit_shaft",
+              "shape": "cylinder",
+              "axis_origin_source_m": [
+                0.08020000000000001,
+                0.0,
+                0.0
+              ],
+              "axis_direction_source": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "radius_m": 0.0036,
+              "axial_interval_m": [
+                0.0,
+                0.025
+              ],
+              "source_refs": [
+                {
+                  "path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py",
+                  "sha256": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+                  "locator": "screw() shank / workpiece_block() tapped hole"
+                }
+              ]
+            }
+          ],
+          "body_inventory": {
+            "bit_shaft": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step",
+              "source_sha256": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2",
+                "solid_3",
+                "solid_4"
+              ]
+            },
+            "handle": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step",
+              "source_sha256": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2"
+              ]
+            },
+            "pawl": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step",
+              "source_sha256": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+              "source_solid_ids": [
+                "solid_1"
+              ]
+            },
+            "pawl_spring": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step",
+              "source_sha256": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+              "source_solid_ids": [
+                "solid_1"
+              ]
+            },
+            "workbench": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step",
+              "source_sha256": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2",
+                "solid_3"
+              ]
+            }
+          },
+          "source_bindings": {
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/scene.json": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa"
+          },
+          "model_binding": {
+            "schema_version": "slim_equivalent_model_binding_v1",
+            "source_declaration_sha256": "29666eaada57746ef5ed681fb4c183a112c24af2ce9972d93eb0df3c6b109752",
+            "compiled_declaration_sha256": "db1c4d922262d31c3df8571d0231683849b9934dc2d59c897812d0d4c4511d91",
+            "scene_sha256": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa",
+            "compiler_implementation_sha256": "5ff9dfa8120dab65b9e78b87b9159068ee8061ab5c6bafc9747ddbe8501ad2aa",
+            "parameter_scope": "Nominal, explicitly uncalibrated source-bound equivalent parameters; not elastic continuum or fabrication acceptance"
+          },
+          "initial_geometry": "All delivered original bodies at the source initial pose.",
+          "dynamic_geometry": "Original retained rigid bodies; declared elastic references and only the listed pair-local flexible contact regions are excluded.",
+          "contact_evidence": "Actual solver contact records remain separate from geometry scope exclusions.",
+          "excluded_claims": [
+            "Deformed original spring surfaces and winding/self-contact clearance are not solved or certified.",
+            "Local stress, fatigue life and strength are not established by the equivalent model.",
+            "Physical clamps, leaves and slotted sleeves achieving the declared preload are not established.",
+            "Uncalibrated geometry/material estimates are not experimental or continuum calibration."
+          ],
+          "signature": "175d24ea306d275169b53f72bb94912a84469216f67690a00a5ca1e563ca036c"
+        },
+        "equivalent_elastic_exclusions": {
+          "elastic_reference_body_ids": [
+            "pawl_spring"
+          ],
+          "checked_rigid_body_ids": [
+            "bit_shaft",
+            "handle",
+            "pawl",
+            "workbench"
+          ],
+          "region_cut_checks": 0,
+          "excluded_intersection_volume_m3_sum": 0.0,
+          "contact_records_modified": false,
+          "conditional_element_ids": []
+        },
+        "candidate_solver_samples": 22,
+        "sampling_policy": {
+          "schema_version": "0.1",
+          "mode": "progressive_saved_trace_uniform_10hz",
+          "nominal_interval_s": 0.1,
+          "original_saved_sample_count": 109,
+          "selected_sample_count": 22,
+          "selected_source_indices": [
+            0,
+            5,
+            10,
+            15,
+            21,
+            26,
+            31,
+            36,
+            41,
+            46,
+            51,
+            57,
+            62,
+            67,
+            72,
+            77,
+            82,
+            87,
+            93,
+            98,
+            103,
+            108
+          ],
+          "trace_endpoints_retained": true,
+          "phase_boundaries_forced": false,
+          "contact_transitions_forced": false,
+          "progressive_pair_budget_enabled": false,
+          "every_saved_pose_mesh_audited": false,
+          "stop_rule": "first_confirmed_violation"
+        },
+        "audited_source_indices": [
+          0,
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          41,
+          46,
+          51,
+          57,
+          62,
+          67,
+          72,
+          77,
+          82,
+          87,
+          93,
+          98,
+          103,
+          108
+        ]
+      },
+      "trace_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/native-trace.json"
+    },
+    {
+      "test_id": "loaded_ratchet",
+      "execution_started": true,
+      "physical_pass": true,
+      "execution_status": "completed",
+      "assertions": [
+        {
+          "id": "advance_0",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - first(window(signal('bit.angle_rad'), 0.0, 0.0)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            0.9422676599967312,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_0",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - min(window(signal('bit.angle_rad'), 0.35, 0.7)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            1.0827492249454451e-06,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_0",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 0.35, 0.35)) - first(window(signal('handle.angle_rad'), 0.7, 0.7)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.07125207526975,
+            0.0
+          ]
+        },
+        {
+          "id": "advance_1",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - first(window(signal('bit.angle_rad'), 0.7, 0.7)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            0.830575172980057,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_1",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - min(window(signal('bit.angle_rad'), 1.05, 1.4)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            7.548468516915818e-10,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_1",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 1.05, 1.05)) - first(window(signal('handle.angle_rad'), 1.4, 1.4)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.0752417446451643,
+            0.0
+          ]
+        },
+        {
+          "id": "advance_2",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - first(window(signal('bit.angle_rad'), 1.4, 1.4)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            0.8286515001076302,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_2",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - min(window(signal('bit.angle_rad'), 1.75, 2.1)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            5.31977573103859e-10,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_2",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 1.75, 1.75)) - first(window(signal('handle.angle_rad'), 2.1, 2.1)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.0770471224670475,
+            0.0
+          ]
+        }
+      ],
+      "native_summary_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/summary.json",
+      "native_csv_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/motion.csv",
+      "native_poses_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/body_poses.jsonl",
+      "geometry_audit": {
+        "schema_version": "slim_geometry_audit_v2",
+        "passed": true,
+        "audit_implementation_sha256": "584697a376ca5e0b092399a14d214ac7601fb0dccbf43f0e19e48c36bfbd6604",
+        "checked_solver_samples": 22,
+        "available_solver_samples": 109,
+        "intersecting_candidates": 19,
+        "max_overlap_m3": 0.0,
+        "boolean_checks": 19,
+        "clearance_queries": 4,
+        "clearance_queries_deferred": 17,
+        "cached_proof_samples": 0,
+        "cached_proof_solver_samples": 0,
+        "cached_proof_pairs": {},
+        "unchanged_pair_checks_reused": 0,
+        "unchanged_pair_policy": "Exact unchanged relative pose and identical active local exclusions within this source-bound audit; moving-to-static pairs remain checked",
+        "containment": {
+          "source_part_counts": {
+            "bit_shaft": 4,
+            "handle": 2,
+            "pawl": 1,
+            "workbench": 3
+          },
+          "witness_counts": {
+            "bit_shaft": 4,
+            "handle": 2,
+            "pawl": 1,
+            "workbench": 3
+          },
+          "step_classification_queries": 88,
+          "mesh_part_contains_calls": 0,
+          "step_classifier_tolerance_mm": 1e-07,
+          "material_semantics": "union of original closed parts; cavities retained within each part"
+        },
+        "clearance_proof_policy": {
+          "source": "original_step_brep",
+          "numerical_margin_m": 1e-08,
+          "motion_bound": "relative translation + 2*source radius*sin(relative rotation angle/2)",
+          "uses_assumed_joint_rigidity": false,
+          "counter_unit": "body_pair_at_solver_sample"
+        },
+        "boolean_roundoff_volume_m3": 1e-12,
+        "violations": [],
+        "scope": "Original geometry at uniform 10 Hz saved poses with exact endpoints; no claim for unsampled states or continuous time",
+        "elapsed_seconds": 1.1578645058907568,
+        "validation_scope": {
+          "schema_version": "slim_validation_scope_v1",
+          "mode": "equivalent_elastic",
+          "display_name": "Functional verification under the equivalent elastic model",
+          "elastic_reference_body_ids": [
+            "pawl_spring"
+          ],
+          "rigid_body_ids": [
+            "bit_shaft",
+            "handle",
+            "pawl",
+            "workbench"
+          ],
+          "flexible_contact_regions": [
+            {
+              "id": "screw_thread_engagement",
+              "body_pair": [
+                "bit_shaft",
+                "workbench"
+              ],
+              "region_owner_body": "bit_shaft",
+              "shape": "cylinder",
+              "axis_origin_source_m": [
+                0.08020000000000001,
+                0.0,
+                0.0
+              ],
+              "axis_direction_source": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "radius_m": 0.0036,
+              "axial_interval_m": [
+                0.0,
+                0.025
+              ],
+              "source_refs": [
+                {
+                  "path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py",
+                  "sha256": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+                  "locator": "screw() shank / workpiece_block() tapped hole"
+                }
+              ]
+            }
+          ],
+          "body_inventory": {
+            "bit_shaft": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step",
+              "source_sha256": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2",
+                "solid_3",
+                "solid_4"
+              ]
+            },
+            "handle": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step",
+              "source_sha256": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2"
+              ]
+            },
+            "pawl": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step",
+              "source_sha256": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+              "source_solid_ids": [
+                "solid_1"
+              ]
+            },
+            "pawl_spring": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step",
+              "source_sha256": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+              "source_solid_ids": [
+                "solid_1"
+              ]
+            },
+            "workbench": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step",
+              "source_sha256": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2",
+                "solid_3"
+              ]
+            }
+          },
+          "source_bindings": {
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/scene.json": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa"
+          },
+          "model_binding": {
+            "schema_version": "slim_equivalent_model_binding_v1",
+            "source_declaration_sha256": "29666eaada57746ef5ed681fb4c183a112c24af2ce9972d93eb0df3c6b109752",
+            "compiled_declaration_sha256": "db1c4d922262d31c3df8571d0231683849b9934dc2d59c897812d0d4c4511d91",
+            "scene_sha256": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa",
+            "compiler_implementation_sha256": "5ff9dfa8120dab65b9e78b87b9159068ee8061ab5c6bafc9747ddbe8501ad2aa",
+            "parameter_scope": "Nominal, explicitly uncalibrated source-bound equivalent parameters; not elastic continuum or fabrication acceptance"
+          },
+          "initial_geometry": "All delivered original bodies at the source initial pose.",
+          "dynamic_geometry": "Original retained rigid bodies; declared elastic references and only the listed pair-local flexible contact regions are excluded.",
+          "contact_evidence": "Actual solver contact records remain separate from geometry scope exclusions.",
+          "excluded_claims": [
+            "Deformed original spring surfaces and winding/self-contact clearance are not solved or certified.",
+            "Local stress, fatigue life and strength are not established by the equivalent model.",
+            "Physical clamps, leaves and slotted sleeves achieving the declared preload are not established.",
+            "Uncalibrated geometry/material estimates are not experimental or continuum calibration."
+          ],
+          "signature": "175d24ea306d275169b53f72bb94912a84469216f67690a00a5ca1e563ca036c"
+        },
+        "equivalent_elastic_exclusions": {
+          "elastic_reference_body_ids": [
+            "pawl_spring"
+          ],
+          "checked_rigid_body_ids": [
+            "bit_shaft",
+            "handle",
+            "pawl",
+            "workbench"
+          ],
+          "region_cut_checks": 0,
+          "excluded_intersection_volume_m3_sum": 0.0,
+          "contact_records_modified": false,
+          "conditional_element_ids": []
+        },
+        "candidate_solver_samples": 22,
+        "sampling_policy": {
+          "schema_version": "0.1",
+          "mode": "progressive_saved_trace_uniform_10hz",
+          "nominal_interval_s": 0.1,
+          "original_saved_sample_count": 109,
+          "selected_sample_count": 22,
+          "selected_source_indices": [
+            0,
+            5,
+            10,
+            15,
+            21,
+            26,
+            31,
+            36,
+            41,
+            46,
+            51,
+            57,
+            62,
+            67,
+            72,
+            77,
+            82,
+            87,
+            93,
+            98,
+            103,
+            108
+          ],
+          "trace_endpoints_retained": true,
+          "phase_boundaries_forced": false,
+          "contact_transitions_forced": false,
+          "progressive_pair_budget_enabled": false,
+          "every_saved_pose_mesh_audited": false,
+          "stop_rule": "first_confirmed_violation"
+        },
+        "audited_source_indices": [
+          0,
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          41,
+          46,
+          51,
+          57,
+          62,
+          67,
+          72,
+          77,
+          82,
+          87,
+          93,
+          98,
+          103,
+          108
+        ]
+      },
+      "trace_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/native-trace.json"
+    }
+  ],
+  "completed_tests": [
+    {
+      "test_id": "normal_ratchet",
+      "execution_started": true,
+      "physical_pass": true,
+      "execution_status": "completed",
+      "assertions": [
+        {
+          "id": "advance_0",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - first(window(signal('bit.angle_rad'), 0.0, 0.0)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            1.2210417038168107,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_0",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - min(window(signal('bit.angle_rad'), 0.35, 0.7)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            1.3917249956918454e-06,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_0",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 0.35, 0.35)) - first(window(signal('handle.angle_rad'), 0.7, 0.7)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.069042988702611,
+            0.0
+          ]
+        },
+        {
+          "id": "advance_1",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - first(window(signal('bit.angle_rad'), 0.7, 0.7)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            1.0792164021193917,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_1",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - min(window(signal('bit.angle_rad'), 1.05, 1.4)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            2.3920363769747155e-06,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_1",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 1.05, 1.05)) - first(window(signal('handle.angle_rad'), 1.4, 1.4)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.0723809408064713,
+            0.0
+          ]
+        },
+        {
+          "id": "advance_2",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - first(window(signal('bit.angle_rad'), 1.4, 1.4)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            1.074101138441237,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_2",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - min(window(signal('bit.angle_rad'), 1.75, 2.1)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            3.065432352400421e-10,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_2",
+          "task_ids": [
+            "BM13-F01"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 1.75, 1.75)) - first(window(signal('handle.angle_rad'), 2.1, 2.1)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.075089747460147,
+            0.0
+          ]
+        }
+      ],
+      "native_summary_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/summary.json",
+      "native_csv_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/motion.csv",
+      "native_poses_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/body_poses.jsonl",
+      "geometry_audit": {
+        "schema_version": "slim_geometry_audit_v2",
+        "passed": true,
+        "audit_implementation_sha256": "584697a376ca5e0b092399a14d214ac7601fb0dccbf43f0e19e48c36bfbd6604",
+        "checked_solver_samples": 22,
+        "available_solver_samples": 109,
+        "intersecting_candidates": 19,
+        "max_overlap_m3": 0.0,
+        "boolean_checks": 19,
+        "clearance_queries": 4,
+        "clearance_queries_deferred": 17,
+        "cached_proof_samples": 0,
+        "cached_proof_solver_samples": 0,
+        "cached_proof_pairs": {},
+        "unchanged_pair_checks_reused": 0,
+        "unchanged_pair_policy": "Exact unchanged relative pose and identical active local exclusions within this source-bound audit; moving-to-static pairs remain checked",
+        "containment": {
+          "source_part_counts": {
+            "bit_shaft": 4,
+            "handle": 2,
+            "pawl": 1,
+            "workbench": 3
+          },
+          "witness_counts": {
+            "bit_shaft": 4,
+            "handle": 2,
+            "pawl": 1,
+            "workbench": 3
+          },
+          "step_classification_queries": 88,
+          "mesh_part_contains_calls": 0,
+          "step_classifier_tolerance_mm": 1e-07,
+          "material_semantics": "union of original closed parts; cavities retained within each part"
+        },
+        "clearance_proof_policy": {
+          "source": "original_step_brep",
+          "numerical_margin_m": 1e-08,
+          "motion_bound": "relative translation + 2*source radius*sin(relative rotation angle/2)",
+          "uses_assumed_joint_rigidity": false,
+          "counter_unit": "body_pair_at_solver_sample"
+        },
+        "boolean_roundoff_volume_m3": 1e-12,
+        "violations": [],
+        "scope": "Original geometry at uniform 10 Hz saved poses with exact endpoints; no claim for unsampled states or continuous time",
+        "elapsed_seconds": 1.167543794028461,
+        "validation_scope": {
+          "schema_version": "slim_validation_scope_v1",
+          "mode": "equivalent_elastic",
+          "display_name": "Functional verification under the equivalent elastic model",
+          "elastic_reference_body_ids": [
+            "pawl_spring"
+          ],
+          "rigid_body_ids": [
+            "bit_shaft",
+            "handle",
+            "pawl",
+            "workbench"
+          ],
+          "flexible_contact_regions": [
+            {
+              "id": "screw_thread_engagement",
+              "body_pair": [
+                "bit_shaft",
+                "workbench"
+              ],
+              "region_owner_body": "bit_shaft",
+              "shape": "cylinder",
+              "axis_origin_source_m": [
+                0.08020000000000001,
+                0.0,
+                0.0
+              ],
+              "axis_direction_source": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "radius_m": 0.0036,
+              "axial_interval_m": [
+                0.0,
+                0.025
+              ],
+              "source_refs": [
+                {
+                  "path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py",
+                  "sha256": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+                  "locator": "screw() shank / workpiece_block() tapped hole"
+                }
+              ]
+            }
+          ],
+          "body_inventory": {
+            "bit_shaft": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step",
+              "source_sha256": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2",
+                "solid_3",
+                "solid_4"
+              ]
+            },
+            "handle": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step",
+              "source_sha256": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2"
+              ]
+            },
+            "pawl": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step",
+              "source_sha256": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+              "source_solid_ids": [
+                "solid_1"
+              ]
+            },
+            "pawl_spring": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step",
+              "source_sha256": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+              "source_solid_ids": [
+                "solid_1"
+              ]
+            },
+            "workbench": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step",
+              "source_sha256": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2",
+                "solid_3"
+              ]
+            }
+          },
+          "source_bindings": {
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/scene.json": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa"
+          },
+          "model_binding": {
+            "schema_version": "slim_equivalent_model_binding_v1",
+            "source_declaration_sha256": "29666eaada57746ef5ed681fb4c183a112c24af2ce9972d93eb0df3c6b109752",
+            "compiled_declaration_sha256": "db1c4d922262d31c3df8571d0231683849b9934dc2d59c897812d0d4c4511d91",
+            "scene_sha256": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa",
+            "compiler_implementation_sha256": "5ff9dfa8120dab65b9e78b87b9159068ee8061ab5c6bafc9747ddbe8501ad2aa",
+            "parameter_scope": "Nominal, explicitly uncalibrated source-bound equivalent parameters; not elastic continuum or fabrication acceptance"
+          },
+          "initial_geometry": "All delivered original bodies at the source initial pose.",
+          "dynamic_geometry": "Original retained rigid bodies; declared elastic references and only the listed pair-local flexible contact regions are excluded.",
+          "contact_evidence": "Actual solver contact records remain separate from geometry scope exclusions.",
+          "excluded_claims": [
+            "Deformed original spring surfaces and winding/self-contact clearance are not solved or certified.",
+            "Local stress, fatigue life and strength are not established by the equivalent model.",
+            "Physical clamps, leaves and slotted sleeves achieving the declared preload are not established.",
+            "Uncalibrated geometry/material estimates are not experimental or continuum calibration."
+          ],
+          "signature": "175d24ea306d275169b53f72bb94912a84469216f67690a00a5ca1e563ca036c"
+        },
+        "equivalent_elastic_exclusions": {
+          "elastic_reference_body_ids": [
+            "pawl_spring"
+          ],
+          "checked_rigid_body_ids": [
+            "bit_shaft",
+            "handle",
+            "pawl",
+            "workbench"
+          ],
+          "region_cut_checks": 0,
+          "excluded_intersection_volume_m3_sum": 0.0,
+          "contact_records_modified": false,
+          "conditional_element_ids": []
+        },
+        "candidate_solver_samples": 22,
+        "sampling_policy": {
+          "schema_version": "0.1",
+          "mode": "progressive_saved_trace_uniform_10hz",
+          "nominal_interval_s": 0.1,
+          "original_saved_sample_count": 109,
+          "selected_sample_count": 22,
+          "selected_source_indices": [
+            0,
+            5,
+            10,
+            15,
+            21,
+            26,
+            31,
+            36,
+            41,
+            46,
+            51,
+            57,
+            62,
+            67,
+            72,
+            77,
+            82,
+            87,
+            93,
+            98,
+            103,
+            108
+          ],
+          "trace_endpoints_retained": true,
+          "phase_boundaries_forced": false,
+          "contact_transitions_forced": false,
+          "progressive_pair_budget_enabled": false,
+          "every_saved_pose_mesh_audited": false,
+          "stop_rule": "first_confirmed_violation"
+        },
+        "audited_source_indices": [
+          0,
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          41,
+          46,
+          51,
+          57,
+          62,
+          67,
+          72,
+          77,
+          82,
+          87,
+          93,
+          98,
+          103,
+          108
+        ]
+      },
+      "trace_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/native-trace.json"
+    },
+    {
+      "test_id": "loaded_ratchet",
+      "execution_started": true,
+      "physical_pass": true,
+      "execution_status": "completed",
+      "assertions": [
+        {
+          "id": "advance_0",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - first(window(signal('bit.angle_rad'), 0.0, 0.0)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            0.9422676599967312,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_0",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 0.35, 0.35)) - min(window(signal('bit.angle_rad'), 0.35, 0.7)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            1.0827492249454451e-06,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_0",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 0.35, 0.35)) - first(window(signal('handle.angle_rad'), 0.7, 0.7)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.07125207526975,
+            0.0
+          ]
+        },
+        {
+          "id": "advance_1",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - first(window(signal('bit.angle_rad'), 0.7, 0.7)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            0.830575172980057,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_1",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 1.05, 1.05)) - min(window(signal('bit.angle_rad'), 1.05, 1.4)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            7.548468516915818e-10,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_1",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 1.05, 1.05)) - first(window(signal('handle.angle_rad'), 1.4, 1.4)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.0752417446451643,
+            0.0
+          ]
+        },
+        {
+          "id": "advance_2",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit actually advances in every forward turn",
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - first(window(signal('bit.angle_rad'), 1.4, 1.4)) >= 0.25",
+          "passed": true,
+          "observed_operands": [
+            0.8286515001076302,
+            0.25
+          ]
+        },
+        {
+          "id": "no_return_drive_2",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The bit is not carried back while the handle is turned in reverse; observe the worst-case backward motion over the whole window",
+          "expression": "first(window(signal('bit.angle_rad'), 1.75, 1.75)) - min(window(signal('bit.angle_rad'), 1.75, 2.1)) <= 0.05",
+          "passed": true,
+          "observed_operands": [
+            5.31977573103859e-10,
+            0.05
+          ]
+        },
+        {
+          "id": "handle_reversed_2",
+          "task_ids": [
+            "BM13-F04"
+          ],
+          "description": "The handle is actually returned in reverse; not returning the handle cannot pass as a ratchet",
+          "expression": "first(window(signal('handle.angle_rad'), 1.75, 1.75)) - first(window(signal('handle.angle_rad'), 2.1, 2.1)) > 0",
+          "passed": true,
+          "observed_operands": [
+            2.0770471224670475,
+            0.0
+          ]
+        }
+      ],
+      "native_summary_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/summary.json",
+      "native_csv_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/motion.csv",
+      "native_poses_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/body_poses.jsonl",
+      "geometry_audit": {
+        "schema_version": "slim_geometry_audit_v2",
+        "passed": true,
+        "audit_implementation_sha256": "584697a376ca5e0b092399a14d214ac7601fb0dccbf43f0e19e48c36bfbd6604",
+        "checked_solver_samples": 22,
+        "available_solver_samples": 109,
+        "intersecting_candidates": 19,
+        "max_overlap_m3": 0.0,
+        "boolean_checks": 19,
+        "clearance_queries": 4,
+        "clearance_queries_deferred": 17,
+        "cached_proof_samples": 0,
+        "cached_proof_solver_samples": 0,
+        "cached_proof_pairs": {},
+        "unchanged_pair_checks_reused": 0,
+        "unchanged_pair_policy": "Exact unchanged relative pose and identical active local exclusions within this source-bound audit; moving-to-static pairs remain checked",
+        "containment": {
+          "source_part_counts": {
+            "bit_shaft": 4,
+            "handle": 2,
+            "pawl": 1,
+            "workbench": 3
+          },
+          "witness_counts": {
+            "bit_shaft": 4,
+            "handle": 2,
+            "pawl": 1,
+            "workbench": 3
+          },
+          "step_classification_queries": 88,
+          "mesh_part_contains_calls": 0,
+          "step_classifier_tolerance_mm": 1e-07,
+          "material_semantics": "union of original closed parts; cavities retained within each part"
+        },
+        "clearance_proof_policy": {
+          "source": "original_step_brep",
+          "numerical_margin_m": 1e-08,
+          "motion_bound": "relative translation + 2*source radius*sin(relative rotation angle/2)",
+          "uses_assumed_joint_rigidity": false,
+          "counter_unit": "body_pair_at_solver_sample"
+        },
+        "boolean_roundoff_volume_m3": 1e-12,
+        "violations": [],
+        "scope": "Original geometry at uniform 10 Hz saved poses with exact endpoints; no claim for unsampled states or continuous time",
+        "elapsed_seconds": 1.1578645058907568,
+        "validation_scope": {
+          "schema_version": "slim_validation_scope_v1",
+          "mode": "equivalent_elastic",
+          "display_name": "Functional verification under the equivalent elastic model",
+          "elastic_reference_body_ids": [
+            "pawl_spring"
+          ],
+          "rigid_body_ids": [
+            "bit_shaft",
+            "handle",
+            "pawl",
+            "workbench"
+          ],
+          "flexible_contact_regions": [
+            {
+              "id": "screw_thread_engagement",
+              "body_pair": [
+                "bit_shaft",
+                "workbench"
+              ],
+              "region_owner_body": "bit_shaft",
+              "shape": "cylinder",
+              "axis_origin_source_m": [
+                0.08020000000000001,
+                0.0,
+                0.0
+              ],
+              "axis_direction_source": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "radius_m": 0.0036,
+              "axial_interval_m": [
+                0.0,
+                0.025
+              ],
+              "source_refs": [
+                {
+                  "path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py",
+                  "sha256": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+                  "locator": "screw() shank / workpiece_block() tapped hole"
+                }
+              ]
+            }
+          ],
+          "body_inventory": {
+            "bit_shaft": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step",
+              "source_sha256": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2",
+                "solid_3",
+                "solid_4"
+              ]
+            },
+            "handle": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step",
+              "source_sha256": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2"
+              ]
+            },
+            "pawl": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step",
+              "source_sha256": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+              "source_solid_ids": [
+                "solid_1"
+              ]
+            },
+            "pawl_spring": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step",
+              "source_sha256": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+              "source_solid_ids": [
+                "solid_1"
+              ]
+            },
+            "workbench": {
+              "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step",
+              "source_sha256": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+              "source_solid_ids": [
+                "solid_1",
+                "solid_2",
+                "solid_3"
+              ]
+            }
+          },
+          "source_bindings": {
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+            "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/scene.json": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa"
+          },
+          "model_binding": {
+            "schema_version": "slim_equivalent_model_binding_v1",
+            "source_declaration_sha256": "29666eaada57746ef5ed681fb4c183a112c24af2ce9972d93eb0df3c6b109752",
+            "compiled_declaration_sha256": "db1c4d922262d31c3df8571d0231683849b9934dc2d59c897812d0d4c4511d91",
+            "scene_sha256": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa",
+            "compiler_implementation_sha256": "5ff9dfa8120dab65b9e78b87b9159068ee8061ab5c6bafc9747ddbe8501ad2aa",
+            "parameter_scope": "Nominal, explicitly uncalibrated source-bound equivalent parameters; not elastic continuum or fabrication acceptance"
+          },
+          "initial_geometry": "All delivered original bodies at the source initial pose.",
+          "dynamic_geometry": "Original retained rigid bodies; declared elastic references and only the listed pair-local flexible contact regions are excluded.",
+          "contact_evidence": "Actual solver contact records remain separate from geometry scope exclusions.",
+          "excluded_claims": [
+            "Deformed original spring surfaces and winding/self-contact clearance are not solved or certified.",
+            "Local stress, fatigue life and strength are not established by the equivalent model.",
+            "Physical clamps, leaves and slotted sleeves achieving the declared preload are not established.",
+            "Uncalibrated geometry/material estimates are not experimental or continuum calibration."
+          ],
+          "signature": "175d24ea306d275169b53f72bb94912a84469216f67690a00a5ca1e563ca036c"
+        },
+        "equivalent_elastic_exclusions": {
+          "elastic_reference_body_ids": [
+            "pawl_spring"
+          ],
+          "checked_rigid_body_ids": [
+            "bit_shaft",
+            "handle",
+            "pawl",
+            "workbench"
+          ],
+          "region_cut_checks": 0,
+          "excluded_intersection_volume_m3_sum": 0.0,
+          "contact_records_modified": false,
+          "conditional_element_ids": []
+        },
+        "candidate_solver_samples": 22,
+        "sampling_policy": {
+          "schema_version": "0.1",
+          "mode": "progressive_saved_trace_uniform_10hz",
+          "nominal_interval_s": 0.1,
+          "original_saved_sample_count": 109,
+          "selected_sample_count": 22,
+          "selected_source_indices": [
+            0,
+            5,
+            10,
+            15,
+            21,
+            26,
+            31,
+            36,
+            41,
+            46,
+            51,
+            57,
+            62,
+            67,
+            72,
+            77,
+            82,
+            87,
+            93,
+            98,
+            103,
+            108
+          ],
+          "trace_endpoints_retained": true,
+          "phase_boundaries_forced": false,
+          "contact_transitions_forced": false,
+          "progressive_pair_budget_enabled": false,
+          "every_saved_pose_mesh_audited": false,
+          "stop_rule": "first_confirmed_violation"
+        },
+        "audited_source_indices": [
+          0,
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          41,
+          46,
+          51,
+          57,
+          62,
+          67,
+          72,
+          77,
+          82,
+          87,
+          93,
+          98,
+          103,
+          108
+        ]
+      },
+      "trace_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/native-trace.json"
+    }
+  ],
+  "motions": [
+    {
+      "id": "normal_ratchet",
+      "label": "normal_ratchet",
+      "load_case_id": "normal_ratchet",
+      "motion_model_path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/replay/original-body-local.glb",
+      "scene_path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/replay/scene.json",
+      "replay_path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/replay/replay.json",
+      "motion_trace": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/native-trace.json",
+      "motion_frame_count": 109,
+      "replay_version": "6b921cb0d02e6ddc93a9d21eca151cca6e7066fba4b44390a4586b53647812e0"
+    },
+    {
+      "id": "loaded_ratchet",
+      "label": "loaded_ratchet",
+      "load_case_id": "loaded_ratchet",
+      "motion_model_path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/replay/original-body-local.glb",
+      "scene_path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/replay/scene.json",
+      "replay_path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/replay/replay.json",
+      "motion_trace": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/native-trace.json",
+      "motion_frame_count": 109,
+      "replay_version": "f761e4c3d1f49aece458e89310474353a590cdbb8b41f1af977766c9fb169dba"
+    }
+  ],
+  "geometry": {
+    "schema_version": "slim_geometry_v1",
+    "scene_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/scene.json",
+    "scene_sha256": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa",
+    "units": "m",
+    "input_units": "mm",
+    "bodies": [
+      {
+        "id": "bit_shaft",
+        "fixed": false,
+        "color": [
+          0.55,
+          0.6,
+          0.7,
+          1.0
+        ],
+        "position_m": [
+          -0.006416474264406024,
+          1.3578332595053965e-15,
+          1.703020654629349e-15
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          -0.006416474264406024,
+          1.3578332595053965e-15,
+          1.703020654629349e-15
+        ],
+        "density_kg_m3": 7800.0,
+        "mass_kg": 0.16197744093732225,
+        "volume_m3": 2.076633858170798e-05,
+        "inertia_kg_m2": [
+          [
+            1.1867298699981557e-05,
+            3.4396330574092086e-18,
+            4.554310251672543e-18
+          ],
+          [
+            3.4396330574092086e-18,
+            0.00016532900281288204,
+            2.9080773159256705e-19
+          ],
+          [
+            4.554310251672543e-18,
+            2.9080773159256705e-19,
+            0.00016532900281288206
+          ]
+        ],
+        "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-001.obj",
+        "audit_mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-001.obj",
+        "mesh_sha256": "eb9f33a7c819ff7fe3b030547ab01c4ef12af4161259fb010c83cddac60cb8bd",
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step",
+        "source_sha256": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+        "source_stat": [
+          401880,
+          1789734504384492458,
+          103697187
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1",
+          "solid_2",
+          "solid_3",
+          "solid_4"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-001.obj",
+            "sha256": "8733ce5687be879724a12dcef8611fe0dce5c26431356d9531b6e82ca682ceb4",
+            "vertex_count": 642,
+            "triangle_count": 1280,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_2",
+            "source_node": "solid_2",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-002.obj",
+            "sha256": "d6104e637115affd840646b921abc9a16118b64c846d47ef9e3711b46c725089",
+            "vertex_count": 234,
+            "triangle_count": 464,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_3",
+            "source_node": "solid_3",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-003.obj",
+            "sha256": "ad39e897d6ca6e1d3ccebdd26b4fff84fc105fde0f3e4883a8320afbcb226d16",
+            "vertex_count": 354,
+            "triangle_count": 708,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_4",
+            "source_node": "solid_4",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-004.obj",
+            "sha256": "0dcc3743d0fbd183696b660c864386917fa22c860239dae0890fc3406be628d0",
+            "vertex_count": 432,
+            "triangle_count": 860,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [
+          {
+            "type": "capsule",
+            "center_source_m": [
+              0.08985,
+              0.0,
+              5.551115123125152e-20
+            ],
+            "axis_source": [
+              1.0,
+              0.0,
+              2.22044604925e-16
+            ],
+            "radius_m": 0.003,
+            "straight_length_m": 0.014299999999999997,
+            "source_cylinder_length_m": 0.0203,
+            "proof": {
+              "method": "OCCT non-destructive Cut(complete_source_derived_cylinder, original_solid)",
+              "cut_is_done": true,
+              "missing_volume_mm3": 0.0,
+              "candidate_cylinder_volume_mm3": 573.9689778108551,
+              "source_cylinder_face_indices": [
+                3
+              ],
+              "source_face_axial_intervals_mm": [
+                [
+                  79.7,
+                  100.0
+                ]
+              ],
+              "source_axis_anchor_mm": [
+                0.0,
+                0.0,
+                -1.989519660128e-14
+              ],
+              "source_cylinder_axial_interval_mm": [
+                79.7,
+                100.0
+              ],
+              "capsule_containment": "Same radius; straight segment length L-2r; hemispherical ends stay between the containing cylinder end planes",
+              "original_solid_modified": false
+            },
+            "source_solid_id": "solid_4",
+            "center_local_m": [
+              0.09626647426440603,
+              -1.3578332595053965e-15,
+              -1.7029651434781177e-15
+            ]
+          }
+        ],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": false,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 1,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 3312
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      },
+      {
+        "id": "handle",
+        "fixed": false,
+        "color": [
+          0.85,
+          0.25,
+          0.15,
+          1.0
+        ],
+        "position_m": [
+          -0.04718316032216758,
+          -0.00039548418521777144,
+          0.00012985405587454256
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          -0.04718316032216758,
+          -0.00039548418521777144,
+          0.00012985405587454256
+        ],
+        "density_kg_m3": 2700.0,
+        "mass_kg": 0.4453441511273657,
+        "volume_m3": 0.00016494227819532063,
+        "inertia_kg_m2": [
+          [
+            0.00021057724485475495,
+            4.4354236178160615e-06,
+            -1.4563357217173541e-06
+          ],
+          [
+            4.4354236178160615e-06,
+            0.00082194546586369,
+            -1.2423314256249645e-06
+          ],
+          [
+            -1.4563357217173541e-06,
+            -1.2423314256249645e-06,
+            0.0008184443543723509
+          ]
+        ],
+        "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-002.obj",
+        "audit_mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-002.obj",
+        "mesh_sha256": "f85ea74ba4926218db3b0bd08736a64c0bbded21261089065785263989065b2f",
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step",
+        "source_sha256": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+        "source_stat": [
+          105571,
+          1789734504392492750,
+          103697228
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1",
+          "solid_2"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-001.obj",
+            "sha256": "580820f3224e0eba023a0431969420b97816aab22a936c97a397778dce55da94",
+            "vertex_count": 2349,
+            "triangle_count": 4694,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_2",
+            "source_node": "solid_2",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-002.obj",
+            "sha256": "0ab6517d3899358b798e60be56074ea103cf3f494558bfd1b787c971c4b9ffe4",
+            "vertex_count": 876,
+            "triangle_count": 1752,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": true,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 0,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 6446
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      },
+      {
+        "id": "pawl",
+        "fixed": false,
+        "color": [
+          0.95,
+          0.75,
+          0.1,
+          1.0
+        ],
+        "position_m": [
+          -0.022,
+          0.02023662024181038,
+          -0.0065858393191879465
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          -0.022,
+          0.02023662024181038,
+          -0.0065858393191879465
+        ],
+        "density_kg_m3": 7800.0,
+        "mass_kg": 0.015154583112271275,
+        "volume_m3": 1.9428952708040097e-06,
+        "inertia_kg_m2": [
+          [
+            3.1491959013751904e-07,
+            -4.540197551250458e-22,
+            2.270098775625229e-22
+          ],
+          [
+            -4.540197551250458e-22,
+            5.083026629143002e-07,
+            5.1793018870256786e-09
+          ],
+          [
+            2.270098775625229e-22,
+            5.1793018870256786e-09,
+            4.5321247334679545e-07
+          ]
+        ],
+        "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-003.obj",
+        "audit_mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-003.obj",
+        "mesh_sha256": "5d48ce54cfed1ae7862eab5cb01f0cdb0edf7061f9f23bba9a891ab6e7c6233e",
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step",
+        "source_sha256": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+        "source_stat": [
+          33251,
+          1789734504395492859,
+          103697227
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-001.obj",
+            "sha256": "5d48ce54cfed1ae7862eab5cb01f0cdb0edf7061f9f23bba9a891ab6e7c6233e",
+            "vertex_count": 16,
+            "triangle_count": 28,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": true,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 0,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 28
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      },
+      {
+        "id": "pawl_spring",
+        "fixed": false,
+        "color": [
+          0.2,
+          0.6,
+          0.9,
+          1.0
+        ],
+        "position_m": [
+          -0.021999998131062296,
+          0.027149999978625272,
+          -0.006649999992352849
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          -0.021999998131062296,
+          0.027149999978625272,
+          -0.006649999992352849
+        ],
+        "density_kg_m3": 7800.0,
+        "mass_kg": 7.233756890802793e-05,
+        "volume_m3": 9.274047295901017e-09,
+        "inertia_kg_m2": [
+          [
+            2.906009591735576e-10,
+            1.2979051392509024e-19,
+            -1.3845267564995737e-18
+          ],
+          [
+            1.2979051392509024e-19,
+            4.5549520072335647e-10,
+            -3.077752992747623e-11
+          ],
+          [
+            -1.3845267564995737e-18,
+            -3.077752992747623e-11,
+            2.906006655033465e-10
+          ]
+        ],
+        "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-004.obj",
+        "audit_mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-004.obj",
+        "mesh_sha256": "9452e73598242e73954313d1443aa7898bd26e68147838a6087cd96536531a9d",
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step",
+        "source_sha256": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+        "source_stat": [
+          40227,
+          1789734504397492932,
+          103697230
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-004-solid-001.obj",
+            "sha256": "9452e73598242e73954313d1443aa7898bd26e68147838a6087cd96536531a9d",
+            "vertex_count": 32297,
+            "triangle_count": 64590,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": true,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 0,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 64590
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      },
+      {
+        "id": "workbench",
+        "fixed": true,
+        "color": [
+          0.35,
+          0.35,
+          0.38,
+          1.0
+        ],
+        "position_m": [
+          0.0012166082588957637,
+          -0.06114499370595039,
+          2.7641542125204696e-17
+        ],
+        "rotation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_position_m": [
+          0.0012166082588957637,
+          -0.06114499370595039,
+          2.7641542125204696e-17
+        ],
+        "density_kg_m3": 7800.0,
+        "mass_kg": 2.9874820770849686,
+        "volume_m3": 0.0003830105227032011,
+        "inertia_kg_m2": [
+          [
+            0.0034465025536148945,
+            -0.0023818581301174495,
+            1.1492020110710782e-17
+          ],
+          [
+            -0.0023818581301174495,
+            0.02776881633553678,
+            -3.699939492770062e-18
+          ],
+          [
+            1.1492020110710782e-17,
+            -3.699939492770062e-18,
+            0.02813832920507584
+          ]
+        ],
+        "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-005.obj",
+        "audit_mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-005.obj",
+        "mesh_sha256": "23c9c503cb9b97117de2d3c2c96cd92c66c19304b92ddbd35c582cdf7e9f5f86",
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step",
+        "source_sha256": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+        "source_stat": [
+          61495,
+          1789734504401493077,
+          103697148
+        ],
+        "source_kind": "step",
+        "source_solid_ids": [
+          "solid_1",
+          "solid_2",
+          "solid_3"
+        ],
+        "source_components": [
+          {
+            "solid_id": "solid_1",
+            "source_node": "solid_1",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-001.obj",
+            "sha256": "c9298f5b8cca918a4fef0b50308e656b7f2b5b7c752964e4da87b527a99f6a3e",
+            "vertex_count": 82,
+            "triangle_count": 160,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_2",
+            "source_node": "solid_2",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-002.obj",
+            "sha256": "f0f549b283a8061b02df44dd3b1a226d6616b0f6da9c10ee91a5370f752b5fee",
+            "vertex_count": 408,
+            "triangle_count": 816,
+            "export_vertex_error_max_m": 0.0
+          },
+          {
+            "solid_id": "solid_3",
+            "source_node": "solid_3",
+            "mesh_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-003.obj",
+            "sha256": "9693f16515b992c5b1626f257ab7cd1933d7bdcb04d87564b4ee9c0bc9160340",
+            "vertex_count": 235,
+            "triangle_count": 466,
+            "export_vertex_error_max_m": 0.0
+          }
+        ],
+        "source_analytic_material": [],
+        "mass_properties_source": "occt_brep",
+        "mass_combination": "sum_source_properties_with_parallel_axis_theorem",
+        "fidelity": {
+          "representation": "original_source_surface_mesh",
+          "convex_hull_used": false,
+          "decomposition_used": false,
+          "decimation_used": false,
+          "topology_repaired": false,
+          "coincident_vertex_seams_welded": true,
+          "step_linear_deflection_m": 5e-05,
+          "step_angular_tolerance_rad": 0.12,
+          "step_all_surface_deflection_control": true,
+          "brep_surface_distance_independently_measured": false,
+          "collider_and_audit_use_same_original_mesh": true,
+          "original_mesh_retained_in_collider": true,
+          "source_mesh_refinement": "conformal midpoint subdivision of original facets",
+          "source_mesh_max_edge_m": 0.08,
+          "contained_analytic_material_supplements": 0,
+          "export_vertex_error_max_m": 0.0,
+          "triangle_count": 1442
+        },
+        "distance_query": {
+          "space": "world_metres",
+          "inside_material_distance_m": 0.0,
+          "backend": "original_step_brep"
+        }
+      }
+    ],
+    "model_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/model.glb",
+    "source_bindings": [
+      {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step",
+        "source_sha256": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 4,
+        "solid_owners": {
+          "solid_1": "bit_shaft",
+          "solid_2": "bit_shaft",
+          "solid_3": "bit_shaft",
+          "solid_4": "bit_shaft"
+        }
+      },
+      {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step",
+        "source_sha256": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 2,
+        "solid_owners": {
+          "solid_1": "handle",
+          "solid_2": "handle"
+        }
+      },
+      {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step",
+        "source_sha256": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 1,
+        "solid_owners": {
+          "solid_1": "pawl"
+        }
+      },
+      {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step",
+        "source_sha256": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 1,
+        "solid_owners": {
+          "solid_1": "pawl_spring"
+        }
+      },
+      {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step",
+        "source_sha256": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+        "source_kind": "step",
+        "unit_conversion": "STEP-declared units imported as millimetres, converted to metres",
+        "solid_count": 3,
+        "solid_owners": {
+          "solid_1": "workbench",
+          "solid_2": "workbench",
+          "solid_3": "workbench"
+        }
+      }
+    ],
+    "errors": [],
+    "geometry_implementation_sha256": "2200222bf5eb8833d750722895c8d82c1102b9f7f338c75d78cdadbb677f5234",
+    "validation_scope": {
+      "schema_version": "slim_validation_scope_v1",
+      "mode": "equivalent_elastic",
+      "display_name": "Functional verification under the equivalent elastic model",
+      "elastic_reference_body_ids": [
+        "pawl_spring"
+      ],
+      "rigid_body_ids": [
+        "bit_shaft",
+        "handle",
+        "pawl",
+        "workbench"
+      ],
+      "flexible_contact_regions": [
+        {
+          "id": "screw_thread_engagement",
+          "body_pair": [
+            "bit_shaft",
+            "workbench"
+          ],
+          "region_owner_body": "bit_shaft",
+          "shape": "cylinder",
+          "axis_origin_source_m": [
+            0.08020000000000001,
+            0.0,
+            0.0
+          ],
+          "axis_direction_source": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.0036,
+          "axial_interval_m": [
+            0.0,
+            0.025
+          ],
+          "source_refs": [
+            {
+              "path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py",
+              "sha256": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+              "locator": "screw() shank / workpiece_block() tapped hole"
+            }
+          ]
+        }
+      ],
+      "body_inventory": {
+        "bit_shaft": {
+          "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step",
+          "source_sha256": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+          "source_solid_ids": [
+            "solid_1",
+            "solid_2",
+            "solid_3",
+            "solid_4"
+          ]
+        },
+        "handle": {
+          "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step",
+          "source_sha256": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+          "source_solid_ids": [
+            "solid_1",
+            "solid_2"
+          ]
+        },
+        "pawl": {
+          "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step",
+          "source_sha256": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+          "source_solid_ids": [
+            "solid_1"
+          ]
+        },
+        "pawl_spring": {
+          "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step",
+          "source_sha256": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+          "source_solid_ids": [
+            "solid_1"
+          ]
+        },
+        "workbench": {
+          "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step",
+          "source_sha256": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+          "source_solid_ids": [
+            "solid_1",
+            "solid_2",
+            "solid_3"
+          ]
+        }
+      },
+      "source_bindings": {
+        "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+        "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+        "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+        "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+        "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+        "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+        "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/scene.json": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa"
+      },
+      "model_binding": {
+        "schema_version": "slim_equivalent_model_binding_v1",
+        "source_declaration_sha256": "29666eaada57746ef5ed681fb4c183a112c24af2ce9972d93eb0df3c6b109752",
+        "compiled_declaration_sha256": "db1c4d922262d31c3df8571d0231683849b9934dc2d59c897812d0d4c4511d91",
+        "scene_sha256": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa",
+        "compiler_implementation_sha256": "5ff9dfa8120dab65b9e78b87b9159068ee8061ab5c6bafc9747ddbe8501ad2aa",
+        "parameter_scope": "Nominal, explicitly uncalibrated source-bound equivalent parameters; not elastic continuum or fabrication acceptance"
+      },
+      "initial_geometry": "All delivered original bodies at the source initial pose.",
+      "dynamic_geometry": "Original retained rigid bodies; declared elastic references and only the listed pair-local flexible contact regions are excluded.",
+      "contact_evidence": "Actual solver contact records remain separate from geometry scope exclusions.",
+      "excluded_claims": [
+        "Deformed original spring surfaces and winding/self-contact clearance are not solved or certified.",
+        "Local stress, fatigue life and strength are not established by the equivalent model.",
+        "Physical clamps, leaves and slotted sleeves achieving the declared preload are not established.",
+        "Uncalibrated geometry/material estimates are not experimental or continuum calibration."
+      ],
+      "signature": "175d24ea306d275169b53f72bb94912a84469216f67690a00a5ca1e563ca036c"
+    }
+  },
+  "pending_tests": [],
+  "unrun_tests": [],
+  "execution_mode": "benchmark",
+  "template_result": true,
+  "complete_instance_pass": true,
+  "source_bindings": {
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/scene.json": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/template_adjustment.json": "7a0e88c7d39100354c674f41059b5b748e93033c0989951dc435067193147934",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/README.md": "d96ff1a835f7186aa0355d3653bc63045fbc9f63eeaba9b968b623d24339b2eb",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/parts.json": "f5a32fb3312f7efe61182cb39029da57d7312e8e0822b2708d64e2ca97ec3cab",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/construction_plan.json": "bde152182ecd19515eb948a9cdaab71d1d01177258bd2bdfde0648a9bba6ec99",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/task.md": "4b8d1c6ade935b35bc0c9587de98b744ec7e9074cab503a43b3e8b1f35348d6e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/criteria.json": "40fd0ed0df603d5047e3519648738fc2ae7ed1aa2f2392cb252d78da0f7f3822",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/mode.json": "964b6ce2cf167bc1b67c0fc78fedb1a22abb7d13036a7ed1a7f4670e11d22ffc",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/template_source/BM13.py": "0e6f7673dcfefa925d5cde6cadf101bbecd639fe06c87e8ad6ddddabe3d8d83b",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/prepared.json": "9f5cdeb9f798ec110add0a5f66b1103d5ccddce9b926adb08ddf3affdceed0b8",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/geometry.json": "4d545eca3fc9e7781863d52a85edc0a2bc4628b24ea0d7b97b620b207c555c07",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-003.obj": "5d48ce54cfed1ae7862eab5cb01f0cdb0edf7061f9f23bba9a891ab6e7c6233e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-002.obj": "f85ea74ba4926218db3b0bd08736a64c0bbded21261089065785263989065b2f",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/model.glb": "e756e6739ec50c28e059f04798491ac47e1f825cb06ac3e5e103a83fe7724550",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-004.obj": "9452e73598242e73954313d1443aa7898bd26e68147838a6087cd96536531a9d",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-001.obj": "eb9f33a7c819ff7fe3b030547ab01c4ef12af4161259fb010c83cddac60cb8bd",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-005.obj": "23c9c503cb9b97117de2d3c2c96cd92c66c19304b92ddbd35c582cdf7e9f5f86",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-002.obj": "0ab6517d3899358b798e60be56074ea103cf3f494558bfd1b787c971c4b9ffe4",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-002.obj": "d6104e637115affd840646b921abc9a16118b64c846d47ef9e3711b46c725089",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-002.obj": "f0f549b283a8061b02df44dd3b1a226d6616b0f6da9c10ee91a5370f752b5fee",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-004.obj": "0dcc3743d0fbd183696b660c864386917fa22c860239dae0890fc3406be628d0",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-001.obj": "8733ce5687be879724a12dcef8611fe0dce5c26431356d9531b6e82ca682ceb4",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-003.obj": "ad39e897d6ca6e1d3ccebdd26b4fff84fc105fde0f3e4883a8320afbcb226d16",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-001.obj": "5d48ce54cfed1ae7862eab5cb01f0cdb0edf7061f9f23bba9a891ab6e7c6233e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-003.obj": "9693f16515b992c5b1626f257ab7cd1933d7bdcb04d87564b4ee9c0bc9160340",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-004-solid-001.obj": "9452e73598242e73954313d1443aa7898bd26e68147838a6087cd96536531a9d",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-001.obj": "580820f3224e0eba023a0431969420b97816aab22a936c97a397778dce55da94",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-001.obj": "c9298f5b8cca918a4fef0b50308e656b7f2b5b7c752964e4da87b527a99f6a3e"
+  },
+  "criteria_sha256": "40fd0ed0df603d5047e3519648738fc2ae7ed1aa2f2392cb252d78da0f7f3822",
+  "template_plan": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/plan.json",
+  "template_review": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/template-review.json",
+  "prepared_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/prepared.json",
+  "execution_implementation": {
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/runtime.py": "3905f8c79b25078975b8554d11f97b4327f402a964954b6cc997a062f6578d70",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/runtime_progress.py": "5b37133b943af5296d58d913e291786e6726309397d867e394cbaac87d81cfb8",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/measurements.py": "d2029c29029de6d10a785de574ac2de7138dd62961040faebeadcce9b213aa33",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/contracts.py": "04a66ca02a9be1e7a02ede68c4d6d34fe98e1f3f49aa65c1fa5f9535e8289f10",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/trace_storage.py": "0c5c7040c6077d067dcd3654415751fa39e77fa90a11bdb2d2a017672d6c8334",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/fixed_component_filter.py": "36596871e13e8ec2335c31f0b597b1e64a320a43271be4d6d4edbed3d95752dd",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_contact_filter.py": "082db50d01fdaa12c00de19b023957340fda946d8a77ff087e23d86588c9337e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_contact_normals.py": "9a9fe30caeaca5bf36d02026d58ececadc0e3ef0b6fdd9967aac910648cf5572",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_capsule_contacts.py": "6f13385ce2d982fd196774686b28662ae08dd9e663024f9d44780108f048c300",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_queries.py": "719a332048ec3b691ff6f818c2f32f923b7bd34006232e967f82885e09bbf8d1",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/source_support.py": "cf788d9741c6df62d096934fcad213f2b846532c5ca007279a087d6b6fe050c1",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/numerical.py": "5134dd8ab38d01b8289dac11301c76ebbddb3c96ade50ed24a94598cd2ea1518",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/equivalent_elasticity.py": "2e58a87c817bf201dde0adfed6852e8709a97b411585371a0b4a0ffda3ea8591",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/equivalent_elastic_compiler.py": "5ff9dfa8120dab65b9e78b87b9159068ee8061ab5c6bafc9747ddbe8501ad2aa",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/equivalent_collision_scope.py": "d7c64bd30f4232f46cff88c9dd55e4560157a9b1a1b9b36cfa8e8ab3d9d87ecd",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/validation_scope.py": "aab8fef5ceb55b2ad91e8a0ae0443f484c59847e5ae7a5b4f6220ff070e02ef6",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/spur_gears.py": "72ee6a72fd56376c5eff7614aac0bdea217bbdf95ef5013f8ab45d2b982d50fb",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/shaft_supports.py": "f8cc4253835fbdb8abcb819b7dbb5247b33e883bbb5d42ab18f66b69fb4c4359",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/measurement_registry.py": "fbe33b73554de58ded38af2da39e76b15ae6d314969c977c4a1b12dc641be7d0",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/alarm_measurements.py": "9e2854f317ddadff61f83cbec9215c6aecba610c140457b2a15a1b88a698839d",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/clock_contacts/contact_collector.py": "b3ba60b67ae2dbe61162f4fb864948a9ac047169f6390ade6d6b61db9b56f2ae",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/clock_contacts/calibration_binding.py": "2d58108bcc5c25a98d4dc2ec60c654f31fcfab349e9cd1a12edba84b19af328e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/clock_contacts/runtime_identity.py": "0792e0ee6a6c709ff356167847bd1eb12d1ff8a1bb46ebd5df48d565ab1c45b3",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/template_workflow.py": "8cb0eb86a74f38e8fe84487f3d0f1a78d9a0792ae04f5ea3734e910a48e4814b",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/template_tasks.py": "355b338b9a91566f478291f797235a4159ce7e62686dd5acc17c2fbe95ae5b79",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/audit.py": "39b6d675786b297197087ca4e3b8490439b372e2019aea9b021820afdbf4c79a",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/geometry.py": "698b2ead886ca95a7aa385803bfd306361385977885838066c0975832270ae89",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/physical_parts.py": "c05b8e926a4d901134a89e2540b1980f49cbf7112e614dd8cc46103e5e586c55",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/static_source_metadata.py": "a1c3516801b62fc438227486526d3b24406e08870e3e0ab14221a8a7042f9c52",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/print_delivery.py": "411d8a17bc3e3f0e4b91fa14af14f9304c29e0c8f08a7b9b4e6b9eb2cd8f9da5",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/simulation_ready_cad_workflow/validation_pipeline/slim_harness/step_delivery.py": "5ceb51c206645c7952c14c04940347801b2199fec4f18ff6f80052048a36cc9a",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/benchmark_templates/actuators.py": "15ab1e7cef641b16dfedae56a4cb3e47e8067dd55ebe3376e8dee9c1c5a2991c",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/benchmark_templates/cad_native.py": "2337b97e6522d65d5c39bc8d770c15df91f7efe4d6c430615b2786e659fa3f8f",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/benchmark_templates/runtime.py": "9ffd68b30a9bd6f42912421f3dabddd70bbcd72d5d746a76db1a00129c5f755f",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/benchmark_templates/legacy_source_laws.py": "327ab2f6c2b0cb262003869db529ba3cbfb58031c161ba0ee1e330db27f4c1a8",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/benchmark_templates/native.py": "48736dcfd7b04e23ea28cc47c234d20016a9b40eeac7875bcc73a8b5b9f4def3",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/benchmark_templates/observations.py": "bc31a029b43714d87a1e74800aa6179f5015abf53400cee65a5b1aa029cad70c",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/benchmark_templates/source_loading.py": "7da3867288421540905ee7c0836ab54ab24aa4c8e859373343eec005a0177df0",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/benchmark_templates/__init__.py": "b11cfb53cc4a2ff9288bc861dc09072def3389fa43ca80b616b6949887f511f2",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/benchmark_templates/fixtures.py": "32b3e88c4fbb5748ab274d9baa39965dee916e67d7fccdc71d53c7af6d4ae63a"
+  },
+  "revision_execution_seconds": 211.52699090295937,
+  "validation_scope": {
+    "schema_version": "slim_validation_scope_v1",
+    "mode": "equivalent_elastic",
+    "display_name": "Functional verification under the equivalent elastic model",
+    "elastic_reference_body_ids": [
+      "pawl_spring"
+    ],
+    "rigid_body_ids": [
+      "bit_shaft",
+      "handle",
+      "pawl",
+      "workbench"
+    ],
+    "flexible_contact_regions": [
+      {
+        "id": "screw_thread_engagement",
+        "body_pair": [
+          "bit_shaft",
+          "workbench"
+        ],
+        "region_owner_body": "bit_shaft",
+        "shape": "cylinder",
+        "axis_origin_source_m": [
+          0.08020000000000001,
+          0.0,
+          0.0
+        ],
+        "axis_direction_source": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "radius_m": 0.0036,
+        "axial_interval_m": [
+          0.0,
+          0.025
+        ],
+        "source_refs": [
+          {
+            "path": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py",
+            "sha256": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+            "locator": "screw() shank / workpiece_block() tapped hole"
+          }
+        ]
+      }
+    ],
+    "body_inventory": {
+      "bit_shaft": {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step",
+        "source_sha256": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+        "source_solid_ids": [
+          "solid_1",
+          "solid_2",
+          "solid_3",
+          "solid_4"
+        ]
+      },
+      "handle": {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step",
+        "source_sha256": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+        "source_solid_ids": [
+          "solid_1",
+          "solid_2"
+        ]
+      },
+      "pawl": {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step",
+        "source_sha256": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+        "source_solid_ids": [
+          "solid_1"
+        ]
+      },
+      "pawl_spring": {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step",
+        "source_sha256": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+        "source_solid_ids": [
+          "solid_1"
+        ]
+      },
+      "workbench": {
+        "source_file": "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step",
+        "source_sha256": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+        "source_solid_ids": [
+          "solid_1",
+          "solid_2",
+          "solid_3"
+        ]
+      }
+    },
+    "source_bindings": {
+      "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-001.step": "ac86468cd31a82b7dd7694d5ab0f466a4a8f6177e9c4f8276205379fc02d4179",
+      "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-002.step": "d5c49760636a1bb823a302f64c11ddb5c4e1d3836a4b1f4d3f50bba086a82367",
+      "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-003.step": "97e6261e6bc8ddcc2a3f7fd39e2a627eb6f58d3ca858debc2328f33fbd8a720d",
+      "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-004.step": "c5525fae5b9308e00441c1ff4fcbc48e678771463c221e22d7cb0605b714299c",
+      "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/body-005.step": "25e69e92b6de5be4597555fdf3199371d942eaa44049e1cbc225a2c3fdd26360",
+      "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/model.py": "a966a1ad888d8761a9bc3902de53b4f3d239d25afa03abb9d8bd5d7d40c94447",
+      "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/design/scene.json": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa"
+    },
+    "model_binding": {
+      "schema_version": "slim_equivalent_model_binding_v1",
+      "source_declaration_sha256": "29666eaada57746ef5ed681fb4c183a112c24af2ce9972d93eb0df3c6b109752",
+      "compiled_declaration_sha256": "db1c4d922262d31c3df8571d0231683849b9934dc2d59c897812d0d4c4511d91",
+      "scene_sha256": "4747c5b5356873ff7b98c5d582bca48431342c27fefd881ee7d935a31f696cfa",
+      "compiler_implementation_sha256": "5ff9dfa8120dab65b9e78b87b9159068ee8061ab5c6bafc9747ddbe8501ad2aa",
+      "parameter_scope": "Nominal, explicitly uncalibrated source-bound equivalent parameters; not elastic continuum or fabrication acceptance"
+    },
+    "initial_geometry": "All delivered original bodies at the source initial pose.",
+    "dynamic_geometry": "Original retained rigid bodies; declared elastic references and only the listed pair-local flexible contact regions are excluded.",
+    "contact_evidence": "Actual solver contact records remain separate from geometry scope exclusions.",
+    "excluded_claims": [
+      "Deformed original spring surfaces and winding/self-contact clearance are not solved or certified.",
+      "Local stress, fatigue life and strength are not established by the equivalent model.",
+      "Physical clamps, leaves and slotted sleeves achieving the declared preload are not established.",
+      "Uncalibrated geometry/material estimates are not experimental or continuum calibration."
+    ],
+    "signature": "175d24ea306d275169b53f72bb94912a84469216f67690a00a5ca1e563ca036c"
+  },
+  "scope": "Existing family-template native tasks; original source geometry audited at 10 Hz saved poses and exact endpoints; no continuous-time claim",
+  "template_evidence_bindings": {
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/audit-1789734574724101983.request.json": "7b656eff64554907162de1c38560e919f304a1cb0d071a08185847dafc90833d",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/audit-1789734574724101983.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/run-1789734751647965879.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/template-review.json": "f6c3920f2e1df7ba2ab4ed2fc3794ed2cd1bef8ae30d8b1e35f134866dc3c319",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/audit-1789734780301316486.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/plan-1789734723853897153.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/audit-1789734574724101983.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/precheck-1789734724146887024.request.json": "ab71b90bd26e71dbc0f2546e023b92e5f0373fbcb27f0918496f35e246b35161",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepare-1789734570671160636.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/run-1789734725927161376.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/audit-1789734777802104661.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/replay-1789734777181262833.request.json": "1b84c9643d4fb7ae04f104c5246da0015b7442a4273c70f5f43673d0ab6a185f",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/audit-1789734777802104661.request.json": "669f95f86fccac5658ac970f7973dba7e4d4bd95208b343c6aff58a922e0e660",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/replay-1789734779660292860.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepare-1789734570671160636.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/audit-1789734780301316486.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/precheck-1789734724146887024.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/run-1789734751647965879.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/plan.json": "d8399b08d3edddede32c71c97a4d35dc22e0da360cd9474f6273f4dadcdb91d3",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/run-1789734751647965879.request.json": "6a6afc54e4768458c894409d332b96f5f89179a0f77f5bc4558040b6d95613e4",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/initial-geometry-audit.json": "f8029d4e52b4002e73598994b62aea13dd0691b27e01fc62f4af41c5bf561f25",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepare-1789734570671160636.request.json": "e35fa62da96d4fa974231103d0847d08f59359f7105586a8f41d308961db3257",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/run-1789734725927161376.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/run-1789734725927161376.request.json": "06bee7022712e04180945e56aa1a70c4748eac555211f582445e41525f4ee455",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/replay-1789734777181262833.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/plan-1789734723853897153.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/audit-1789734780301316486.request.json": "696200b350b273321ed130715221126c2811b623dc0e4af3a400d99b417ec223",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/replay-1789734777181262833.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/audit-1789734777802104661.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/replay-1789734779660292860.request.json": "d4cbf729a2a63cbd7f218792be938b5f6e384e4f92817f5a787b5a5b1204c40c",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/precheck-1789734724146887024.request.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/physical-part-inventory.json": "061bfe7139208397b86768b27d8a03d2be70eccb821fabba229a18bd3486d7e7",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/replay-1789734779660292860.request.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/plan-1789734723853897153.request.json": "63590d030c9a5f449227770266dd3507f72332d13ab11d71160bf1f0691f1033",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/template/BM13.py": "0e6f7673dcfefa925d5cde6cadf101bbecd639fe06c87e8ad6ddddabe3d8d83b",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/prepared.json": "9f5cdeb9f798ec110add0a5f66b1103d5ccddce9b926adb08ddf3affdceed0b8",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet.outcome.json": "c09d5d3c242f7dd447f4c78184a52b6307ece5f99a23cdf67490c8cc09361094",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet.outcome.json": "e7c77c387cb2a2087361a36aaa7b50163c2cd60ea385fcdb3ac083fd060f6b13",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/reviewer_binding/binding_smoke.json": "2ef5ce9a8540ba51024358cfb1eea428d963b94d02e86d65b8de64fa1c99889f",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/reviewer_binding/parameter_sources.json": "a87f9a61348fc5b23673bad3f41a6815325ed171bdf67fdd27c8818f92b2ea5c",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/reviewer_binding/ADAPTER_REVIEW.md": "4a52d7ad27b0e74e595d0b3bc3c2e535b625d443c2efb4b46a569283c185ef11",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/reviewer_binding/binding.py": "d2a68037f5b885c3da24260266c18c037ab7e9df0a6bad160bac66da0c233cc2",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/geometry.json": "4d545eca3fc9e7781863d52a85edc0a2bc4628b24ea0d7b97b620b207c555c07",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-003.obj": "5d48ce54cfed1ae7862eab5cb01f0cdb0edf7061f9f23bba9a891ab6e7c6233e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-002.obj": "f85ea74ba4926218db3b0bd08736a64c0bbded21261089065785263989065b2f",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/model.glb": "e756e6739ec50c28e059f04798491ac47e1f825cb06ac3e5e103a83fe7724550",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-004.obj": "9452e73598242e73954313d1443aa7898bd26e68147838a6087cd96536531a9d",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-001.obj": "eb9f33a7c819ff7fe3b030547ab01c4ef12af4161259fb010c83cddac60cb8bd",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/body-005.obj": "23c9c503cb9b97117de2d3c2c96cd92c66c19304b92ddbd35c582cdf7e9f5f86",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-002.obj": "0ab6517d3899358b798e60be56074ea103cf3f494558bfd1b787c971c4b9ffe4",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-002.obj": "d6104e637115affd840646b921abc9a16118b64c846d47ef9e3711b46c725089",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-002.obj": "f0f549b283a8061b02df44dd3b1a226d6616b0f6da9c10ee91a5370f752b5fee",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-004.obj": "0dcc3743d0fbd183696b660c864386917fa22c860239dae0890fc3406be628d0",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-001.obj": "8733ce5687be879724a12dcef8611fe0dce5c26431356d9531b6e82ca682ceb4",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-001-solid-003.obj": "ad39e897d6ca6e1d3ccebdd26b4fff84fc105fde0f3e4883a8320afbcb226d16",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-003-solid-001.obj": "5d48ce54cfed1ae7862eab5cb01f0cdb0edf7061f9f23bba9a891ab6e7c6233e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-003.obj": "9693f16515b992c5b1626f257ab7cd1933d7bdcb04d87564b4ee9c0bc9160340",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-004-solid-001.obj": "9452e73598242e73954313d1443aa7898bd26e68147838a6087cd96536531a9d",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-002-solid-001.obj": "580820f3224e0eba023a0431969420b97816aab22a936c97a397778dce55da94",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/prepared/geometry/source_components/body-005-solid-001.obj": "c9298f5b8cca918a4fef0b50308e656b7f2b5b7c752964e4da87b527a99f6a3e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/native-model-binding.json": "acabad909eec884b6b421eefd7ac4dfb6ddce2fcd73060254fe08a1fb9085c0e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/summary.json": "2e375da07744e6a2577a3b3f2a9e38c6715e95cbc403cc8447cc85632d590479",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/native-model-binding.json": "299f46f404d6b38c36bbcdb4a63c981aec10d437c6422a93e24a78eb5338eb09",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/summary.json": "83e88f3296c6f319cacddeb2e673407d89fdaf39b2789b4f7569bddf156c6ae6",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/motion.csv": "7bd92241ab825432ea6adffeedd12afd7181df04616d231c3bdb0b5c74cda0de",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/protocol.json": "1afd14b9c22a622a4a6b0cae10ef2c843058d3d418a71cd80b2ac73fe12e5490",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/report.json": "b565eeb11c970731af1a2b4f91bd11140a10b06b09b4c761b1c9005d7df5f297",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/body_poses.jsonl": "619ca75dc879dff96a5526e0e47457f003dd6c2f913b08ef208f839c28da7c4a",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/native-trace.json": "6b921cb0d02e6ddc93a9d21eca151cca6e7066fba4b44390a4586b53647812e0",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/geometry-audit.json": "cf515986497c8ae0f6122190ddd1bfc9e53a019e0492754c5fde0ef81e55fe2c",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/replay-assets.json": "f83862ef558c684887dabe05ab3ebf41bfcf22135583186fce99b4776a76ac37",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/replay/scene.json": "9b49972958524cba6b623f08a5741263988474c60989d7c3b32d768e969916a5",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/replay/original-body-local.glb": "d7e17cf359d21cead6fa00ebaba4103f99beb6c9df0b5f716e8d6140d9fea731",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/normal_ratchet/normal_ratchet/replay/replay.json": "b41eb7cca8f35e6af802b2d2f822dbc06d4ec43d2f39c8d3efbf96d3e403437d",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/motion.csv": "ec6085e96d85d1c4ef3aa40b19696ff0af6ad607b0bc42fa19310ad178518743",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/protocol.json": "e1118daa5e0adcfced34f53d88389fe8b6b2ca9dd542e4057bf3eed39a0d6bf2",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/report.json": "24fd86020c56e8b05d7393a45cea6af7691d1a72b2694b95bb07b036fd8cc2e0",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/body_poses.jsonl": "a7a5b14ba0ab459bcb5a3e8e46249aacf93721ec89b8aa289e7a2ffbdffc3b52",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/native-trace.json": "f761e4c3d1f49aece458e89310474353a590cdbb8b41f1af977766c9fb169dba",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/geometry-audit.json": "60456202e92f06a9cfccbfeb396515487d8298afdf8508b5f102920e692757fd",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/replay-assets.json": "de8cca6e97fa5931aac91d1693c1fc6469eca793a9f1cc274c4ad41058b8ebc2",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/replay/scene.json": "bc58a56fb8cd22f406c9b39cf15065cc9c95259b5accfbf9795599f8af1be609",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/replay/original-body-local.glb": "d7e17cf359d21cead6fa00ebaba4103f99beb6c9df0b5f716e8d6140d9fea731",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/tests/loaded_ratchet/loaded_ratchet/replay/replay.json": "7acf11ac2a0e555bb7b935a9ad4a3b5a16820bd969de1101c518aceeb59c4825",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/binding_checks/fill01/precheck.json": "80a5a5e8c436838f84ddaff95f8aa3fb41c22cd25f51fcb15b99d399af6f79e5",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/binding_checks/fill01/normal_ratchet/native-model-binding.json": "acabad909eec884b6b421eefd7ac4dfb6ddce2fcd73060254fe08a1fb9085c0e",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/runs/r01/template_runs/a001/binding_checks/fill01/loaded_ratchet/native-model-binding.json": "299f46f404d6b38c36bbcdb4a63c981aec10d437c6422a93e24a78eb5338eb09",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t004_harness_prepare/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t004_harness_prepare/events.jsonl": "5aa28f6e0e3c8e7c286667f6b84a39d4013be271fe4f35790342041eb3f11280",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t004_harness_prepare/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t004_harness_prepare/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t005_harness_audit/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t005_harness_audit/events.jsonl": "81399ada1dd0587832dd18fda012871d4a5edd0006788175314e23eedd9662cf",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t005_harness_audit/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t005_harness_audit/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t007_harness_plan/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t007_harness_plan/events.jsonl": "1cad4b21044b6d682c0a8cee9a6e08819dd36be558d9ecd450f41a8b0111db0c",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t007_harness_plan/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t007_harness_plan/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t008_harness_precheck/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t008_harness_precheck/events.jsonl": "31ad96c763e47107de9631fdc6ad2a81962da051f563a0e75ad7e01523513b47",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t008_harness_precheck/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t008_harness_precheck/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t009_harness_run/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t009_harness_run/events.jsonl": "c516cadee0d1ea25ba4b6a1e6b0fba9635acf73438eae92f13ec258e9d82eb74",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t009_harness_run/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t009_harness_run/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t010_harness_run/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t010_harness_run/events.jsonl": "4d3b9f63207a767ab75661ea6b10845d262b926737c26aaf717f955b4b43dcf1",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t010_harness_run/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t010_harness_run/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t011_harness_replay/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t011_harness_replay/events.jsonl": "46b98831f840eb17b1a6e722c3928fcf91795721b353b238cde37cbae9ef4086",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t011_harness_replay/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t011_harness_replay/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t012_harness_audit/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t012_harness_audit/events.jsonl": "c991e7f71cf33bd302ee979d842e74a291aff031fe9c0c017787e911778d6a05",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t012_harness_audit/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t012_harness_audit/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t013_harness_replay/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t013_harness_replay/events.jsonl": "d4352aaca27fb46c7a1c55c129ce1d3749ad3cebe78a6746717d884c9823e2ad",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t013_harness_replay/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t013_harness_replay/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t014_harness_audit/program.json": "07dc5785563e4d3598701b8bc0acd60a4aaf9ffc11dc8b8a9654210cf2607cfe",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t014_harness_audit/events.jsonl": "9e0505a258536716325bc7295f1bf606bfe2e43c9334485fd1798fa8b1892883",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t014_harness_audit/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/user/cad-harness/.runtime_runs/worktrees/main-review/.runtime_runs/benchmark_evaluation/full15_0917/fable/BM13/workspace/.runtime_runs/projects/f51h_0917_bm13/worker_turns/t014_harness_audit/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

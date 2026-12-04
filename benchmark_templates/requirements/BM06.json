@@ -1,0 +1,14 @@
+{
+  "family_id": "BM06",
+  "machine": "BM06 Folding clothes drying rack",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM06-F01: Deploy the drying rack in the normal way, and check whether the left and right frames can open together and lift the drying surface above them.\nBM06-F03: Leave it untouched after deploying, and check whether the rack stands stably without tipping over.\nBM06-F04: Operate in reverse to fold the rack, and check whether the drying surface can lower and the frames can fold to the required stowed state; it must not fall apart or lose ground support during the whole process.",
+  "observations_text": "Operate the deploy or fold part; record the frame angles, drying surface height, ground support condition and the size after folding.",
+  "source_task_ids": [
+    "BM06-F01",
+    "BM06-F03",
+    "BM06-F04"
+  ],
+  "user_overrides": []
+}

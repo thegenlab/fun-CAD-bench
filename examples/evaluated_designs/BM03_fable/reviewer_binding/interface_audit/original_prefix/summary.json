@@ -1,0 +1,21 @@
+{
+  "family_id": "BM03",
+  "variant": "default",
+  "source_task_ids": [
+    "BM03-F01",
+    "BM03-F03",
+    "BM03-F04",
+    "BM03-F05"
+  ],
+  "trials": [
+    {
+      "id": "continuous_wiping",
+      "status": "binding_or_execution_error",
+      "checks": [],
+      "functional_pass": null,
+      "error": "AttributeError: 'NativeModel' object has no attribute 'ports'"
+    }
+  ],
+  "harness_certified": false,
+  "started_at_unix": 1789581025.3479526
+}

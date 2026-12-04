@@ -1,0 +1,14 @@
+{
+  "family_id": "BM54",
+  "machine": "BM54 Reversible double-pawl ratchet wrench",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM54-F01: select the first rotation direction and swing the handle back and forth; check that the working direction drives the wrench head and the return swing does not carry the wrench head back.\nBM54-F03: operate the reverser in the normal way and swing back and forth again; check that the working direction is reversed and the return stroke still does not carry the wrench head back.\nBM54-F06: apply the specified resistance to the wrench head and reciprocate continuously in each direction; check that the one-way driving relation above is still correct.",
+  "observations_text": "Operate the handle and the reverser; record how much the wrench head turned, how much it backed off on the return stroke, and how much rotational resistance was applied.",
+  "source_task_ids": [
+    "BM54-F01",
+    "BM54-F03",
+    "BM54-F06"
+  ],
+  "user_overrides": []
+}

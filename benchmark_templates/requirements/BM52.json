@@ -1,0 +1,14 @@
+{
+  "family_id": "BM52",
+  "machine": "BM52 Ratchet hand-crank winch",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM52-F01: turn the handle so the transmission drives the drum to wind in the rope; check that it also winds in under the specified load.\nBM52-F03: stop cranking and let the handle rotate back or apply a reverse torque to the drum; check that the ratchet holds the load and the drum does not reverse by itself.\nBM52-F05: release the check in the normal way so the rope pays out in a controlled manner; then restore the check and verify that it holds the load again and winding in can continue.",
+  "observations_text": "Operate the handle and the release part; record the drum rotation, the load travel distance, and whether it slips down after stopping.",
+  "source_task_ids": [
+    "BM52-F01",
+    "BM52-F03",
+    "BM52-F05"
+  ],
+  "user_overrides": []
+}

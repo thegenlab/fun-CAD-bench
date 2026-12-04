@@ -1,0 +1,70 @@
+{
+  "family_id": "BM03",
+  "whole_template_constructed": true,
+  "variant": "default",
+  "source_task_ids": [
+    "BM03-F01",
+    "BM03-F03",
+    "BM03-F04",
+    "BM03-F05"
+  ],
+  "planned_interface_groups": 1,
+  "native_requested": true,
+  "robustness_verdict": "requires_human_review_of_source_mapping_and_phase_calls",
+  "mechanical_missing_features": [],
+  "unresolved_adaptation": [],
+  "trial_interfaces": [
+    {
+      "trial": "continuous_wiping",
+      "status": "model_or_interface_error",
+      "error": "AttributeError: 'NativeModel' object has no attribute 'ports'"
+    }
+  ],
+  "phase_calls": [
+    {
+      "probe_id": "phase_001",
+      "original_stages": [
+        {
+          "trial": "continuous_wiping",
+          "start_s": 0.0,
+          "end_s": 4.8,
+          "task_ids": [
+            "BM03-F01",
+            "BM03-F03",
+            "BM03-F04",
+            "BM03-F05"
+          ]
+        }
+      ],
+      "kind": "bounded_interface_call_on_fresh_original_model",
+      "not_original_full_trial": true,
+      "status": "interface_call_error",
+      "error": "AttributeError: 'NativeModel' object has no attribute 'ports'",
+      "traceback": "Traceback (most recent call last):\n  File \"/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/audit_interfaces.py\", line 193, in run_probe\n    model = build_trial_model(binding, source, step, protocol, trial)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/benchmark_templates/runtime.py\", line 258, in build_trial_model\n    return binding.build_model(Path(source_dir), step_s, protocol)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/user/experiments/benchmark_20260917_fable51/bm03_wiper_fable51/workspace/.runtime_runs/projects/bm03_wiper_fable51/runs/r01/template_runs/a001/reviewer_binding/binding.py\", line 32, in build_model\n    model.ports[\"input\"] = Actuator(\n    ^^^^^^^^^^^\nAttributeError: 'NativeModel' object has no attribute 'ports'\n",
+      "attribution": "judge_to_classify_program_error_vs_source_numerical_or_mechanical_failure",
+      "wall_s": 0.12506719678640366
+    }
+  ],
+  "original_prefix": {
+    "family_id": "BM03",
+    "variant": "default",
+    "source_task_ids": [
+      "BM03-F01",
+      "BM03-F03",
+      "BM03-F04",
+      "BM03-F05"
+    ],
+    "trials": [
+      {
+        "id": "continuous_wiping",
+        "status": "binding_or_execution_error",
+        "checks": [],
+        "functional_pass": null,
+        "error": "AttributeError: 'NativeModel' object has no attribute 'ports'"
+      }
+    ],
+    "harness_certified": false,
+    "started_at_unix": 1789581025.3479526
+  },
+  "wall_s": 0.7474514059722424
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "slim_construction_plan_v1",
+  "family_id": "BM03",
+  "design": "crank-rocker four-bar windshield wiper, single arm",
+  "mandatory_core_functions": {
+    "BM03-F01": "Continuous rotation of the input shaft produces repeated back-and-forth wiping over the required angular range (geometric sweep 75.57 deg, tested threshold 70 deg).",
+    "BM03-F03": "The wiper returns to the same reference angle every time the input completes a full turn (tolerance 3 deg).",
+    "BM03-F04": "Repeated cycles (3 full input turns) accumulate no drift of the return position.",
+    "BM03-F05": "All four pivots stay engaged (max separation 0.5 mm) and the input keeps advancing under a finite torque, i.e. no jamming."
+  },
+  "explicit_task_numbers": "The prompt gives no numeric requirement; all thresholds are constructor decisions recorded in template_adjustment.json and OPERATING.md.",
+  "test_plan": {
+    "owner": "BM03 family template filled by the Harness reviewer",
+    "trial": "continuous_wiping",
+    "original_plan": {
+      "period_s": 1.6, "repeats": 3, "input_speed_rad_s": 4.71238898038469,
+      "input_torque_nm": 0.3, "gain": 0.05, "sweep_rad": 1.2217304763960306,
+      "return_tolerance_rad": 0.05235987755982989, "min_input_turn_rad": 6.233185307179586,
+      "max_joint_separation_m": 0.0005
+    },
+    "revisions": [
+      {
+        "when": "before the first full development simulation",
+        "change": "input_speed_rad_s pi -> 1.5 pi (30 rpm -> 45 rpm), period_s 2.4 -> 1.6",
+        "reason": "cost probe measured about 17 ms per 1 ms solver step (mesh-mesh contact checks of shafts inside bores); 45 rpm is a realistic low-speed wiper setting and shortens the 3-cycle trial from 7.2 s to 4.8 s, keeping it well inside the 300 s wall limit. Core semantics (three complete cycles, same-phase return, engaged links, finite torque) unchanged."
+      }
+    ],
+    "scene_tests": "empty by design; template owns the functional tests"
+  },
+  "permitted_test_adjustments": [
+    "period_s / repeats (duration and sampling) may change for simulation cost as long as repeats >= 2",
+    "input_torque_nm and gain may change within the same finite-torque speed drive",
+    "sweep_rad may be lowered toward the geometric sweep margin only with the geometric value reported; the wiping range must remain a full back-and-forth cycle",
+    "return_tolerance_rad and max_joint_separation_m are observation tolerances and may not be widened to hide drift or separation"
+  ],
+  "supported_physical_abstractions": {
+    "ideal_revolute_joints": "four Slim revolute joints with support declarations bound to real shafts/bores; bearing friction and clearance dynamics are not resolved",
+    "rigid_bodies": "parts with no relative motion are grouped (bracket + motor housing; shaft + crank + pin; shaft + arm + pin + blade holder + rubber)",
+    "contacts": "all original solids keep native contact; the design keeps clearance so none is expected",
+    "not_used": ["equivalent_elasticity", "spur_gears", "flexible joints"]
+  },
+  "unsupported_claims": [
+    "blade-to-glass pressure and rubber drag are not simulated (2 mm running clearance)",
+    "motor electromagnetics, gearbox and park switch are not modelled",
+    "no strength, wear or fatigue claim for any part"
+  ],
+  "cost_strategy": "5 bodies, 12 solids, no expected contacts; probe the trial cost before the full development simulation; keep period/repeats compact if the 300 s wall limit is approached."
+}

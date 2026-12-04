@@ -1,0 +1,1231 @@
+{
+  "language": "en",
+  "version": "2026-09-16",
+  "family_count": 46,
+  "scope": "The approved 46-family construction input catalog; BM63-BM65 and pending extensions are not additional registered base families.",
+  "composition": "Fixed mechanical task and common CAD brief; Harness rules and experiment configuration remain separate.",
+  "families": [
+    {
+      "family_id": "BM01",
+      "title_en": "Hinged toolbox",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM01.txt",
+      "task_ids": [
+        "BM01-F01",
+        "BM01-F03",
+        "BM01-F04"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM01.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Opening angle is an instance parameter; no new numerical target is imposed."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM02",
+      "title_en": "Rack-and-pinion gate",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM02.txt",
+      "task_ids": [
+        "BM02-F01",
+        "BM02-F02",
+        "BM02-F04",
+        "BM02-F05"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM02.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Travel, load and transmission dimensions are filled for the actual design."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM03",
+      "title_en": "Four-bar windshield wiper",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM03.txt",
+      "task_ids": [
+        "BM03-F01",
+        "BM03-F03",
+        "BM03-F04",
+        "BM03-F05"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM03.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "No linkage dimensions or input speed are prescribed by this draft."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM04",
+      "title_en": "Hand-cranked egg beater",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM04.txt",
+      "task_ids": [
+        "BM04-F01",
+        "BM04-F03",
+        "BM04-F06"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM04.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Beater dimensions, transmission details and resistance are instance-dependent."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM05",
+      "title_en": "Automatically locking utility knife",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM05.txt",
+      "task_ids": [
+        "BM05-F01",
+        "BM05-F03",
+        "BM05-F05"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM05.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The two extension lengths are filled from the selected design and task parameters."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM06",
+      "title_en": "Folding drying rack",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM06.txt",
+      "task_ids": [
+        "BM06-F01",
+        "BM06-F03",
+        "BM06-F04"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM06.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "No particular linkage layout, rack size or additional load test is imposed."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM07",
+      "title_en": "Pedal-driven cargo bicycle",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM07.txt",
+      "task_ids": [
+        "BM07-F01",
+        "BM07-F03",
+        "BM07-F04",
+        "BM07-F05"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM07.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The run controller must choose two-wheel or three-wheel before comparative runs, as required by Notion section 7.6. That selection must be identical across compared models. Bell sound evidence retains its existing separate evidence boundary; no sound certification is inferred from CAD."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM08",
+      "title_en": "Pedal-operated trash bin",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM08.txt",
+      "task_ids": [
+        "BM08-F01",
+        "BM08-F04"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM08.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Do not prescribe a particular pedal linkage or return mechanism."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM09",
+      "title_en": "Purely mechanical alarm clock",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM09.txt",
+      "task_ids": [
+        "BM09-F01",
+        "BM09-F06",
+        "BM09-F07",
+        "BM09-F09"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM09.json",
+        "notion_url": "internal-spec",
+        "notion_section": "0 and 7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Based on Notion's actual shared alarm-clock task plus BM09 functions. The no-acoustic-test and optional-second-hand clauses follow the explicit repository user_overrides and current user agreement."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM10",
+      "title_en": "Kitchen tongs",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM10.txt",
+      "task_ids": [
+        "BM10-F01",
+        "BM10-F04"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM10.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The tongs may be moved as a whole during lifting; no autonomous manipulator is required."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM11",
+      "title_en": "Retractable ballpoint pen",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM11.txt",
+      "task_ids": [
+        "BM11-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM11.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The locking mechanism is a design choice; software toggling is not a substitute for the mechanism."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM12",
+      "title_en": "Nail clipper",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM12.txt",
+      "task_ids": [
+        "BM12-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM12.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Do not add cutting-force or material-fracture requirements beyond the source task."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM13",
+      "title_en": "One-way ratcheting screwdriver",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM13.txt",
+      "task_ids": [
+        "BM13-F01",
+        "BM13-F04"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM13.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Only one working direction is required here; reversible selection belongs to BM54."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM14",
+      "title_en": "Linearly actuated scissor lift",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM14.txt",
+      "task_ids": [
+        "BM14-F01",
+        "BM14-F03"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM14.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "No particular screw, actuator dimensions or self-locking solution is prescribed."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM15",
+      "title_en": "Equal-arm balance",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM15.txt",
+      "task_ids": [
+        "BM15-F01",
+        "BM15-F02",
+        "BM15-F06"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM15.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The mass difference, calibration range and tolerances are instance parameters; the prompt does not invent their values."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM16",
+      "title_en": "Toggle clamp or press",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM16.txt",
+      "task_ids": [
+        "BM16-F01",
+        "BM16-F03",
+        "BM16-F05",
+        "BM16-F06"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM16.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Before comparative runs, select clamp, locking pliers or press, whether self-locking is required, and the permitted normal release method. Locking pliers require self-locking. Do not demand both handle release and a separate release trigger, or let an observed failure redefine the chosen variant."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM17",
+      "title_en": "Dry piston-pump mechanism",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM17.txt",
+      "task_ids": [
+        "BM17-F01",
+        "BM17-F04"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM17.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Preserve the explicit dry-mechanism scope."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM18",
+      "title_en": "Three-digit mechanical combination lock",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM18.txt",
+      "task_ids": [
+        "BM18-F01",
+        "BM18-F04",
+        "BM18-F05"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM18.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Do not impose a particular numeric code from a historical example."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM19",
+      "title_en": "Two-digit mechanical counter",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM19.txt",
+      "task_ids": [
+        "BM19-F01",
+        "BM19-F07"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM19.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The two specified carry transitions are part of the source task, not example thresholds."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM20",
+      "title_en": "Three-ball batch dispenser",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM20.txt",
+      "task_ids": [
+        "BM20-F01",
+        "BM20-F02"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM20.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "This is the base task. Notion marks BM20-E01 low gravity as a pending extension. Current BM20.py nevertheless includes that extension in its trial list; this mismatch must be resolved before treating this family draft as launch-ready. No task has been silently removed from the executable template."
+      ],
+      "pending_extension_task_ids": [
+        "BM20-E01"
+      ]
+    },
+    {
+      "family_id": "BM21",
+      "title_en": "Gravity-powered timer",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM21.txt",
+      "task_ids": [
+        "BM21-F01",
+        "BM21-F06"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM21.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Do not import the 9-11 second window or a particular mechanism from a historical instance unless explicitly selected for the run."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM22",
+      "title_en": "Crank-slider pushrod",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM22.txt",
+      "task_ids": [
+        "BM22-F01",
+        "BM22-F04"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM22.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Three cycles are explicitly required; dimensions and load are not invented."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM23",
+      "title_en": "Gravity-pawl ratchet turntable",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM23.txt",
+      "task_ids": [
+        "BM23-F01",
+        "BM23-F03"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM23.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "This is the base task. Notion marks BM23-E01 low gravity as a pending extension, while current BM23.py includes it in the trial list. Resolve this mismatch before declaring this family launch-ready; do not silently edit the public template."
+      ],
+      "pending_extension_task_ids": [
+        "BM23-E01"
+      ]
+    },
+    {
+      "family_id": "BM24",
+      "title_en": "Sliding-bolt door",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM24.txt",
+      "task_ids": [
+        "BM24-F01",
+        "BM24-F02"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM24.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "No unsupported requirement for the bolt to detach or for an additional latch is added."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM25",
+      "title_en": "Three-stage gear reducer",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM25.txt",
+      "task_ids": [
+        "BM25-F01",
+        "BM25-F05"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM25.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The same task text is used for the standard Benchmark and full-contact custom ablation. Flexible-model permissions, full-contact restrictions and time limits belong to the experiment configuration, not this mechanical task text."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM42",
+      "title_en": "Desktop Display Turntable",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM42.txt",
+      "task_ids": [
+        "BM42-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM42.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The source does not specify a numerical manual-force limit or centering tolerance."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM45",
+      "title_en": "Small Swing Door",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM45.txt",
+      "task_ids": [
+        "BM45-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM45.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM47",
+      "title_en": "Tilting Desktop Mirror Stand",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM47.txt",
+      "task_ids": [
+        "BM47-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM47.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Angle locking is not required by the source and is not part of the base task."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM49",
+      "title_en": "Folding Wall Hook",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM49.txt",
+      "task_ids": [
+        "BM49-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM49.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "A hanging-load test remains pending review and is not included in the base task."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM50",
+      "title_en": "Spring Clothespin",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM50.txt",
+      "task_ids": [
+        "BM50-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM50.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The test-piece geometry and load are referenced but not numerically defined in the supplied requirement; they must come from the original task."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM51",
+      "title_en": "Mechanical Scissors",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM51.txt",
+      "task_ids": [
+        "BM51-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM51.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The required opening angle is not numerically defined in the supplied requirement and needs the original task.",
+        "The base task covers opening and closing; it does not establish that the scissors can cut through material."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM52",
+      "title_en": "Ratchet Hand Winch",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM52.txt",
+      "task_ids": [
+        "BM52-F01",
+        "BM52-F03",
+        "BM52-F05"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM52.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The supplied requirement does not give numerical load, reverse-torque, transmission-ratio, or allowable-backslide values."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM53",
+      "title_en": "Spring Latch Door Handle Lock",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM53.txt",
+      "task_ids": [
+        "BM53-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM53.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM54",
+      "title_en": "Reversible Dual-Pawl Ratchet Wrench",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM54.txt",
+      "task_ids": [
+        "BM54-F01",
+        "BM54-F03",
+        "BM54-F06"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM54.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The source names a dual-pawl wrench but does not prescribe a detailed pawl layout.",
+        "The rotational resistance and allowable return motion are not numerically defined in the supplied requirement."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM56",
+      "title_en": "Full-Cycle Ratchet Crimping Pliers",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM56.txt",
+      "task_ids": [
+        "BM56-F01",
+        "BM56-F03",
+        "BM56-F08"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM56.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The supplied requirement does not numerically define resistance, travel, compression force, or cycle count.",
+        "This is a mechanism task; successful operation does not establish metal-forming or electrical-connection quality."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM57",
+      "title_en": "Geneva Indexing Table with an Overload Clutch",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM57.txt",
+      "task_ids": [
+        "BM57-F01",
+        "BM57-F04",
+        "BM57-F06"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM57.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The 90° step is explicit; load, disturbance, clutch threshold, and positioning tolerance are not numerically defined in the supplied requirement."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM58",
+      "title_en": "Shopping Trolley with a Folding Handle",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM58.txt",
+      "task_ids": [
+        "BM58-F01",
+        "BM58-F03"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM58.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Only handle folding is confirmed; whole-trolley folding remains pending review and is not required by the base task.",
+        "The basket load and handle-angle limits are not numerically defined in the supplied requirement."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM59",
+      "title_en": "Mechanical 4×4×4 Twist Puzzle Cube",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM59.txt",
+      "task_ids": [
+        "BM59-F01",
+        "BM59-F02",
+        "BM59-F05"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM59.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "Inner-layer operation is required separately from outer-layer operation.",
+        "The supplied requirement does not give numerical turning-angle tolerances or a prescribed move sequence."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM60",
+      "title_en": "Twin-Cylinder Engine Linkage",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM60.txt",
+      "task_ids": [
+        "BM60-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM60.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The supplied requirement leaves the piston phase relationship and strokes to the design; no numerical values are added.",
+        "The base task concerns mechanical transmission and does not require combustion or engine power generation."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "BM62",
+      "title_en": "Four-Station Intermittent Indexing Table",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/BM62.txt",
+      "task_ids": [
+        "BM62-F01"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/BM62.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The new-task prompt retains the four-station requirement in the Notion task title. The historical source instance still needs its actual station count checked; that uncertainty does not silently change the new task to an arbitrary number of stations. Dwell duration and positioning tolerance remain instance parameters."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "W05",
+      "title_en": "Synchronized Parallel Gripper",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/W05.txt",
+      "task_ids": [
+        "W05-F01",
+        "W05-F05"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/W05.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "W05-E01 is a pending peg-in-hole extension and is excluded from the base task and task_ids.",
+        "The excluded extension uses a supplied translation stage to move the gripper; it must not be interpreted as a base requirement for autonomous transport.",
+        "The supplied requirement does not numerically define opening range, test-piece geometry, holding load, or permitted slip."
+      ],
+      "pending_extension_task_ids": [
+        "W05-E01"
+      ]
+    },
+    {
+      "family_id": "W07",
+      "title_en": "Releasable Reduction Winch with Reverse Locking",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/W07.txt",
+      "task_ids": [
+        "W07-F01",
+        "W07-F04",
+        "W07-F06"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/W07.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The supplied requirement does not numerically define the load, transmission relationship, reverse torque, or permissible backslide."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "W09",
+      "title_en": "Baby Stroller",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/W09.txt",
+      "task_ids": [
+        "W09-F01",
+        "W09-F05",
+        "W09-F07"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/W09.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "W09-F07 remains conditional on a folding feature; folding is not made mandatory.",
+        "The load, braking threshold, and stability tolerances are not numerically defined in the supplied requirement."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "W10",
+      "title_en": "Height-Adjustable Tilting Worktable",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/W10.txt",
+      "task_ids": [
+        "W10-F01",
+        "W10-F04",
+        "W10-F06"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/W10.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The height range, tilt range, load, and allowable drift are referenced but not numerically defined in the supplied requirement."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "W11",
+      "title_en": "Coin Sorting and Counting Machine",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/W11.txt",
+      "task_ids": [
+        "W11-F01",
+        "W11-F07"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/W11.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The coin types, dimensions, feed conditions, and permitted pause range are not numerically defined in the supplied requirement."
+      ],
+      "pending_extension_task_ids": []
+    },
+    {
+      "family_id": "W12",
+      "title_en": "Music Box with Interchangeable Tunes",
+      "language": "en",
+      "version": "2026-09-16",
+      "prompt_file": "benchmark_templates/prompts/W12.txt",
+      "task_ids": [
+        "W12-F01",
+        "W12-F06"
+      ],
+      "approval": {
+        "status": "approved_by_user",
+        "date": "2026-09-16",
+        "scope": "Register the fixed English construction input; no mechanical acceptance or experiment launch."
+      },
+      "source": {
+        "requirements": "benchmark_templates/requirements/W12.json",
+        "notion_url": "internal-spec",
+        "notion_section": "7.2",
+        "notion_last_edited_at": "2026-09-16T05:19:00.332Z"
+      },
+      "variant_notes": [
+        "The source permits either normal power input or winding; neither is selected here as an additional restriction.",
+        "Physical listening is required for melody recognition; mechanical motion alone does not establish that outcome.",
+        "The supplied requirement does not specify tunes, tempo, or acoustic acceptance values."
+      ],
+      "pending_extension_task_ids": []
+    }
+  ]
+}

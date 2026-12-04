@@ -1,0 +1,14 @@
+{
+  "family_id": "BM15",
+  "machine": "BM15 Equal-arm balance",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM15-F01: Put equally heavy things on both sides, and after it rests check whether the balance settles close to balance.\nBM15-F02: Make the left side heavier and then the right side heavier, and check whether the beam tilts toward the heavier side; after the added weight is removed whether it returns to level, and whether the two pans can still hang freely while tilted.\nBM15-F06: Make the left side x grams heavier than the right, and check whether the pointer correctly shows this x-gram weight difference.",
+  "observations_text": "Place or remove weights on the two pans; record the actual weight difference between the two sides, beam tilt, pan posture, pointer reading and stability.",
+  "source_task_ids": [
+    "BM15-F01",
+    "BM15-F02",
+    "BM15-F06"
+  ],
+  "user_overrides": []
+}

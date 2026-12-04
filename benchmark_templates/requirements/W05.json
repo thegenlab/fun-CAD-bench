@@ -1,0 +1,14 @@
+{
+  "family_id": "W05",
+  "machine": "W05 Synchronous parallel gripper",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "W05-F01: use a single normal operation end to clamp and open the two jaws, and repeat opening and closing; check whether the motions of the two sides are synchronous and symmetric, whether the clamping faces stay parallel, whether the opening range is sufficient, whether the specimen can be gripped, and whether the jaws move along their guides.\nW05-F05: after gripping the specimen, apply the specified load and check whether the specimen slips out.\nW05-E01(insertion extension, to be verified): grip a pin shaft and let the given moving stage push the whole gripper toward the hole, with the pushing force not exceeding the upper limit. Starting from aligned, slightly laterally offset and slightly tilted positions, do insert - hold - withdraw; check whether the insertion is deep enough, what the maximum pushing force is, and whether it jams or fails to hold. The pin must enter the hole through actual contact; its position and angle must not be specified directly.",
+  "observations_text": "Operate the gripper; record the travel of the two jaws, the angle between the clamping faces, the clamping force and the specimen sliding.\n Insertion setup: first fix the hole plate position and the insertion direction, then fill in the pin and hole dimensions, chamfer, clearance, friction, how much it is offset/tilted at the start, as well as the pushing force upper limit, the insertion depth and the test time. The moving stage does the feeding in, which does not count as the gripper being able to carry things by itself. All groups use the same parameter selection rule.",
+  "source_task_ids": [
+    "W05-F01",
+    "W05-F05",
+    "W05-E01"
+  ],
+  "user_overrides": []
+}

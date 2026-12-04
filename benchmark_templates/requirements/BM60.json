@@ -1,0 +1,12 @@
+{
+  "family_id": "BM60",
+  "machine": "BM60 Two-cylinder engine transmission (Medium-03)",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM60-F01: rotate the crankshaft continuously and see whether the two pistons are driven to reciprocate together; check that the order of their motions and their respective strokes match the design, and that they do not leave the guides or jam against each other during the process.",
+  "observations_text": "Rotate the crankshaft; record the positions of the two pistons, the order of their motions and their strokes. This only tests the transmission and does not require the engine to do combustion work.",
+  "source_task_ids": [
+    "BM60-F01"
+  ],
+  "user_overrides": []
+}

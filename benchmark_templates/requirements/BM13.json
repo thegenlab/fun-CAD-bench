@@ -1,0 +1,13 @@
+{
+  "family_id": "BM13",
+  "machine": "BM13 One-way screwdriver",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM13-F01: Turn the handle back and forth, and check whether the screwdriver bit advances in the working direction time after time.\nBM13-F04: Apply the specified rotational resistance to the screwdriver bit, then turn the handle back and forth, and check whether it keeps advancing in the working direction.",
+  "observations_text": "Operate the handle; record how much the bit turned in total, how much the bit backed off when the handle turned back, and the applied rotational resistance.",
+  "source_task_ids": [
+    "BM13-F01",
+    "BM13-F04"
+  ],
+  "user_overrides": []
+}

@@ -1,0 +1,14 @@
+{
+  "family_id": "W07",
+  "machine": "W07 Reverse-lock and releasable reduction winch",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "W07-F01: crank the handle under the specified load to wind in the rope; check whether the load can be lifted, and whether the reduction ratio, speed and torque relations between the input and the drum meet the requirements.\nW07-F04: stop cranking, then apply a reverse-rotating force to the drum; check whether the load is held and the rope does not pay out by itself.\nW07-F06: release the reverse lock in the normal way so the rope pays out in a controlled manner; after re-engagement, check whether it can lock against reversal and wind in again.",
+  "observations_text": "Operate the handle and the release part; record how much the handle/drum turned, how far the load moved, whether it slips down after stopping, and whether the release and re-locking succeed.",
+  "source_task_ids": [
+    "W07-F01",
+    "W07-F04",
+    "W07-F06"
+  ],
+  "user_overrides": []
+}

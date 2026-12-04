@@ -1,0 +1,13 @@
+{
+  "family_id": "BM22",
+  "machine": "BM22 Slider-crank push rod",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM22-F01: With no load, turn the crank continuously so that the push rod goes back and forth for three periods. Check whether the forward and backward distances are sufficient, whether each period returns to the start, and whether it stalls in the middle.\nBM22-F04: Apply the specified load, repeat the round trips above, and check that it still covers the required distance.",
+  "observations_text": "Turn the crank; record the slider position, the number of round trips, the travel of each stroke and the applied load.",
+  "source_task_ids": [
+    "BM22-F01",
+    "BM22-F04"
+  ],
+  "user_overrides": []
+}

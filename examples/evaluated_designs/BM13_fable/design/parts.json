@@ -1,0 +1,111 @@
+{
+  "description": "One-way ratcheting screwdriver: sliding-pawl ratchet head on a grip handle, driving a 1/4 inch hex bit seated in an M6 screw held by a fixed workpiece block.",
+  "parts": [
+    {
+      "name": "base_plate",
+      "body": "workbench",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "base_plate:solid_1"
+      ]
+    },
+    {
+      "name": "drive_shank",
+      "body": "bit_shaft",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "drive_shank:solid_1"
+      ]
+    },
+    {
+      "name": "grip_handle",
+      "body": "handle",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "grip_handle:solid_1"
+      ]
+    },
+    {
+      "name": "handle_support",
+      "body": "workbench",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "handle_support:solid_1"
+      ]
+    },
+    {
+      "name": "hex_bit",
+      "body": "bit_shaft",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "hex_bit:solid_1"
+      ]
+    },
+    {
+      "name": "pawl",
+      "body": "pawl",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "pawl:solid_1"
+      ]
+    },
+    {
+      "name": "pawl_spring",
+      "body": "pawl_spring",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "pawl_spring:solid_1"
+      ]
+    },
+    {
+      "name": "ratchet_head",
+      "body": "handle",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "ratchet_head:solid_1"
+      ]
+    },
+    {
+      "name": "ratchet_wheel",
+      "body": "bit_shaft",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "ratchet_wheel:solid_1"
+      ]
+    },
+    {
+      "name": "screw",
+      "body": "bit_shaft",
+      "role": "dynamic",
+      "source_solid_count": 1,
+      "source_members": [
+        "screw:solid_1"
+      ]
+    },
+    {
+      "name": "workpiece_block",
+      "body": "workbench",
+      "role": "fixed",
+      "source_solid_count": 1,
+      "source_members": [
+        "workpiece_block:solid_1"
+      ]
+    }
+  ],
+  "body_sources": {
+    "bit_shaft": "body-001.step",
+    "handle": "body-002.step",
+    "pawl": "body-003.step",
+    "pawl_spring": "body-004.step",
+    "workbench": "body-005.step"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "family_id": "BM03",
+  "machine": "BM03 Four-bar wiper",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM03-F01: Let the drive shaft rotate continuously, and check whether the wiper can swing back and forth and sweep the required angle range.\nBM03-F03: Check whether the wiper can return to its original position when it swings back.\nBM03-F04: Run for several cycles continuously, and check whether the wiper drifts further and further off and fails to return to the original position.\nBM03-F05: The linkage rods must not come apart during the motion and must not jam each other.",
+  "observations_text": "Turn the drive shaft; record the angles at which the wiper swings to the two ends, where it returns each time, and the number of round trips.",
+  "source_task_ids": [
+    "BM03-F01",
+    "BM03-F03",
+    "BM03-F04",
+    "BM03-F05"
+  ],
+  "user_overrides": []
+}

@@ -1,0 +1,471 @@
+{
+  "schema_version": "slim_scene_v1",
+  "units": "mm",
+  "bodies": [
+    {
+      "id": "base_frame",
+      "source": "body-001.step",
+      "fixed": true,
+      "density_kg_m3": 2700.0,
+      "color": [
+        0.3,
+        0.34,
+        0.38
+      ]
+    },
+    {
+      "id": "coupler_link",
+      "source": "body-002.step",
+      "fixed": false,
+      "density_kg_m3": 2700.0,
+      "color": [
+        0.83,
+        0.74,
+        0.3
+      ]
+    },
+    {
+      "id": "drive_crank",
+      "source": "body-003.step",
+      "fixed": false,
+      "density_kg_m3": 7800.0,
+      "color": [
+        0.85,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "windshield_glass",
+      "source": "body-004.step",
+      "fixed": true,
+      "density_kg_m3": 2500.0,
+      "color": [
+        0.62,
+        0.8,
+        0.9
+      ]
+    },
+    {
+      "id": "wiper_rocker",
+      "source": "body-005.step",
+      "fixed": false,
+      "density_kg_m3": 2700.0,
+      "color": [
+        0.16,
+        0.5,
+        0.72
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "id": "crank_bearing",
+      "type": "revolute",
+      "body_a": "drive_crank",
+      "body_b": "base_frame",
+      "anchor": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "region_a": {
+        "points": [
+          [
+            0.0,
+            0.0,
+            -8.0
+          ],
+          [
+            0.0,
+            0.0,
+            12.0
+          ]
+        ],
+        "radius": 5.6
+      },
+      "region_b": {
+        "points": [
+          [
+            0.0,
+            0.0,
+            -8.0
+          ],
+          [
+            0.0,
+            0.0,
+            12.0
+          ]
+        ],
+        "radius": 5.6
+      },
+      "support": {
+        "shaft": {
+          "body": "drive_crank",
+          "center": [
+            0.0,
+            0.0,
+            2.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 5.0,
+          "length": 20.0
+        },
+        "bore": {
+          "body": "base_frame",
+          "center": [
+            0.0,
+            0.0,
+            2.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 5.3,
+          "length": 20.0
+        },
+        "max_clearance": 0.3
+      }
+    },
+    {
+      "id": "crank_pin_joint",
+      "type": "revolute",
+      "body_a": "drive_crank",
+      "body_b": "coupler_link",
+      "anchor": [
+        28.153846153846153,
+        10.361512763373993,
+        25.0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "region_a": {
+        "points": [
+          [
+            28.153846153846153,
+            10.361512763373993,
+            22.0
+          ],
+          [
+            28.153846153846153,
+            10.361512763373993,
+            28.0
+          ]
+        ],
+        "radius": 4.6
+      },
+      "region_b": {
+        "points": [
+          [
+            28.153846153846153,
+            10.361512763373993,
+            22.0
+          ],
+          [
+            28.153846153846153,
+            10.361512763373993,
+            28.0
+          ]
+        ],
+        "radius": 4.6
+      },
+      "support": {
+        "shaft": {
+          "body": "drive_crank",
+          "center": [
+            28.153846153846153,
+            10.361512763373993,
+            25.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 4.0,
+          "length": 6.0
+        },
+        "bore": {
+          "body": "coupler_link",
+          "center": [
+            28.153846153846153,
+            10.361512763373993,
+            25.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 4.3,
+          "length": 6.0
+        },
+        "max_clearance": 0.3
+      }
+    },
+    {
+      "id": "coupler_pin_joint",
+      "type": "revolute",
+      "body_a": "wiper_rocker",
+      "body_b": "coupler_link",
+      "anchor": [
+        122.0,
+        44.899888641287276,
+        25.0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "region_a": {
+        "points": [
+          [
+            122.0,
+            44.899888641287276,
+            22.0
+          ],
+          [
+            122.0,
+            44.899888641287276,
+            28.0
+          ]
+        ],
+        "radius": 4.6
+      },
+      "region_b": {
+        "points": [
+          [
+            122.0,
+            44.899888641287276,
+            22.0
+          ],
+          [
+            122.0,
+            44.899888641287276,
+            28.0
+          ]
+        ],
+        "radius": 4.6
+      },
+      "support": {
+        "shaft": {
+          "body": "wiper_rocker",
+          "center": [
+            122.0,
+            44.899888641287276,
+            25.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 4.0,
+          "length": 6.0
+        },
+        "bore": {
+          "body": "coupler_link",
+          "center": [
+            122.0,
+            44.899888641287276,
+            25.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 4.3,
+          "length": 6.0
+        },
+        "max_clearance": 0.3
+      }
+    },
+    {
+      "id": "wiper_pivot_bearing",
+      "type": "revolute",
+      "body_a": "wiper_rocker",
+      "body_b": "base_frame",
+      "anchor": [
+        100.0,
+        0.0,
+        11.0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "region_a": {
+        "points": [
+          [
+            100.0,
+            0.0,
+            -8.0
+          ],
+          [
+            100.0,
+            0.0,
+            30.0
+          ]
+        ],
+        "radius": 5.6
+      },
+      "region_b": {
+        "points": [
+          [
+            100.0,
+            0.0,
+            -8.0
+          ],
+          [
+            100.0,
+            0.0,
+            30.0
+          ]
+        ],
+        "radius": 5.6
+      },
+      "support": {
+        "shaft": {
+          "body": "wiper_rocker",
+          "center": [
+            100.0,
+            0.0,
+            11.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 5.0,
+          "length": 38.0
+        },
+        "bore": {
+          "body": "base_frame",
+          "center": [
+            100.0,
+            0.0,
+            11.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 5.3,
+          "length": 38.0
+        },
+        "max_clearance": 0.3
+      }
+    }
+  ],
+  "gravity_m_s2": [
+    0,
+    -9.81,
+    0
+  ],
+  "authoring_sources": [
+    "model.py",
+    "OPERATING.md",
+    "assembly.step",
+    "construction_plan.json",
+    "template_adjustment.json",
+    "DEVELOPMENT_EVIDENCE.md",
+    "parts.json"
+  ],
+  "tests": [
+    {
+      "id": "continuous_wiping_dev",
+      "purpose": "Construction diagnostic mirroring the BM03 continuous_wiping trial: bounded-torque speed drive on the input shaft for three protocol periods from the delivered park pose; count complete wipe cycles, joint engagement and input progress. Not a template result and not a certificate.",
+      "duration_s": 4.800000000000001,
+      "step_s": 0.001,
+      "inputs": [
+        {
+          "joint": "crank_bearing",
+          "mode": "speed",
+          "value": 4.71238898038469,
+          "max_effort": 0.3,
+          "gain": 0.05,
+          "start_s": 0,
+          "end_s": 4.800000000000001
+        }
+      ],
+      "loads": [],
+      "assertions": [
+        {
+          "id": "complete_sweeps",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "At least three complete back-and-forth wipe cycles: both legs >= 70 deg and each cycle returning within 3 deg of its start.",
+          "expression": "cycles(signal('wiper_rocker.angle.z_rad'), 1.2217304763960306, 0.05235987755982989) >= 3"
+        },
+        {
+          "id": "input_progress",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "The input shaft advances at least three near-full turns under the finite torque (no jamming).",
+          "expression": "span(signal('crank_bearing.coordinate')) >= 3 * 6.233185307179586"
+        },
+        {
+          "id": "finite_input_effort",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "Only the input shaft is driven and its torque never exceeds the declared bound.",
+          "expression": "max(abs(signal('input.crank_bearing.effort'))) <= 0.3 + 1e-9"
+        },
+        {
+          "id": "crank_bearing_engaged",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "The finite pivot connection stays engaged for the whole run.",
+          "expression": "min(signal('crank_bearing.active')) >= 1"
+        },
+        {
+          "id": "crank_pin_joint_engaged",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "The finite pivot connection stays engaged for the whole run.",
+          "expression": "min(signal('crank_pin_joint.active')) >= 1"
+        },
+        {
+          "id": "coupler_pin_joint_engaged",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "The finite pivot connection stays engaged for the whole run.",
+          "expression": "min(signal('coupler_pin_joint.active')) >= 1"
+        },
+        {
+          "id": "wiper_pivot_bearing_engaged",
+          "criterion_ids": [
+            "task"
+          ],
+          "purpose": "The finite pivot connection stays engaged for the whole run.",
+          "expression": "min(signal('wiper_pivot_bearing.active')) >= 1"
+        }
+      ]
+    }
+  ]
+}

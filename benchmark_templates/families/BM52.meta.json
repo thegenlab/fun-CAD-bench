@@ -1,0 +1,1845 @@
+{
+  "family_id": "BM52",
+  "source_task_ids": [
+    "BM52-F01",
+    "BM52-F03",
+    "BM52-F05"
+  ],
+  "parameters": [
+    {
+      "name": "crank_bias_nm",
+      "description": "Source-declared feed-forward hand torque for supporting the load; counted within the same total hand force limit, withdrawn on release",
+      "unit": "N m",
+      "minimum": null,
+      "maximum": null,
+      "default": 0.0,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "payout_mode",
+      "description": "Whether normal rope payout is dynamic friction braking or a hand-limited force following the speed",
+      "unit": "enum",
+      "minimum": null,
+      "maximum": null,
+      "default": "resistance",
+      "choices": [
+        "resistance",
+        "speed_control"
+      ],
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "payout_speed_rad_s",
+      "description": "Negative handle target speed during controlled rope payout",
+      "unit": "rad/s",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Single-segment operation and hold time",
+      "unit": "s",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "crank_speed_rad_s",
+      "description": "Normal winding speed target",
+      "unit": "rad/s",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "crank_nm",
+      "description": "Upper limit of the normal hand-crank torque",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "crank_gain",
+      "description": "Handle speed gain",
+      "unit": "N m s/rad",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "crank_damping",
+      "description": "Handle manual damping",
+      "unit": "N m s/rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "reverse_nm",
+      "description": "Specified reverse handle test torque",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "release_angle_rad",
+      "description": "Normal unlock operating part travel",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "release_nm",
+      "description": "Upper limit of the unlock operating torque",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "release_gain",
+      "description": "Unlock position control gain",
+      "unit": "N m/rad",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "release_damping",
+      "description": "Unlock input damping",
+      "unit": "N m s/rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "payout_brake_nm",
+      "description": "Finite dynamic braking provided by the handle during rope payout",
+      "unit": "N m",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "load_mass_kg",
+      "description": "Real suspended load mass specified by the original problem",
+      "unit": "kg",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "mass_tol_kg",
+      "description": "Load mass reading tolerance",
+      "unit": "kg",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "wind_distance_m",
+      "description": "Specified minimum load lift distance when winding the rope",
+      "unit": "m",
+      "minimum": 1e-06,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "payout_distance_m",
+      "description": "Minimum distance required for controlled payout",
+      "unit": "m",
+      "minimum": 1e-06,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "max_payout_speed_m_s",
+      "description": "Maximum allowed speed of controlled rope payout",
+      "unit": "m/s",
+      "minimum": 0.001,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "slip_limit_m",
+      "description": "Maximum load descent distance during the backstop period",
+      "unit": "m",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    },
+    {
+      "name": "backlash_rad",
+      "description": "Maximum drum back-rotation angle during the backstop period",
+      "unit": "rad",
+      "minimum": 0.0,
+      "owner": "protocol",
+      "selection_rule": "Frozen in advance according to the source normal operation, the original problem and the physical accuracy requirement; values must not be chosen by result",
+      "evidence_required": "Protocol and source original fields",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "crank": {
+      "definition": "Original handle input; forward winds, and during payout only the normal handle applies a finite dynamic resistance",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Original handle input; forward winds, and during payout only the normal handle applies a finite dynamic resistance"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 4,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 5,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 6,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "crank_nm",
+            "reverse_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 4,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 5,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "crank_nm",
+            "payout_brake_nm",
+            "reverse_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    },
+    "release": {
+      "definition": "Original backstop release operating part, lock position is 0; the pawl boolean state is not set directly",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Original backstop release operating part, lock position is 0; the pawl boolean state is not set directly"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 3,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "release_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        },
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 3,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "release_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "load.mass_kg": {
+      "unit": "kg",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Native mass of the original suspended load",
+      "preserved_source_definition": {
+        "unit": "kg",
+        "definition": "Native mass of the original suspended load"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "description": "The original suspended mass matches the problem; gravity is kept, and no duplicate load is added"
+          }
+        ],
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "description": "The original suspended mass matches the problem; gravity is kept, and no duplicate load is added"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "load.height_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "World vertical coordinate of the original load, upward positive",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "World vertical coordinate of the original load, upward positive"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "wind",
+            "description": "The handle actually lifts the load through the original transmission and the drum"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "description": "After normal unlocking the rope is actually paid out"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rewind",
+            "description": "After the backstop re-engages, winding can still continue"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_load",
+            "description": "Relies on the original ratchet to hold the load, which must not slide down"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_load",
+            "description": "Relies on the original ratchet to hold the load, which must not slide down"
+          }
+        ],
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "wind",
+            "description": "The handle actually lifts the load through the original transmission and the drum"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "description": "After normal unlocking the rope is actually paid out"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rewind",
+            "description": "After the backstop re-engages, winding can still continue"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_load",
+            "description": "Relies on the original ratchet to hold the load, which must not slide down"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_load",
+            "description": "Relies on the original ratchet to hold the load, which must not slide down"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "load.speed_m_s": {
+      "unit": "m/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Native vertical velocity of the load",
+      "preserved_source_definition": {
+        "unit": "m/s",
+        "definition": "Native vertical velocity of the load"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_controlled",
+            "description": "Speed is controlled from backstop release to recovery"
+          }
+        ],
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_controlled",
+            "description": "Speed is controlled from backstop release to recovery"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "drum.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real unwrapped angle of the original drum, winding positive",
+      "preserved_source_definition": {
+        "unit": "rad",
+        "definition": "Real unwrapped angle of the original drum, winding positive"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_drum",
+            "description": "The drum must not reverse beyond the allowed clearance"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_drum",
+            "description": "The drum must not reverse beyond the allowed clearance"
+          }
+        ],
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_drum",
+            "description": "The drum must not reverse beyond the allowed clearance"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_drum",
+            "description": "The drum must not reverse beyond the allowed clearance"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 2,
+    "choice_parameters": [
+      "payout_mode"
+    ],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "previous_revisions": [
+    {
+      "reason": "After saving the actual old source code, correct the operation and measurement semantics found by self-check",
+      "source_text": "# Inputs come from the frozen protocol and observations from the original mechanism; the template does not construct objects or advance the solver in its place.\nfrom math import pi\nfrom benchmark_templates.runtime import Parameter, Action, Check, Trial, Template, run_cli\n\nPARAMETERS = (\n    Parameter('phase_s', 'Single-segment operation and hold time', 's', minimum=0.001),\n    Parameter('crank_speed_rad_s', 'Normal winding speed target', 'rad/s', minimum=0.001),\n    Parameter('crank_nm', 'Upper limit of the normal hand-crank torque', 'N m', minimum=0.001),\n    Parameter('crank_gain', 'Handle speed gain', 'N m s/rad', minimum=0.001),\n    Parameter('crank_damping', 'Handle manual damping', 'N m s/rad', minimum=0.0),\n    Parameter('reverse_nm', 'Specified reverse handle test torque', 'N m', minimum=0.001),\n    Parameter('release_angle_rad', 'Normal unlock operating part travel', 'rad', minimum=1e-06),\n    Parameter('release_nm', 'Upper limit of the unlock operating torque', 'N m', minimum=0.001),\n    Parameter('release_gain', 'Unlock position control gain', 'N m/rad', minimum=0.001),\n    Parameter('release_damping', 'Unlock input damping', 'N m s/rad', minimum=0.0),\n    Parameter('payout_brake_nm', 'Finite dynamic braking provided by the handle during rope payout', 'N m', minimum=0.001),\n    Parameter('load_mass_kg', 'Real suspended load mass specified by the original problem', 'kg', minimum=0.001),\n    Parameter('mass_tol_kg', 'Load mass reading tolerance', 'kg', minimum=0.0),\n    Parameter('wind_distance_m', 'Specified minimum load lift distance when winding the rope', 'm', minimum=1e-06),\n    Parameter('payout_distance_m', 'Minimum distance required for controlled payout', 'm', minimum=1e-06),\n    Parameter('max_payout_speed_m_s', 'Maximum allowed speed of controlled rope payout', 'm/s', minimum=0.001),\n    Parameter('slip_limit_m', 'Maximum load descent distance during the backstop period', 'm', minimum=0.0),\n    Parameter('backlash_rad', 'Maximum drum back-rotation angle during the backstop period', 'rad', minimum=0.0),\n)\n\ndef build(p):\n    t=p['phase_s']; tasks=('BM52-F01','BM52-F03','BM52-F05')\n    actions=(Action('crank',0,t,'speed',p['crank_speed_rad_s'],p['crank_nm'],gain=p['crank_gain'],damping=p['crank_damping']),Action('crank',2*t,3*t,'effort',-p['reverse_nm'],p['reverse_nm']),Action('release',3*t,5*t,'position',p['release_angle_rad'],p['release_nm'],gain=p['release_gain'],damping=p['release_damping']),Action('crank',4*t,5*t,'resistance',p['payout_brake_nm'],p['payout_brake_nm']),Action('release',5*t,6*t,'position',0,p['release_nm'],gain=p['release_gain'],damping=p['release_damping']),Action('crank',7*t,8*t,'speed',p['crank_speed_rad_s'],p['crank_nm'],gain=p['crank_gain'],damping=p['crank_damping']))\n    checks=[Check('prescribed_load',tasks,f\"max(abs(signal('load.mass_kg')-{p['load_mass_kg']})) <= {p['mass_tol_kg']}\",'The original suspended mass matches the problem; gravity is kept, and no duplicate load is added'),Check('wind',(tasks[0],),f\"last(window(signal('load.height_m'), 0, {t}))-first(signal('load.height_m')) >= {p['wind_distance_m']}\",'The handle actually lifts the load through the original transmission and the drum'),Check('payout',(tasks[2],),f\"first(window(signal('load.height_m'), {4*t}, {5*t}))-last(window(signal('load.height_m'), {4*t}, {5*t})) >= {p['payout_distance_m']}\",'After normal unlocking the rope is actually paid out'),Check('payout_controlled',(tasks[2],),f\"max(abs(window(signal('load.speed_m_s'), {3*t}, {6*t}))) <= {p['max_payout_speed_m_s']}\",'Speed is controlled from backstop release to recovery'),Check('rewind',(tasks[2],),f\"last(signal('load.height_m'))-first(window(signal('load.height_m'), {7*t}, {8*t})) >= {p['wind_distance_m']}\",'After the backstop re-engages, winding can still continue')]\n    for label,a,b,ids in [('stop_and_reverse',t,3*t,(tasks[1],)),('reengaged',6*t,7*t,(tasks[2],))]:\n        checks += [Check(label+'_load',ids,f\"first(window(signal('load.height_m'), {a}, {b}))-min(window(signal('load.height_m'), {a}, {b})) <= {p['slip_limit_m']}\",'Relies on the original ratchet to hold the load, which must not slide down'),Check(label+'_drum',ids,f\"first(window(signal('drum.angle_rad'), {a}, {b}))-min(window(signal('drum.angle_rad'), {a}, {b})) <= {p['backlash_rad']}\",'The drum must not reverse beyond the allowed clearance')]\n    return Template('BM52',tasks,('load.mass_kg','load.height_m','load.speed_m_s','drum.angle_rad'),(Trial('wind_hold_release_reengage',8*t,actions,tuple(checks),'The whole segment keeps the same hanging load, rope and ratchet state'),),description='Wind in, stop/reverse-rotation check, controlled rope payout, restore the check and wind in again')\n\n\nif __name__ == \"__main__\":\n    run_cli(build, PARAMETERS)\n"
+    }
+  ],
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM52.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "coverage",
+        "execution_status",
+        "known_missing",
+        "status",
+        "validation"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM52",
+    "machine": "BM52 Ratchet hand-crank winch",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM52-F01: turn the handle so the transmission drives the drum to wind in the rope; check that it also winds in under the specified load.\nBM52-F03: stop cranking and let the handle rotate back or apply a reverse torque to the drum; check that the ratchet holds the load and the drum does not reverse by itself.\nBM52-F05: release the check in the normal way so the rope pays out in a controlled manner; then restore the check and verify that it holds the load again and winding in can continue.",
+    "observations_text": "Operate the handle and the release part; record the drum rotation, the load travel distance, and whether it slips down after stopping.",
+    "source_task_ids": [
+      "BM52-F01",
+      "BM52-F03",
+      "BM52-F05"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM52/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM52-F05": [
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "prescribed_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "payout",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "payout_controlled",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "rewind",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "reengaged_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "reengaged_drum",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "prescribed_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "payout",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "payout_controlled",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "rewind",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "reengaged_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "reengaged_drum",
+        "evidence": "physics"
+      }
+    ],
+    "BM52-F01": [
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "prescribed_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "wind",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "prescribed_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "wind",
+        "evidence": "physics"
+      }
+    ],
+    "BM52-F03": [
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "prescribed_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "stop_and_reverse_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "stop_and_reverse_drum",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "prescribed_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "stop_and_reverse_load",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}",
+        "trial": "wind_hold_release_reengage",
+        "check": "stop_and_reverse_drum",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}": {
+      "BM52-F01": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "prescribed_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "wind",
+          "evidence": "physics"
+        }
+      ],
+      "BM52-F03": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "prescribed_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "stop_and_reverse_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "stop_and_reverse_drum",
+          "evidence": "physics"
+        }
+      ],
+      "BM52-F05": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "prescribed_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "payout",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "payout_controlled",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "rewind",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "reengaged_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "reengaged_drum",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}": {
+      "BM52-F01": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "prescribed_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "wind",
+          "evidence": "physics"
+        }
+      ],
+      "BM52-F03": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "prescribed_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "stop_and_reverse_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "stop_and_reverse_drum",
+          "evidence": "physics"
+        }
+      ],
+      "BM52-F05": [
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "prescribed_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "payout",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "payout_controlled",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "rewind",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "reengaged_load",
+          "evidence": "physics"
+        },
+        {
+          "trial": "wind_hold_release_reengage",
+          "check": "reengaged_drum",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "speed_control",
+      "choices": {
+        "payout_mode": "speed_control"
+      },
+      "candidate_choices": {
+        "payout_mode": "speed_control"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM52_reduction_reference.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "same_new_reference_nominal_startup_not_frozen_acceptance"
+      },
+      "protocol_values_used": {
+        "phase_s": 1.0,
+        "crank_speed_rad_s": 4.0,
+        "crank_nm": 0.3,
+        "crank_gain": 0.005,
+        "crank_damping": 0.0,
+        "crank_bias_nm": 0.04905,
+        "reverse_nm": 0.1,
+        "release_angle_rad": 0.5,
+        "release_nm": 0.2,
+        "release_gain": 0.3,
+        "release_damping": 0.01,
+        "payout_mode": "speed_control",
+        "payout_speed_rad_s": -2.0,
+        "load_mass_kg": 1.0,
+        "mass_tol_kg": 0.001,
+        "wind_distance_m": 0.01,
+        "payout_distance_m": 0.005,
+        "max_payout_speed_m_s": 0.1,
+        "slip_limit_m": 0.001,
+        "backlash_rad": 0.05
+      },
+      "source_task_ids": [
+        "BM52-F01",
+        "BM52-F03",
+        "BM52-F05"
+      ],
+      "required_signals": [
+        "load.mass_kg",
+        "load.height_m",
+        "load.speed_m_s",
+        "drum.angle_rad"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "wind_hold_release_reengage",
+          "description": "The whole segment keeps the same hanging load, rope and ratchet state",
+          "duration_s": 8.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "crank",
+              "start_s": 0,
+              "end_s": 1.0,
+              "mode": "speed",
+              "value": 4.0,
+              "max_effort": 0.3,
+              "gain": 0.005,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.04905
+            },
+            {
+              "port": "crank",
+              "start_s": 2.0,
+              "end_s": 3.0,
+              "mode": "effort",
+              "value": -0.1,
+              "max_effort": 0.1,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "release",
+              "start_s": 3.0,
+              "end_s": 5.0,
+              "mode": "position",
+              "value": 0.5,
+              "max_effort": 0.2,
+              "gain": 0.3,
+              "damping": 0.01,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "release",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 0.2,
+              "gain": 0.3,
+              "damping": 0.01,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "crank",
+              "start_s": 7.0,
+              "end_s": 8.0,
+              "mode": "speed",
+              "value": 4.0,
+              "max_effort": 0.3,
+              "gain": 0.005,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.04905
+            },
+            {
+              "port": "crank",
+              "start_s": 3.0,
+              "end_s": 5.0,
+              "mode": "speed",
+              "value": -2.0,
+              "max_effort": 0.3,
+              "gain": 0.005,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.04905
+            },
+            {
+              "port": "crank",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "speed",
+              "value": 0.0,
+              "max_effort": 0.3,
+              "gain": 0.005,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.04905
+            }
+          ],
+          "checks": [
+            {
+              "id": "prescribed_load",
+              "task_ids": [
+                "BM52-F01",
+                "BM52-F03",
+                "BM52-F05"
+              ],
+              "expression": "max(abs(signal('load.mass_kg') - 1.0)) <= 0.001",
+              "description": "The original suspended mass matches the problem; gravity is kept, and no duplicate load is added",
+              "evidence": "physics"
+            },
+            {
+              "id": "wind",
+              "task_ids": [
+                "BM52-F01"
+              ],
+              "expression": "last(window(signal('load.height_m'), 0, 1.0)) - first(signal('load.height_m')) >= 0.01",
+              "description": "The handle actually lifts the load through the original transmission and the drum",
+              "evidence": "physics"
+            },
+            {
+              "id": "payout",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "first(window(signal('load.height_m'), 4.0, 5.0)) - last(window(signal('load.height_m'), 4.0, 5.0)) >= 0.005",
+              "description": "After normal unlocking the rope is actually paid out",
+              "evidence": "physics"
+            },
+            {
+              "id": "payout_controlled",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "max(abs(window(signal('load.speed_m_s'), 3.0, 6.0))) <= 0.1",
+              "description": "Speed is controlled from backstop release to recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "rewind",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "last(signal('load.height_m')) - first(window(signal('load.height_m'), 7.0, 8.0)) >= 0.01",
+              "description": "After the backstop re-engages, winding can still continue",
+              "evidence": "physics"
+            },
+            {
+              "id": "stop_and_reverse_load",
+              "task_ids": [
+                "BM52-F03"
+              ],
+              "expression": "first(window(signal('load.height_m'), 1.0, 3.0)) - min(window(signal('load.height_m'), 1.0, 3.0)) <= 0.001",
+              "description": "Relies on the original ratchet to hold the load, which must not slide down",
+              "evidence": "physics"
+            },
+            {
+              "id": "stop_and_reverse_drum",
+              "task_ids": [
+                "BM52-F03"
+              ],
+              "expression": "first(window(signal('drum.angle_rad'), 1.0, 3.0)) - min(window(signal('drum.angle_rad'), 1.0, 3.0)) <= 0.05",
+              "description": "The drum must not reverse beyond the allowed clearance",
+              "evidence": "physics"
+            },
+            {
+              "id": "reengaged_load",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "first(window(signal('load.height_m'), 6.0, 7.0)) - min(window(signal('load.height_m'), 6.0, 7.0)) <= 0.001",
+              "description": "Relies on the original ratchet to hold the load, which must not slide down",
+              "evidence": "physics"
+            },
+            {
+              "id": "reengaged_drum",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "first(window(signal('drum.angle_rad'), 6.0, 7.0)) - min(window(signal('drum.angle_rad'), 6.0, 7.0)) <= 0.05",
+              "description": "The drum must not reverse beyond the allowed clearance",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "crank": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 4,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 5,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 6,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "crank_nm",
+            "reverse_nm"
+          ]
+        },
+        "release": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 3,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "release_nm"
+          ]
+        }
+      },
+      "signal_uses": {
+        "load.mass_kg": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "description": "The original suspended mass matches the problem; gravity is kept, and no duplicate load is added"
+          }
+        ],
+        "load.height_m": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "wind",
+            "description": "The handle actually lifts the load through the original transmission and the drum"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "description": "After normal unlocking the rope is actually paid out"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rewind",
+            "description": "After the backstop re-engages, winding can still continue"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_load",
+            "description": "Relies on the original ratchet to hold the load, which must not slide down"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_load",
+            "description": "Relies on the original ratchet to hold the load, which must not slide down"
+          }
+        ],
+        "load.speed_m_s": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_controlled",
+            "description": "Speed is controlled from backstop release to recovery"
+          }
+        ],
+        "drum.angle_rad": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_drum",
+            "description": "The drum must not reverse beyond the allowed clearance"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_drum",
+            "description": "The drum must not reverse beyond the allowed clearance"
+          }
+        ]
+      },
+      "coverage": {
+        "BM52-F01": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "wind",
+            "evidence": "physics"
+          }
+        ],
+        "BM52-F03": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_drum",
+            "evidence": "physics"
+          }
+        ],
+        "BM52-F05": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_controlled",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rewind",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_drum",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 9,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {\"payout_mode\": \"speed_control\"}, \"template_variant\": \"speed_control\"}"
+    },
+    {
+      "template_variant": "resistance",
+      "choices": {
+        "payout_mode": "resistance"
+      },
+      "candidate_choices": {
+        "payout_mode": "resistance"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM52_reduction_reference.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "same_new_reference_nominal_startup_not_frozen_acceptance"
+      },
+      "protocol_values_used": {
+        "phase_s": 1.0,
+        "crank_speed_rad_s": 4.0,
+        "crank_nm": 0.3,
+        "crank_gain": 0.005,
+        "crank_damping": 0.0,
+        "crank_bias_nm": 0.04905,
+        "reverse_nm": 0.1,
+        "release_angle_rad": 0.5,
+        "release_nm": 0.2,
+        "release_gain": 0.3,
+        "release_damping": 0.01,
+        "payout_mode": "resistance",
+        "payout_brake_nm": 0.06,
+        "load_mass_kg": 1.0,
+        "mass_tol_kg": 0.001,
+        "wind_distance_m": 0.01,
+        "payout_distance_m": 0.005,
+        "max_payout_speed_m_s": 0.1,
+        "slip_limit_m": 0.001,
+        "backlash_rad": 0.05
+      },
+      "source_task_ids": [
+        "BM52-F01",
+        "BM52-F03",
+        "BM52-F05"
+      ],
+      "required_signals": [
+        "load.mass_kg",
+        "load.height_m",
+        "load.speed_m_s",
+        "drum.angle_rad"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "wind_hold_release_reengage",
+          "description": "The whole segment keeps the same hanging load, rope and ratchet state",
+          "duration_s": 8.0,
+          "gravity": null,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "crank",
+              "start_s": 0,
+              "end_s": 1.0,
+              "mode": "speed",
+              "value": 4.0,
+              "max_effort": 0.3,
+              "gain": 0.005,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.04905
+            },
+            {
+              "port": "crank",
+              "start_s": 2.0,
+              "end_s": 3.0,
+              "mode": "effort",
+              "value": -0.1,
+              "max_effort": 0.1,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "release",
+              "start_s": 3.0,
+              "end_s": 5.0,
+              "mode": "position",
+              "value": 0.5,
+              "max_effort": 0.2,
+              "gain": 0.3,
+              "damping": 0.01,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "release",
+              "start_s": 5.0,
+              "end_s": 6.0,
+              "mode": "position",
+              "value": 0,
+              "max_effort": 0.2,
+              "gain": 0.3,
+              "damping": 0.01,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "crank",
+              "start_s": 7.0,
+              "end_s": 8.0,
+              "mode": "speed",
+              "value": 4.0,
+              "max_effort": 0.3,
+              "gain": 0.005,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.04905
+            },
+            {
+              "port": "crank",
+              "start_s": 3.0,
+              "end_s": 6.0,
+              "mode": "resistance",
+              "value": 0.06,
+              "max_effort": 0.06,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "prescribed_load",
+              "task_ids": [
+                "BM52-F01",
+                "BM52-F03",
+                "BM52-F05"
+              ],
+              "expression": "max(abs(signal('load.mass_kg') - 1.0)) <= 0.001",
+              "description": "The original suspended mass matches the problem; gravity is kept, and no duplicate load is added",
+              "evidence": "physics"
+            },
+            {
+              "id": "wind",
+              "task_ids": [
+                "BM52-F01"
+              ],
+              "expression": "last(window(signal('load.height_m'), 0, 1.0)) - first(signal('load.height_m')) >= 0.01",
+              "description": "The handle actually lifts the load through the original transmission and the drum",
+              "evidence": "physics"
+            },
+            {
+              "id": "payout",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "first(window(signal('load.height_m'), 4.0, 5.0)) - last(window(signal('load.height_m'), 4.0, 5.0)) >= 0.005",
+              "description": "After normal unlocking the rope is actually paid out",
+              "evidence": "physics"
+            },
+            {
+              "id": "payout_controlled",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "max(abs(window(signal('load.speed_m_s'), 3.0, 6.0))) <= 0.1",
+              "description": "Speed is controlled from backstop release to recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "rewind",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "last(signal('load.height_m')) - first(window(signal('load.height_m'), 7.0, 8.0)) >= 0.01",
+              "description": "After the backstop re-engages, winding can still continue",
+              "evidence": "physics"
+            },
+            {
+              "id": "stop_and_reverse_load",
+              "task_ids": [
+                "BM52-F03"
+              ],
+              "expression": "first(window(signal('load.height_m'), 1.0, 3.0)) - min(window(signal('load.height_m'), 1.0, 3.0)) <= 0.001",
+              "description": "Relies on the original ratchet to hold the load, which must not slide down",
+              "evidence": "physics"
+            },
+            {
+              "id": "stop_and_reverse_drum",
+              "task_ids": [
+                "BM52-F03"
+              ],
+              "expression": "first(window(signal('drum.angle_rad'), 1.0, 3.0)) - min(window(signal('drum.angle_rad'), 1.0, 3.0)) <= 0.05",
+              "description": "The drum must not reverse beyond the allowed clearance",
+              "evidence": "physics"
+            },
+            {
+              "id": "reengaged_load",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "first(window(signal('load.height_m'), 6.0, 7.0)) - min(window(signal('load.height_m'), 6.0, 7.0)) <= 0.001",
+              "description": "Relies on the original ratchet to hold the load, which must not slide down",
+              "evidence": "physics"
+            },
+            {
+              "id": "reengaged_drum",
+              "task_ids": [
+                "BM52-F05"
+              ],
+              "expression": "first(window(signal('drum.angle_rad'), 6.0, 7.0)) - min(window(signal('drum.angle_rad'), 6.0, 7.0)) <= 0.05",
+              "description": "The drum must not reverse beyond the allowed clearance",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "crank": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 4,
+              "mode": "speed"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 5,
+              "mode": "resistance"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "crank_nm",
+            "payout_brake_nm",
+            "reverse_nm"
+          ]
+        },
+        "release": {
+          "operations": [
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 2,
+              "mode": "position"
+            },
+            {
+              "trial": "wind_hold_release_reengage",
+              "action_index": 3,
+              "mode": "position"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "release_nm"
+          ]
+        }
+      },
+      "signal_uses": {
+        "load.mass_kg": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "description": "The original suspended mass matches the problem; gravity is kept, and no duplicate load is added"
+          }
+        ],
+        "load.height_m": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "wind",
+            "description": "The handle actually lifts the load through the original transmission and the drum"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "description": "After normal unlocking the rope is actually paid out"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rewind",
+            "description": "After the backstop re-engages, winding can still continue"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_load",
+            "description": "Relies on the original ratchet to hold the load, which must not slide down"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_load",
+            "description": "Relies on the original ratchet to hold the load, which must not slide down"
+          }
+        ],
+        "load.speed_m_s": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_controlled",
+            "description": "Speed is controlled from backstop release to recovery"
+          }
+        ],
+        "drum.angle_rad": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_drum",
+            "description": "The drum must not reverse beyond the allowed clearance"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_drum",
+            "description": "The drum must not reverse beyond the allowed clearance"
+          }
+        ]
+      },
+      "coverage": {
+        "BM52-F01": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "wind",
+            "evidence": "physics"
+          }
+        ],
+        "BM52-F03": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "stop_and_reverse_drum",
+            "evidence": "physics"
+          }
+        ],
+        "BM52-F05": [
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "prescribed_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "payout_controlled",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "rewind",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_load",
+            "evidence": "physics"
+          },
+          {
+            "trial": "wind_hold_release_reengage",
+            "check": "reengaged_drum",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 9,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": false,
+      "variant_key": "{\"choices\": {\"payout_mode\": \"resistance\"}, \"template_variant\": \"resistance\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 18,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416932.0408041,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM52.meta.json"
+  }
+}

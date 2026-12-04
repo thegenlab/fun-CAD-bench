@@ -1,0 +1,110 @@
+{
+  "family_id": "BM03",
+  "variant": "default",
+  "source_task_ids": [
+    "BM03-F01",
+    "BM03-F03",
+    "BM03-F04",
+    "BM03-F05"
+  ],
+  "protocol": {
+    "period_s": 1.6,
+    "repeats": 3,
+    "sweep_rad": 1.2217304763960306,
+    "return_tolerance_rad": 0.05235987755982989,
+    "max_joint_separation_m": 0.0005,
+    "min_input_turn_rad": 6.233185307179586,
+    "input_speed_rad_s": 4.71238898038469,
+    "input_torque_nm": 0.3,
+    "gain": 0.05
+  },
+  "required_signals": [
+    "input.angle_rad",
+    "wiper.angle_rad",
+    "link.max_separation_m",
+    "input.completed_turns",
+    "wiper.max_cycle_return_error_rad"
+  ],
+  "trials": [
+    {
+      "id": "continuous_wiping",
+      "duration_s": 4.8,
+      "actions": [
+        {
+          "port": "input",
+          "start_s": 0,
+          "end_s": 4.8,
+          "mode": "speed",
+          "value": 4.71238898038469,
+          "max_effort": 0.3,
+          "gain": 0.05,
+          "damping": 0.0,
+          "min_effort": null,
+          "stop_at": null,
+          "stop_direction": 1,
+          "bias_effort": 0.0
+        }
+      ],
+      "checks": [
+        {
+          "id": "complete_sweeps",
+          "task_ids": [
+            "BM03-F01",
+            "BM03-F04"
+          ],
+          "expression": "cycles(signal('wiper.angle_rad'), 1.2217304763960306, 0.05235987755982989) >= 3",
+          "description": "Count of complete round-trip cycles; a single swing cannot pose as continuous round trips",
+          "evidence": "physics"
+        },
+        {
+          "id": "links_attached",
+          "task_ids": [
+            "BM03-F05"
+          ],
+          "expression": "max(signal('link.max_separation_m')) <= 0.0005",
+          "description": "The original linkage connections stay undetached throughout the whole process",
+          "evidence": "physics"
+        },
+        {
+          "id": "actual_input_cycles",
+          "task_ids": [
+            "BM03-F03",
+            "BM03-F04",
+            "BM03-F05"
+          ],
+          "expression": "last(signal('input.completed_turns')) >= 3",
+          "description": "The actual input completes the required number of revolutions, and unfinished revolutions cannot be counted as complete just because time has passed",
+          "evidence": "physics"
+        },
+        {
+          "id": "same_phase_return",
+          "task_ids": [
+            "BM03-F03",
+            "BM03-F04"
+          ],
+          "expression": "max(signal('wiper.max_cycle_return_error_rad')) <= 0.05235987755982989",
+          "description": "Each time the actual input turns back to the same phase, the wiper returns to its original angle",
+          "evidence": "physics"
+        },
+        {
+          "id": "total_input_progress",
+          "task_ids": [
+            "BM03-F05"
+          ],
+          "expression": "last(signal('input.angle_rad')) - first(signal('input.angle_rad')) >= 3 * 6.233185307179586",
+          "description": "The input keeps making actual progress under finite drive",
+          "evidence": "physics"
+        }
+      ],
+      "description": "",
+      "gravity": null,
+      "required_signals": [],
+      "sample_times": [
+        0.0,
+        1.6,
+        3.2,
+        4.8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2695 @@
+{
+  "family_id": "BM15",
+  "machine": "BM15 Equal-arm balance",
+  "source_task_ids": [
+    "BM15-F01",
+    "BM15-F02",
+    "BM15-F06"
+  ],
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM15/source.json",
+  "parameters": [
+    {
+      "name": "gravity_axis",
+      "description": "Fix the gravity direction in the original source coordinates, do not rotate the model wrongly",
+      "unit": "1",
+      "type": "enum",
+      "choices": [
+        "negative_z",
+        "negative_y"
+      ],
+      "default": "negative_z",
+      "owner": "protocol",
+      "selection_rule": "Read the source gravity_m_s2 strictly; the direction must not be changed for stability",
+      "evidence_required": "Original scene gravity direction",
+      "minimum": null,
+      "maximum": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Common phase length for load establishment, stable observation and steady-state tail",
+      "unit": "s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "base_mass_g",
+      "description": "Reference load mass on each side",
+      "unit": "g",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "difference_g",
+      "description": "Absolute value of the known left-minus-right mass difference x",
+      "unit": "g",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "gravity_m_s2",
+      "description": "Test gravity magnitude",
+      "unit": "m/s^2",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "balance_tolerance_rad",
+      "description": "Allowed beam tilt angle under equal weights",
+      "unit": "rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "min_imbalance_rad",
+      "description": "Minimum signed tilt angle expected under unequal weights",
+      "unit": "rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "max_stable_span_rad",
+      "description": "Allowed angle fluctuation range after the tail segment settles",
+      "unit": "rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "max_stable_speed_rad_s",
+      "description": "Allowed absolute angular velocity after the tail segment settles",
+      "unit": "rad/s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "max_pan_tilt_rad",
+      "description": "Maximum tilt of the freely hanging pan relative to the gravity-level plane",
+      "unit": "rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "mass_readout_tolerance_g",
+      "description": "Pointer mass-difference reading error",
+      "unit": "g",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    },
+    {
+      "name": "initial_settle_s",
+      "description": "Short time from after loading to the start of checking the pan attitude",
+      "unit": "s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Comes from the original task / frozen experiment protocol; normal operation parameters may reference the original entry and geometry, and thresholds must not be tuned by results",
+      "evidence_required": "Each instance records the value, source, unit and basis of selection",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ]
+    }
+  ],
+  "signals": {
+    "beam.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Tilt angle of the beam relative to the base, positive with the left side down",
+      "preserved_source_definition": {
+        "name": "beam.angle_rad",
+        "type": "native measured scalar",
+        "description": "Tilt angle of the beam relative to the base, positive with the left side down",
+        "unit": "rad",
+        "source": "Actual measurement defined by the original model objects or source geometry; expected trajectories, theoretical transmission ratios or pass booleans must not be filled in"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}": [
+          {
+            "trial": "equal",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "equal",
+            "check": "balanced",
+            "description": "Settles close to balance after equal weights on both sides"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "heavier_side_down",
+            "description": "The beam tilts toward the side that is actually heavier"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_balance",
+            "description": "After the added weight is removed, the same instance actually returns to level"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_amplitude",
+            "description": "After returning to level it does not continue to swing widely"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "heavier_side_down",
+            "description": "The beam tilts toward the side that is actually heavier"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_balance",
+            "description": "After the added weight is removed, the same instance actually returns to level"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_amplitude",
+            "description": "After returning to level it does not continue to swing widely"
+          }
+        ],
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}": [
+          {
+            "trial": "equal",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "equal",
+            "check": "balanced",
+            "description": "Settles close to balance after equal weights on both sides"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "heavier_side_down",
+            "description": "The beam tilts toward the side that is actually heavier"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_balance",
+            "description": "After the added weight is removed, the same instance actually returns to level"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_amplitude",
+            "description": "After returning to level it does not continue to swing widely"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "heavier_side_down",
+            "description": "The beam tilts toward the side that is actually heavier"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_balance",
+            "description": "After the added weight is removed, the same instance actually returns to level"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_amplitude",
+            "description": "After returning to level it does not continue to swing widely"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "beam.speed_rad_s": {
+      "unit": "rad/s",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual angular velocity of the beam",
+      "preserved_source_definition": {
+        "name": "beam.speed_rad_s",
+        "type": "native measured scalar",
+        "description": "Actual angular velocity of the beam",
+        "unit": "rad/s",
+        "source": "Actual measurement defined by the original model objects or source geometry; expected trajectories, theoretical transmission ratios or pass booleans must not be filled in"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}": [
+          {
+            "trial": "equal",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_speed",
+            "description": "Actual velocity in the recovery tail segment is stable"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_speed",
+            "description": "Actual velocity in the recovery tail segment is stable"
+          }
+        ],
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}": [
+          {
+            "trial": "equal",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_speed",
+            "description": "Actual velocity in the recovery tail segment is stable"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_speed",
+            "description": "Actual velocity in the recovery tail segment is stable"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "left_pan.tilt_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Absolute value of the tilt angle of the left pan surface relative to the gravity horizontal plane",
+      "preserved_source_definition": {
+        "name": "left_pan.tilt_rad",
+        "type": "native measured scalar",
+        "description": "Absolute value of the tilt angle of the left pan surface relative to the gravity horizontal plane",
+        "unit": "rad",
+        "source": "Actual measurement defined by the original model objects or source geometry; expected trajectories, theoretical transmission ratios or pass booleans must not be filled in"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}": [
+          {
+            "trial": "left_heavy",
+            "check": "left_pan_horizontal",
+            "description": "The left pan stays essentially level during the unbalanced load and recovery"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "left_pan_horizontal",
+            "description": "The left pan stays essentially level during the unbalanced load and recovery"
+          }
+        ],
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}": [
+          {
+            "trial": "left_heavy",
+            "check": "left_pan_horizontal",
+            "description": "The left pan stays essentially level during the unbalanced load and recovery"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "left_pan_horizontal",
+            "description": "The left pan stays essentially level during the unbalanced load and recovery"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "right_pan.tilt_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Absolute value of the tilt angle of the right pan surface relative to the gravity horizontal plane",
+      "preserved_source_definition": {
+        "name": "right_pan.tilt_rad",
+        "type": "native measured scalar",
+        "description": "Absolute value of the tilt angle of the right pan surface relative to the gravity horizontal plane",
+        "unit": "rad",
+        "source": "Actual measurement defined by the original model objects or source geometry; expected trajectories, theoretical transmission ratios or pass booleans must not be filled in"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}": [
+          {
+            "trial": "left_heavy",
+            "check": "right_pan_horizontal",
+            "description": "The right pan stays essentially level during the unbalanced load and recovery"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "right_pan_horizontal",
+            "description": "The right pan stays essentially level during the unbalanced load and recovery"
+          }
+        ],
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}": [
+          {
+            "trial": "left_heavy",
+            "check": "right_pan_horizontal",
+            "description": "The right pan stays essentially level during the unbalanced load and recovery"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "right_pan_horizontal",
+            "description": "The right pan stays essentially level during the unbalanced load and recovery"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "pointer.mass_difference_g": {
+      "unit": "g",
+      "unit_basis": "preserved_named_signal_metadata",
+      "definition": "Left-minus-right mass difference converted from the original pointer position and the scale calibration frozen before the test; the input mass is not read directly",
+      "preserved_source_definition": {
+        "name": "pointer.mass_difference_g",
+        "type": "native measured scalar",
+        "description": "Left-minus-right mass difference converted from the original pointer position and the scale calibration frozen before the test; the input mass is not read directly",
+        "unit": "g",
+        "source": "Actual measurement defined by the original model objects or source geometry; expected trajectories, theoretical transmission ratios or pass booleans must not be filled in"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}": [
+          {
+            "trial": "left_heavy",
+            "check": "read_mass_difference",
+            "description": "The measured pointer, read by the pre-set scale calibration, shows the left side heavier by x grams"
+          }
+        ],
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}": [
+          {
+            "trial": "left_heavy",
+            "check": "read_mass_difference",
+            "description": "The measured pointer, read by the pre-set scale calibration, shows the left side heavier by x grams"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "ports": {
+    "left_load": {
+      "definition": "Downward force corresponding to gravity applied at the source load-bearing position of the left pan",
+      "preserved_source_definition": {
+        "name": "left_load",
+        "type": "body_point_force",
+        "description": "Downward force corresponding to gravity applied at the source load-bearing position of the left pan",
+        "source": "Original mechanism operating point or original environment load point; no output position constraint is inserted"
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}": {
+          "operations": [
+            {
+              "trial": "equal",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 2,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 2,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [],
+          "parameter_refs": [],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "current build explicitly computes mass_g * gravity_m_s2 / 1000; physical force, not kilograms"
+        },
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}": {
+          "operations": [
+            {
+              "trial": "equal",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 2,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 2,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [],
+          "parameter_refs": [],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "current build explicitly computes mass_g * gravity_m_s2 / 1000; physical force, not kilograms"
+        }
+      }
+    },
+    "right_load": {
+      "definition": "Downward force corresponding to gravity applied at the source load-bearing position of the right pan",
+      "preserved_source_definition": {
+        "name": "right_load",
+        "type": "body_point_force",
+        "description": "Downward force corresponding to gravity applied at the source load-bearing position of the right pan",
+        "source": "Original mechanism operating point or original environment load point; no output position constraint is inserted"
+      },
+      "preserved_unit_definition": null,
+      "variants": {
+        "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}": {
+          "operations": [
+            {
+              "trial": "equal",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 3,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 3,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [],
+          "parameter_refs": [],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "current build explicitly computes mass_g * gravity_m_s2 / 1000; physical force, not kilograms"
+        },
+        "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}": {
+          "operations": [
+            {
+              "trial": "equal",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 3,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 3,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [],
+          "parameter_refs": [],
+          "effort_unit": "N",
+          "coordinate_unit": "m",
+          "unit_basis": "current build explicitly computes mass_g * gravity_m_s2 / 1000; physical force, not kilograms"
+        }
+      }
+    }
+  },
+  "shared_dependencies": [
+    "benchmark_templates.runtime",
+    "Harness measurements.py"
+  ],
+  "primary_review_correction": "The unbalanced instance removes the weight difference after 3t and keeps the reference load, continuing to 6t to check actual return-to-level stability.",
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM15.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "current_interface_review",
+        "known_gaps",
+        "status",
+        "variant_rules",
+        "verification"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM15",
+    "machine": "BM15 Equal-arm balance",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM15-F01: Put equally heavy things on both sides, and after it rests check whether the balance settles close to balance.\nBM15-F02: Make the left side heavier and then the right side heavier, and check whether the beam tilts toward the heavier side; after the added weight is removed whether it returns to level, and whether the two pans can still hang freely while tilted.\nBM15-F06: Make the left side x grams heavier than the right, and check whether the pointer correctly shows this x-gram weight difference.",
+    "observations_text": "Place or remove weights on the two pans; record the actual weight difference between the two sides, beam tilt, pan posture, pointer reading and stability.",
+    "source_task_ids": [
+      "BM15-F01",
+      "BM15-F02",
+      "BM15-F06"
+    ],
+    "user_overrides": []
+  },
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM15-F06": [
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "left_heavy",
+        "check": "read_mass_difference",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "left_heavy",
+        "check": "read_mass_difference",
+        "evidence": "physics"
+      }
+    ],
+    "BM15-F01": [
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "equal",
+        "check": "settled_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "equal",
+        "check": "settled_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "equal",
+        "check": "balanced",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "equal",
+        "check": "settled_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "equal",
+        "check": "settled_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "equal",
+        "check": "balanced",
+        "evidence": "physics"
+      }
+    ],
+    "BM15-F02": [
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "left_heavy",
+        "check": "settled_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "left_heavy",
+        "check": "settled_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "left_heavy",
+        "check": "heavier_side_down",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "left_heavy",
+        "check": "left_pan_horizontal",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "left_heavy",
+        "check": "right_pan_horizontal",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "left_heavy",
+        "check": "restored_balance",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "left_heavy",
+        "check": "restored_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "left_heavy",
+        "check": "restored_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "right_heavy",
+        "check": "settled_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "right_heavy",
+        "check": "settled_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "right_heavy",
+        "check": "heavier_side_down",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "right_heavy",
+        "check": "left_pan_horizontal",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "right_heavy",
+        "check": "right_pan_horizontal",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "right_heavy",
+        "check": "restored_balance",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "right_heavy",
+        "check": "restored_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}",
+        "trial": "right_heavy",
+        "check": "restored_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "left_heavy",
+        "check": "settled_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "left_heavy",
+        "check": "settled_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "left_heavy",
+        "check": "heavier_side_down",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "left_heavy",
+        "check": "left_pan_horizontal",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "left_heavy",
+        "check": "right_pan_horizontal",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "left_heavy",
+        "check": "restored_balance",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "left_heavy",
+        "check": "restored_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "left_heavy",
+        "check": "restored_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "right_heavy",
+        "check": "settled_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "right_heavy",
+        "check": "settled_speed",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "right_heavy",
+        "check": "heavier_side_down",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "right_heavy",
+        "check": "left_pan_horizontal",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "right_heavy",
+        "check": "right_pan_horizontal",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "right_heavy",
+        "check": "restored_balance",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "right_heavy",
+        "check": "restored_amplitude",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}",
+        "trial": "right_heavy",
+        "check": "restored_speed",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}": {
+      "BM15-F01": [
+        {
+          "trial": "equal",
+          "check": "settled_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "equal",
+          "check": "settled_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "equal",
+          "check": "balanced",
+          "evidence": "physics"
+        }
+      ],
+      "BM15-F02": [
+        {
+          "trial": "left_heavy",
+          "check": "settled_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "settled_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "heavier_side_down",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "left_pan_horizontal",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "right_pan_horizontal",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "restored_balance",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "restored_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "restored_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "settled_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "settled_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "heavier_side_down",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "left_pan_horizontal",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "right_pan_horizontal",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "restored_balance",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "restored_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "restored_speed",
+          "evidence": "physics"
+        }
+      ],
+      "BM15-F06": [
+        {
+          "trial": "left_heavy",
+          "check": "read_mass_difference",
+          "evidence": "physics"
+        }
+      ]
+    },
+    "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}": {
+      "BM15-F01": [
+        {
+          "trial": "equal",
+          "check": "settled_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "equal",
+          "check": "settled_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "equal",
+          "check": "balanced",
+          "evidence": "physics"
+        }
+      ],
+      "BM15-F02": [
+        {
+          "trial": "left_heavy",
+          "check": "settled_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "settled_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "heavier_side_down",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "left_pan_horizontal",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "right_pan_horizontal",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "restored_balance",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "restored_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "left_heavy",
+          "check": "restored_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "settled_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "settled_speed",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "heavier_side_down",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "left_pan_horizontal",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "right_pan_horizontal",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "restored_balance",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "restored_amplitude",
+          "evidence": "physics"
+        },
+        {
+          "trial": "right_heavy",
+          "check": "restored_speed",
+          "evidence": "physics"
+        }
+      ],
+      "BM15-F06": [
+        {
+          "trial": "left_heavy",
+          "check": "read_mass_difference",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "negative_y",
+      "choices": {
+        "gravity_axis": "negative_y"
+      },
+      "candidate_choices": {
+        "gravity_axis": "negative_y"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM15_tggen_m07.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_startup_only_not_frozen"
+      },
+      "protocol_values_used": {
+        "phase_s": 1.1666666666666667,
+        "initial_settle_s": 0.2,
+        "base_mass_g": 1.0,
+        "difference_g": 5.09683995922528,
+        "gravity_m_s2": 9.81,
+        "max_stable_span_rad": 0.02,
+        "max_stable_speed_rad_s": 0.03,
+        "balance_tolerance_rad": 0.03490658503988659,
+        "gravity_axis": "negative_y",
+        "min_imbalance_rad": 0.03490658503988659,
+        "max_pan_tilt_rad": 0.1,
+        "mass_readout_tolerance_g": 0.5
+      },
+      "source_task_ids": [
+        "BM15-F01",
+        "BM15-F02",
+        "BM15-F06"
+      ],
+      "required_signals": [
+        "beam.angle_rad",
+        "beam.speed_rad_s"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "equal",
+          "description": "",
+          "duration_s": 3.5,
+          "gravity": [
+            0,
+            -9.81,
+            0
+          ],
+          "required_signals": [],
+          "sample_times": [
+            0.2,
+            2.333333333333,
+            3.5
+          ],
+          "actions": [
+            {
+              "port": "left_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "settled_amplitude",
+              "task_ids": [
+                "BM15-F01"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 2.333333333333, 3.5)) <= 0.02",
+              "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable",
+              "evidence": "physics"
+            },
+            {
+              "id": "settled_speed",
+              "task_ids": [
+                "BM15-F01"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 2.333333333333, 3.5))) <= 0.03",
+              "description": "Actual angular velocity in the tail segment is also small",
+              "evidence": "physics"
+            },
+            {
+              "id": "balanced",
+              "task_ids": [
+                "BM15-F01"
+              ],
+              "expression": "max(abs(window(signal('beam.angle_rad'), 2.333333333333, 3.5))) <= 0.03490658503988659",
+              "description": "Settles close to balance after equal weights on both sides",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "left_heavy",
+          "description": "",
+          "duration_s": 7.0,
+          "gravity": [
+            0,
+            -9.81,
+            0
+          ],
+          "required_signals": [
+            "left_pan.tilt_rad",
+            "right_pan.tilt_rad",
+            "pointer.mass_difference_g"
+          ],
+          "sample_times": [
+            0.2,
+            2.333333333333,
+            3.5,
+            5.833333333333,
+            7.0
+          ],
+          "actions": [
+            {
+              "port": "left_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.059809999999999995,
+              "max_effort": 0.059809999999999995,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "left_load",
+              "start_s": 3.5,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 3.5,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "settled_amplitude",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 2.333333333333, 3.5)) <= 0.02",
+              "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable",
+              "evidence": "physics"
+            },
+            {
+              "id": "settled_speed",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 2.333333333333, 3.5))) <= 0.03",
+              "description": "Actual angular velocity in the tail segment is also small",
+              "evidence": "physics"
+            },
+            {
+              "id": "heavier_side_down",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "min(1 * window(signal('beam.angle_rad'), 2.333333333333, 3.5)) >= 0.03490658503988659",
+              "description": "The beam tilts toward the side that is actually heavier",
+              "evidence": "physics"
+            },
+            {
+              "id": "left_pan_horizontal",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('left_pan.tilt_rad'), 0.2, 7.0))) <= 0.1",
+              "description": "The left pan stays essentially level during the unbalanced load and recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "right_pan_horizontal",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('right_pan.tilt_rad'), 0.2, 7.0))) <= 0.1",
+              "description": "The right pan stays essentially level during the unbalanced load and recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_balance",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.angle_rad'), 5.833333333333, 7.0))) <= 0.03490658503988659",
+              "description": "After the added weight is removed, the same instance actually returns to level",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_amplitude",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 5.833333333333, 7.0)) <= 0.02",
+              "description": "After returning to level it does not continue to swing widely",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_speed",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 5.833333333333, 7.0))) <= 0.03",
+              "description": "Actual velocity in the recovery tail segment is stable",
+              "evidence": "physics"
+            },
+            {
+              "id": "read_mass_difference",
+              "task_ids": [
+                "BM15-F06"
+              ],
+              "expression": "max(abs(window(signal('pointer.mass_difference_g'), 2.333333333333, 3.5) - 5.09683995922528)) <= 0.5",
+              "description": "The measured pointer, read by the pre-set scale calibration, shows the left side heavier by x grams",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "right_heavy",
+          "description": "",
+          "duration_s": 7.0,
+          "gravity": [
+            0,
+            -9.81,
+            0
+          ],
+          "required_signals": [
+            "left_pan.tilt_rad",
+            "right_pan.tilt_rad"
+          ],
+          "sample_times": [
+            0.2,
+            2.333333333333,
+            3.5,
+            5.833333333333,
+            7.0
+          ],
+          "actions": [
+            {
+              "port": "left_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.059809999999999995,
+              "max_effort": 0.059809999999999995,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "left_load",
+              "start_s": 3.5,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 3.5,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "settled_amplitude",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 2.333333333333, 3.5)) <= 0.02",
+              "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable",
+              "evidence": "physics"
+            },
+            {
+              "id": "settled_speed",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 2.333333333333, 3.5))) <= 0.03",
+              "description": "Actual angular velocity in the tail segment is also small",
+              "evidence": "physics"
+            },
+            {
+              "id": "heavier_side_down",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "min(-1 * window(signal('beam.angle_rad'), 2.333333333333, 3.5)) >= 0.03490658503988659",
+              "description": "The beam tilts toward the side that is actually heavier",
+              "evidence": "physics"
+            },
+            {
+              "id": "left_pan_horizontal",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('left_pan.tilt_rad'), 0.2, 7.0))) <= 0.1",
+              "description": "The left pan stays essentially level during the unbalanced load and recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "right_pan_horizontal",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('right_pan.tilt_rad'), 0.2, 7.0))) <= 0.1",
+              "description": "The right pan stays essentially level during the unbalanced load and recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_balance",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.angle_rad'), 5.833333333333, 7.0))) <= 0.03490658503988659",
+              "description": "After the added weight is removed, the same instance actually returns to level",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_amplitude",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 5.833333333333, 7.0)) <= 0.02",
+              "description": "After returning to level it does not continue to swing widely",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_speed",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 5.833333333333, 7.0))) <= 0.03",
+              "description": "Actual velocity in the recovery tail segment is stable",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "left_load": {
+          "operations": [
+            {
+              "trial": "equal",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 2,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 2,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [],
+          "parameter_refs": []
+        },
+        "right_load": {
+          "operations": [
+            {
+              "trial": "equal",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 3,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 3,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [],
+          "parameter_refs": []
+        }
+      },
+      "signal_uses": {
+        "beam.angle_rad": [
+          {
+            "trial": "equal",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "equal",
+            "check": "balanced",
+            "description": "Settles close to balance after equal weights on both sides"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "heavier_side_down",
+            "description": "The beam tilts toward the side that is actually heavier"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_balance",
+            "description": "After the added weight is removed, the same instance actually returns to level"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_amplitude",
+            "description": "After returning to level it does not continue to swing widely"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "heavier_side_down",
+            "description": "The beam tilts toward the side that is actually heavier"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_balance",
+            "description": "After the added weight is removed, the same instance actually returns to level"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_amplitude",
+            "description": "After returning to level it does not continue to swing widely"
+          }
+        ],
+        "beam.speed_rad_s": [
+          {
+            "trial": "equal",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_speed",
+            "description": "Actual velocity in the recovery tail segment is stable"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_speed",
+            "description": "Actual velocity in the recovery tail segment is stable"
+          }
+        ],
+        "left_pan.tilt_rad": [
+          {
+            "trial": "left_heavy",
+            "check": "left_pan_horizontal",
+            "description": "The left pan stays essentially level during the unbalanced load and recovery"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "left_pan_horizontal",
+            "description": "The left pan stays essentially level during the unbalanced load and recovery"
+          }
+        ],
+        "right_pan.tilt_rad": [
+          {
+            "trial": "left_heavy",
+            "check": "right_pan_horizontal",
+            "description": "The right pan stays essentially level during the unbalanced load and recovery"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "right_pan_horizontal",
+            "description": "The right pan stays essentially level during the unbalanced load and recovery"
+          }
+        ],
+        "pointer.mass_difference_g": [
+          {
+            "trial": "left_heavy",
+            "check": "read_mass_difference",
+            "description": "The measured pointer, read by the pre-set scale calibration, shows the left side heavier by x grams"
+          }
+        ]
+      },
+      "coverage": {
+        "BM15-F01": [
+          {
+            "trial": "equal",
+            "check": "settled_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "equal",
+            "check": "settled_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "equal",
+            "check": "balanced",
+            "evidence": "physics"
+          }
+        ],
+        "BM15-F02": [
+          {
+            "trial": "left_heavy",
+            "check": "settled_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "heavier_side_down",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "left_pan_horizontal",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "right_pan_horizontal",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_balance",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "heavier_side_down",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "left_pan_horizontal",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "right_pan_horizontal",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_balance",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_speed",
+            "evidence": "physics"
+          }
+        ],
+        "BM15-F06": [
+          {
+            "trial": "left_heavy",
+            "check": "read_mass_difference",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 20,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_y\"}, \"template_variant\": \"negative_y\"}"
+    },
+    {
+      "template_variant": "negative_z",
+      "choices": {
+        "gravity_axis": "negative_z"
+      },
+      "candidate_choices": {
+        "gravity_axis": "negative_z"
+      },
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM15_tggen_m07.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_startup_only_not_frozen"
+      },
+      "protocol_values_used": {
+        "phase_s": 1.1666666666666667,
+        "initial_settle_s": 0.2,
+        "base_mass_g": 1.0,
+        "difference_g": 5.09683995922528,
+        "gravity_m_s2": 9.81,
+        "max_stable_span_rad": 0.02,
+        "max_stable_speed_rad_s": 0.03,
+        "balance_tolerance_rad": 0.03490658503988659,
+        "gravity_axis": "negative_z",
+        "min_imbalance_rad": 0.03490658503988659,
+        "max_pan_tilt_rad": 0.1,
+        "mass_readout_tolerance_g": 0.5
+      },
+      "source_task_ids": [
+        "BM15-F01",
+        "BM15-F02",
+        "BM15-F06"
+      ],
+      "required_signals": [
+        "beam.angle_rad",
+        "beam.speed_rad_s"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "equal",
+          "description": "",
+          "duration_s": 3.5,
+          "gravity": [
+            0,
+            0,
+            -9.81
+          ],
+          "required_signals": [],
+          "sample_times": [
+            0.2,
+            2.333333333333,
+            3.5
+          ],
+          "actions": [
+            {
+              "port": "left_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "settled_amplitude",
+              "task_ids": [
+                "BM15-F01"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 2.333333333333, 3.5)) <= 0.02",
+              "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable",
+              "evidence": "physics"
+            },
+            {
+              "id": "settled_speed",
+              "task_ids": [
+                "BM15-F01"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 2.333333333333, 3.5))) <= 0.03",
+              "description": "Actual angular velocity in the tail segment is also small",
+              "evidence": "physics"
+            },
+            {
+              "id": "balanced",
+              "task_ids": [
+                "BM15-F01"
+              ],
+              "expression": "max(abs(window(signal('beam.angle_rad'), 2.333333333333, 3.5))) <= 0.03490658503988659",
+              "description": "Settles close to balance after equal weights on both sides",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "left_heavy",
+          "description": "",
+          "duration_s": 7.0,
+          "gravity": [
+            0,
+            0,
+            -9.81
+          ],
+          "required_signals": [
+            "left_pan.tilt_rad",
+            "right_pan.tilt_rad",
+            "pointer.mass_difference_g"
+          ],
+          "sample_times": [
+            0.2,
+            2.333333333333,
+            3.5,
+            5.833333333333,
+            7.0
+          ],
+          "actions": [
+            {
+              "port": "left_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.059809999999999995,
+              "max_effort": 0.059809999999999995,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "left_load",
+              "start_s": 3.5,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 3.5,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "settled_amplitude",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 2.333333333333, 3.5)) <= 0.02",
+              "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable",
+              "evidence": "physics"
+            },
+            {
+              "id": "settled_speed",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 2.333333333333, 3.5))) <= 0.03",
+              "description": "Actual angular velocity in the tail segment is also small",
+              "evidence": "physics"
+            },
+            {
+              "id": "heavier_side_down",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "min(1 * window(signal('beam.angle_rad'), 2.333333333333, 3.5)) >= 0.03490658503988659",
+              "description": "The beam tilts toward the side that is actually heavier",
+              "evidence": "physics"
+            },
+            {
+              "id": "left_pan_horizontal",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('left_pan.tilt_rad'), 0.2, 7.0))) <= 0.1",
+              "description": "The left pan stays essentially level during the unbalanced load and recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "right_pan_horizontal",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('right_pan.tilt_rad'), 0.2, 7.0))) <= 0.1",
+              "description": "The right pan stays essentially level during the unbalanced load and recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_balance",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.angle_rad'), 5.833333333333, 7.0))) <= 0.03490658503988659",
+              "description": "After the added weight is removed, the same instance actually returns to level",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_amplitude",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 5.833333333333, 7.0)) <= 0.02",
+              "description": "After returning to level it does not continue to swing widely",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_speed",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 5.833333333333, 7.0))) <= 0.03",
+              "description": "Actual velocity in the recovery tail segment is stable",
+              "evidence": "physics"
+            },
+            {
+              "id": "read_mass_difference",
+              "task_ids": [
+                "BM15-F06"
+              ],
+              "expression": "max(abs(window(signal('pointer.mass_difference_g'), 2.333333333333, 3.5) - 5.09683995922528)) <= 0.5",
+              "description": "The measured pointer, read by the pre-set scale calibration, shows the left side heavier by x grams",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "right_heavy",
+          "description": "",
+          "duration_s": 7.0,
+          "gravity": [
+            0,
+            0,
+            -9.81
+          ],
+          "required_signals": [
+            "left_pan.tilt_rad",
+            "right_pan.tilt_rad"
+          ],
+          "sample_times": [
+            0.2,
+            2.333333333333,
+            3.5,
+            5.833333333333,
+            7.0
+          ],
+          "actions": [
+            {
+              "port": "left_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 0,
+              "end_s": 3.5,
+              "mode": "effort",
+              "value": 0.059809999999999995,
+              "max_effort": 0.059809999999999995,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "left_load",
+              "start_s": 3.5,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "right_load",
+              "start_s": 3.5,
+              "end_s": 7.0,
+              "mode": "effort",
+              "value": 0.009810000000000001,
+              "max_effort": 0.009810000000000001,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "settled_amplitude",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 2.333333333333, 3.5)) <= 0.02",
+              "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable",
+              "evidence": "physics"
+            },
+            {
+              "id": "settled_speed",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 2.333333333333, 3.5))) <= 0.03",
+              "description": "Actual angular velocity in the tail segment is also small",
+              "evidence": "physics"
+            },
+            {
+              "id": "heavier_side_down",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "min(-1 * window(signal('beam.angle_rad'), 2.333333333333, 3.5)) >= 0.03490658503988659",
+              "description": "The beam tilts toward the side that is actually heavier",
+              "evidence": "physics"
+            },
+            {
+              "id": "left_pan_horizontal",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('left_pan.tilt_rad'), 0.2, 7.0))) <= 0.1",
+              "description": "The left pan stays essentially level during the unbalanced load and recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "right_pan_horizontal",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('right_pan.tilt_rad'), 0.2, 7.0))) <= 0.1",
+              "description": "The right pan stays essentially level during the unbalanced load and recovery",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_balance",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.angle_rad'), 5.833333333333, 7.0))) <= 0.03490658503988659",
+              "description": "After the added weight is removed, the same instance actually returns to level",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_amplitude",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "span(window(signal('beam.angle_rad'), 5.833333333333, 7.0)) <= 0.02",
+              "description": "After returning to level it does not continue to swing widely",
+              "evidence": "physics"
+            },
+            {
+              "id": "restored_speed",
+              "task_ids": [
+                "BM15-F02"
+              ],
+              "expression": "max(abs(window(signal('beam.speed_rad_s'), 5.833333333333, 7.0))) <= 0.03",
+              "description": "Actual velocity in the recovery tail segment is stable",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "left_load": {
+          "operations": [
+            {
+              "trial": "equal",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 2,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 0,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 2,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [],
+          "parameter_refs": []
+        },
+        "right_load": {
+          "operations": [
+            {
+              "trial": "equal",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "left_heavy",
+              "action_index": 3,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "right_heavy",
+              "action_index": 3,
+              "mode": "effort"
+            }
+          ],
+          "effort_units": [],
+          "parameter_refs": []
+        }
+      },
+      "signal_uses": {
+        "beam.angle_rad": [
+          {
+            "trial": "equal",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "equal",
+            "check": "balanced",
+            "description": "Settles close to balance after equal weights on both sides"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "heavier_side_down",
+            "description": "The beam tilts toward the side that is actually heavier"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_balance",
+            "description": "After the added weight is removed, the same instance actually returns to level"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_amplitude",
+            "description": "After returning to level it does not continue to swing widely"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_amplitude",
+            "description": "Angle fluctuation in the tail segment is small and sustained; a momentary zero crossing does not pass as stable"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "heavier_side_down",
+            "description": "The beam tilts toward the side that is actually heavier"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_balance",
+            "description": "After the added weight is removed, the same instance actually returns to level"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_amplitude",
+            "description": "After returning to level it does not continue to swing widely"
+          }
+        ],
+        "beam.speed_rad_s": [
+          {
+            "trial": "equal",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_speed",
+            "description": "Actual velocity in the recovery tail segment is stable"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_speed",
+            "description": "Actual angular velocity in the tail segment is also small"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_speed",
+            "description": "Actual velocity in the recovery tail segment is stable"
+          }
+        ],
+        "left_pan.tilt_rad": [
+          {
+            "trial": "left_heavy",
+            "check": "left_pan_horizontal",
+            "description": "The left pan stays essentially level during the unbalanced load and recovery"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "left_pan_horizontal",
+            "description": "The left pan stays essentially level during the unbalanced load and recovery"
+          }
+        ],
+        "right_pan.tilt_rad": [
+          {
+            "trial": "left_heavy",
+            "check": "right_pan_horizontal",
+            "description": "The right pan stays essentially level during the unbalanced load and recovery"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "right_pan_horizontal",
+            "description": "The right pan stays essentially level during the unbalanced load and recovery"
+          }
+        ],
+        "pointer.mass_difference_g": [
+          {
+            "trial": "left_heavy",
+            "check": "read_mass_difference",
+            "description": "The measured pointer, read by the pre-set scale calibration, shows the left side heavier by x grams"
+          }
+        ]
+      },
+      "coverage": {
+        "BM15-F01": [
+          {
+            "trial": "equal",
+            "check": "settled_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "equal",
+            "check": "settled_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "equal",
+            "check": "balanced",
+            "evidence": "physics"
+          }
+        ],
+        "BM15-F02": [
+          {
+            "trial": "left_heavy",
+            "check": "settled_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "settled_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "heavier_side_down",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "left_pan_horizontal",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "right_pan_horizontal",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_balance",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "left_heavy",
+            "check": "restored_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "settled_speed",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "heavier_side_down",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "left_pan_horizontal",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "right_pan_horizontal",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_balance",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_amplitude",
+            "evidence": "physics"
+          },
+          {
+            "trial": "right_heavy",
+            "check": "restored_speed",
+            "evidence": "physics"
+          }
+        ],
+        "BM15-F06": [
+          {
+            "trial": "left_heavy",
+            "check": "read_mass_difference",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 20,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": false,
+      "variant_key": "{\"choices\": {\"gravity_axis\": \"negative_z\"}, \"template_variant\": \"negative_z\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 2,
+    "choice_parameters": [
+      "gravity_axis"
+    ],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 40,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416931.0130186,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM15.meta.json"
+  }
+}

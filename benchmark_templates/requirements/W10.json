@@ -1,0 +1,14 @@
+{
+  "family_id": "W10",
+  "machine": "W10 Lifting and tilting workbench",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "W10-F01: raise the tabletop and then lower it, and check whether the specified height range can be reached.\nW10-F04: adjust the tabletop tilt normally, and check whether the specified angle range can be reached.\nW10-F06: after adjusting, lock it and place the specified load on it, and see whether the height and tilt angle change; then unlock, adjust, lock again and recheck.",
+  "observations_text": "Operate the lifting, tilting and locking parts; record the height, tilt angle and load, and how much the height and angle changed after locking.",
+  "source_task_ids": [
+    "W10-F01",
+    "W10-F04",
+    "W10-F06"
+  ],
+  "user_overrides": []
+}

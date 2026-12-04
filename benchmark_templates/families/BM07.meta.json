@@ -1,0 +1,4015 @@
+{
+  "family_id": "BM07",
+  "machine": "BM07 Bicycle",
+  "source_task_ids": [
+    "BM07-F01",
+    "BM07-F03",
+    "BM07-F04",
+    "BM07-F05"
+  ],
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM07/source.json",
+  "parameters": [
+    {
+      "name": "structure",
+      "description": "Fix the two-wheel or three-wheel structure before the test; the functional tasks are not reduced by this",
+      "unit": "1",
+      "type": "enum",
+      "owner": "protocol",
+      "choices": [
+        "two_wheel",
+        "three_wheel"
+      ],
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": "three_wheel",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "two_wheel",
+          "three_wheel"
+        ]
+      }
+    },
+    {
+      "name": "drive_kind",
+      "description": "Verify the same transmission connection integrity goal according to the original source chain drive or shaft-gear drive",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": "chain",
+      "choices": [
+        "chain",
+        "shaft"
+      ],
+      "owner": "protocol",
+      "required": false,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "diagnostic_value": "shaft",
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "chain",
+          "shaft"
+        ]
+      },
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form"
+    },
+    {
+      "name": "max_drive_mesh_gap_m",
+      "description": "Actual material spacing allowed at the shaft-gear source transmission interface, frozen according to the original geometry / test",
+      "unit": "m",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "used_in_variants": [
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "diagnostic_value": 0.002,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      },
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form"
+    },
+    {
+      "name": "cargo_mode",
+      "description": "The test load is provided by an external force or the real source cargo body; gravity is not added twice",
+      "unit": "1",
+      "minimum": null,
+      "maximum": null,
+      "default": "external_force",
+      "choices": [
+        "external_force",
+        "source_payload"
+      ],
+      "owner": "protocol",
+      "required": false,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "diagnostic_value": "source_payload",
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "allowed_rule": {
+        "minimum": null,
+        "maximum": null,
+        "choices": [
+          "external_force",
+          "source_payload"
+        ]
+      },
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form"
+    },
+    {
+      "name": "cargo_mass_kg",
+      "description": "Specified test mass of the real source cargo body",
+      "unit": "kg",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/source_payload, two_wheel/shaft/source_payload, three_wheel/chain/source_payload, three_wheel/shaft/source_payload",
+      "used_in_variants": [
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/source_payload"
+      ],
+      "diagnostic_value": 5.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "allowed_rule": {
+        "minimum": 1e-06,
+        "maximum": null,
+        "choices": null
+      },
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form"
+    },
+    {
+      "name": "cargo_mass_tol_kg",
+      "description": "Allowed deviation of the cargo mass reading",
+      "unit": "kg",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/source_payload, two_wheel/shaft/source_payload, three_wheel/chain/source_payload, three_wheel/shaft/source_payload",
+      "used_in_variants": [
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/source_payload"
+      ],
+      "diagnostic_value": 0.001,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      },
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form"
+    },
+    {
+      "name": "phase_s",
+      "description": "Durations of the pedaling-start, steering and bell operation phases",
+      "unit": "s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 1.0,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "settle_s",
+      "description": "Sampling start after the start-up contact is established",
+      "unit": "s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.1,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "pedal_speed_rad_s",
+      "description": "Target angular velocity of normal pedaling",
+      "unit": "rad/s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 2.0,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "pedal_torque_nm",
+      "description": "Upper limit of the pedaling torque",
+      "unit": "N m",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 20.0,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "pedal_gain",
+      "description": "Pedal speed control gain",
+      "unit": "N m s/rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 10.0,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "steer_rad",
+      "description": "Required front wheel steering angle",
+      "unit": "rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.25,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "steer_torque_nm",
+      "description": "Upper limit of the normal handlebar torque",
+      "unit": "N m",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 4.0,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "steer_gain",
+      "description": "Handlebar position control gain",
+      "unit": "N m/rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 16.0,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "bell_effort_n",
+      "description": "Bell trigger input force",
+      "unit": "N",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 1.0,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "min_bell_impulse_ns",
+      "description": "Effective striking impulse between the specified bell hammer and bell body",
+      "unit": "N s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.001,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "min_distance_m",
+      "description": "Required travel forward on the ground",
+      "unit": "m",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.1,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "wheel_to_pedal_ratio",
+      "description": "Rear wheel speed ratio relative to the crank",
+      "unit": "1",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 1.5,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "ratio_tolerance",
+      "description": "Transmission ratio error",
+      "unit": "1",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.05,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "speed_floor_rad_s",
+      "description": "Minimum positive pedal speed for the transmission ratio window",
+      "unit": "rad/s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 1e-12,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.1,
+      "allowed_rule": {
+        "minimum": 1e-12,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "steer_tolerance_rad",
+      "description": "Steering angle error",
+      "unit": "rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.03,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "max_tilt_rad",
+      "description": "Maximum tilt of the body relative to gravity vertical",
+      "unit": "rad",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.1,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "max_slip_m_s",
+      "description": "Upper limit of the longitudinal slip speed at the wheel contact points",
+      "unit": "m/s",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.2,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "min_ground_force_n",
+      "description": "Lower limit of the total ground normal force of the loaded wheels",
+      "unit": "N",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 1.0,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "min_chain_engagement_m",
+      "description": "Measured minimum engagement margin in the chain-tooth engagement region",
+      "unit": "m",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload",
+      "diagnostic_value": 0.001,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "max_joint_separation_m",
+      "description": "Maximum separation of the wheel-frame connections",
+      "unit": "m",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.004,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "cargo_force_n",
+      "description": "Vertical downward force corresponding to the specified load weight",
+      "unit": "N",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/shaft/external_force",
+        "three_wheel/chain/external_force",
+        "three_wheel/shaft/external_force"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/shaft/external_force, three_wheel/chain/external_force, three_wheel/shaft/external_force",
+      "diagnostic_value": 49.05,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    },
+    {
+      "name": "max_cargo_deflection_m",
+      "description": "Allowed deflection/displacement at the cargo position",
+      "unit": "m",
+      "type": "float",
+      "owner": "protocol",
+      "minimum": 0.0,
+      "selection_rule": "Fill in according to the source normal structure/operation and the pre-reviewed protocol; example values are not equal to frozen Benchmark thresholds",
+      "evidence_required": "Basis for the original source parts / material points / actual transmission and cargo form",
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "used_in_variants": [
+        "two_wheel/chain/external_force",
+        "two_wheel/chain/source_payload",
+        "two_wheel/shaft/external_force",
+        "two_wheel/shaft/source_payload",
+        "three_wheel/chain/external_force",
+        "three_wheel/chain/source_payload",
+        "three_wheel/shaft/external_force",
+        "three_wheel/shaft/source_payload"
+      ],
+      "required": true,
+      "required_when": "active variants: two_wheel/chain/external_force, two_wheel/chain/source_payload, two_wheel/shaft/external_force, two_wheel/shaft/source_payload, three_wheel/chain/external_force, three_wheel/chain/source_payload, three_wheel/shaft/external_force, three_wheel/shaft/source_payload",
+      "diagnostic_value": 0.005,
+      "allowed_rule": {
+        "minimum": 0.0,
+        "maximum": null,
+        "choices": null
+      }
+    }
+  ],
+  "signals": {
+    "front.steer_rad": {
+      "unit": "rad",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "steer_at_rest",
+            "check": "front_wheel_steers"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "steered"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "steered"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "steer_at_rest",
+            "check": "front_wheel_steers"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "steered"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "steered"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "steer_at_rest",
+            "check": "front_wheel_steers"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "steered"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "steered"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "steer_at_rest",
+            "check": "front_wheel_steers"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "steered"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "steered"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "steer_at_rest",
+            "check": "front_wheel_steers"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "steered"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "steered"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "steer_at_rest",
+            "check": "front_wheel_steers"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "steered"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "steered"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "steer_at_rest",
+            "check": "front_wheel_steers"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "steered"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "steered"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "steer_at_rest",
+            "check": "front_wheel_steers"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "steered"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "steered"
+          }
+        ]
+      }
+    },
+    "frame.distance_m": {
+      "unit": "m",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "forward"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "forward"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "forward"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "forward"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "forward"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "forward"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "forward"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "forward"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "forward"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "forward"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "forward"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "forward"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "forward"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "forward"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "forward"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "forward"
+          }
+        ]
+      }
+    },
+    "frame.tilt_rad": {
+      "unit": "rad",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "upright"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "upright"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "upright"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "upright"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "upright"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "upright"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "upright"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "upright"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "upright"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "upright"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "upright"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "upright"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "upright"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "upright"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "upright"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "upright"
+          }
+        ]
+      }
+    },
+    "wheel.max_slip_m_s": {
+      "unit": "m/s",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "rolling"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "rolling"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "rolling"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "rolling"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "rolling"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "rolling"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "rolling"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "rolling"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "rolling"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "rolling"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "rolling"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "rolling"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "rolling"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "rolling"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "rolling"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "rolling"
+          }
+        ]
+      }
+    },
+    "wheel.ground_force_n": {
+      "unit": "N",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ground"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "ground"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ground"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "ground"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ground"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "ground"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ground"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "ground"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ground"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "ground"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ground"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "ground"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ground"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "ground"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ground"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "ground"
+          }
+        ]
+      }
+    },
+    "joint.max_separation_m": {
+      "unit": "m",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "attached"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "attached"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "attached"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "attached"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "attached"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "attached"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "attached"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "attached"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "attached"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "attached"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "attached"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "attached"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "attached"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "attached"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "attached"
+          },
+          {
+            "trial": "loaded_ride",
+            "check": "attached"
+          }
+        ]
+      }
+    },
+    "pedal.speed_rad_s": {
+      "unit": "rad/s",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "pedal_active"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "pedal_active"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "pedal_active"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "pedal_active"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "pedal_active"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "pedal_active"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "pedal_active"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "pedal_active"
+          },
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ]
+      }
+    },
+    "rear.speed_rad_s": {
+      "unit": "rad/s",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "ratio"
+          }
+        ]
+      }
+    },
+    "chain.min_engagement_m": {
+      "unit": "m",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "chain"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "chain"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "chain"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "chain"
+          }
+        ]
+      }
+    },
+    "bell.contact_force_n": {
+      "unit": "N",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "bell_strike"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "bell_strike"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "bell_strike"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "bell_strike"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "bell_strike"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "bell_strike"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "bell_strike"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "bell_strike"
+          }
+        ]
+      }
+    },
+    "cargo.force_n": {
+      "unit": "N",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_force"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_force"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_force"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_force"
+          }
+        ]
+      }
+    },
+    "cargo.deflection_m": {
+      "unit": "m",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/external_force": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_supported"
+          }
+        ],
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_supported"
+          }
+        ],
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_supported"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_supported"
+          }
+        ],
+        "three_wheel/chain/external_force": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_supported"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_supported"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_supported"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_supported"
+          }
+        ]
+      }
+    },
+    "cargo.mass_kg": {
+      "unit": "kg",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/chain/source_payload": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_mass"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_mass"
+          }
+        ],
+        "three_wheel/chain/source_payload": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_mass"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "loaded_ride",
+            "check": "cargo_mass"
+          }
+        ]
+      }
+    },
+    "drive.max_mesh_gap_m": {
+      "unit": "m",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "shaft_material_connection"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "shaft_material_connection"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "shaft_material_connection"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "shaft_material_connection"
+          }
+        ]
+      }
+    },
+    "drive.max_support_separation_m": {
+      "unit": "m",
+      "owner": "independent_judge_binding",
+      "source": "Actual native position/pose/velocity/mass/contact and source geometry measurements; expected values must not be filled in",
+      "variants": {
+        "two_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "shaft_support"
+          }
+        ],
+        "two_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "shaft_support"
+          }
+        ],
+        "three_wheel/shaft/external_force": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "shaft_support"
+          }
+        ],
+        "three_wheel/shaft/source_payload": [
+          {
+            "trial": "ride_steer_ring",
+            "check": "shaft_support"
+          }
+        ]
+      }
+    }
+  },
+  "ports": {
+    "steering": {
+      "owner": "independent_judge_binding",
+      "definition": "Actual steering input",
+      "variants": {
+        "two_wheel/chain/external_force": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "position"
+        },
+        "two_wheel/chain/source_payload": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "position"
+        },
+        "two_wheel/shaft/external_force": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "position"
+        },
+        "two_wheel/shaft/source_payload": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "position"
+        },
+        "three_wheel/chain/external_force": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "position"
+        },
+        "three_wheel/chain/source_payload": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "position"
+        },
+        "three_wheel/shaft/external_force": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "position"
+        },
+        "three_wheel/shaft/source_payload": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "position"
+        }
+      }
+    },
+    "pedal": {
+      "owner": "independent_judge_binding",
+      "definition": "Actual pedaling input",
+      "variants": {
+        "two_wheel/chain/external_force": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "speed"
+        },
+        "two_wheel/chain/source_payload": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "speed"
+        },
+        "two_wheel/shaft/external_force": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "speed"
+        },
+        "two_wheel/shaft/source_payload": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "speed"
+        },
+        "three_wheel/chain/external_force": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "speed"
+        },
+        "three_wheel/chain/source_payload": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "speed"
+        },
+        "three_wheel/shaft/external_force": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "speed"
+        },
+        "three_wheel/shaft/source_payload": {
+          "coordinate_unit": "rad",
+          "effort_unit": "N m",
+          "mode": "speed"
+        }
+      }
+    },
+    "bell": {
+      "owner": "independent_judge_binding",
+      "definition": "Original bicycle bell input",
+      "variants": {
+        "two_wheel/chain/external_force": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "two_wheel/chain/source_payload": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "two_wheel/shaft/external_force": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "two_wheel/shaft/source_payload": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "three_wheel/chain/external_force": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "three_wheel/chain/source_payload": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "three_wheel/shaft/external_force": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "three_wheel/shaft/source_payload": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        }
+      }
+    },
+    "cargo": {
+      "owner": "independent_judge_binding",
+      "definition": "Weight force applied externally at the specified position; not added again in the real cargo branch",
+      "variants": {
+        "two_wheel/chain/external_force": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "two_wheel/shaft/external_force": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "three_wheel/chain/external_force": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        },
+        "three_wheel/shaft/external_force": {
+          "coordinate_unit": "m",
+          "effort_unit": "N",
+          "mode": "effort"
+        }
+      }
+    }
+  },
+  "shared_dependencies": [
+    "benchmark_templates.runtime",
+    "Harness measurements.py"
+  ],
+  "primary_review_correction": "Same as above; the original bell sound function is kept pending manual evidence, and mechanical striking cannot independently satisfy the acoustic requirement.",
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM07.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "current_interface_review",
+        "known_gaps",
+        "status",
+        "variant_rules",
+        "verification"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM07",
+    "machine": "BM07 Bicycle",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM07-F01: Pedal, and check whether the rear wheel is driven and whether the wheels roll normally on the ground; also check the speed ratio, body stability, and whether the chain and wheels come off.\nBM07-F03: Turn the handlebar, and check whether the front wheel steers as required.\nBM07-F04: Operate the bicycle bell, and check whether it rings normally.\nBM07-F05(cargo task): Place the specified weight at the cargo position of the bicycle, then pedal forward and steer; check whether it can ride normally under load, whether the cargo position holds up, and whether the wheels and frame separate or become noticeably unstable.",
+    "observations_text": "Operate the pedals, handlebar and bell; record wheel rotation, front wheel steering, body position and tilt, wheel ground contact, and check the bell sound. The cargo task additionally records the load size, placement position and body tilt; two-wheel or three-wheel is a structural variant, select one first, and it does not count as a separate class of machine.",
+    "source_task_ids": [
+      "BM07-F01",
+      "BM07-F03",
+      "BM07-F04",
+      "BM07-F05"
+    ],
+    "user_overrides": []
+  },
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM07-F03": {
+      "two_wheel/chain/external_force": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "two_wheel/chain/source_payload": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "two_wheel/shaft/external_force": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "two_wheel/shaft/source_payload": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "three_wheel/chain/external_force": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "three_wheel/chain/source_payload": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "three_wheel/shaft/external_force": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "three_wheel/shaft/source_payload": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ]
+    },
+    "BM07-F01": {
+      "two_wheel/chain/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "chain"
+        }
+      ],
+      "two_wheel/chain/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "chain"
+        }
+      ],
+      "two_wheel/shaft/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_material_connection"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_support"
+        }
+      ],
+      "two_wheel/shaft/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_material_connection"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_support"
+        }
+      ],
+      "three_wheel/chain/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "chain"
+        }
+      ],
+      "three_wheel/chain/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "chain"
+        }
+      ],
+      "three_wheel/shaft/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_material_connection"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_support"
+        }
+      ],
+      "three_wheel/shaft/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_material_connection"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_support"
+        }
+      ]
+    },
+    "BM07-F04": {
+      "two_wheel/chain/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "two_wheel/chain/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "two_wheel/shaft/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "two_wheel/shaft/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "three_wheel/chain/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "three_wheel/chain/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "three_wheel/shaft/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "three_wheel/shaft/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ]
+    },
+    "BM07-F05": {
+      "two_wheel/chain/external_force": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_force"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "two_wheel/chain/source_payload": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_mass"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "two_wheel/shaft/external_force": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_force"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "two_wheel/shaft/source_payload": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_mass"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "three_wheel/chain/external_force": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_force"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "three_wheel/chain/source_payload": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_mass"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "three_wheel/shaft/external_force": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_force"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "three_wheel/shaft/source_payload": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_mass"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ]
+    }
+  },
+  "coverage_by_variant": {
+    "BM07-F03": {
+      "two_wheel/chain/external_force": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "two_wheel/chain/source_payload": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "two_wheel/shaft/external_force": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "two_wheel/shaft/source_payload": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "three_wheel/chain/external_force": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "three_wheel/chain/source_payload": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "three_wheel/shaft/external_force": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ],
+      "three_wheel/shaft/source_payload": [
+        {
+          "trial": "steer_at_rest",
+          "check": "front_wheel_steers"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "steered"
+        }
+      ]
+    },
+    "BM07-F01": {
+      "two_wheel/chain/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "chain"
+        }
+      ],
+      "two_wheel/chain/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "chain"
+        }
+      ],
+      "two_wheel/shaft/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_material_connection"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_support"
+        }
+      ],
+      "two_wheel/shaft/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_material_connection"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_support"
+        }
+      ],
+      "three_wheel/chain/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "chain"
+        }
+      ],
+      "three_wheel/chain/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "chain"
+        }
+      ],
+      "three_wheel/shaft/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_material_connection"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_support"
+        }
+      ],
+      "three_wheel/shaft/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "forward"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "upright"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "rolling"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ground"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "attached"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "pedal_active"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "ratio"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_material_connection"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "shaft_support"
+        }
+      ]
+    },
+    "BM07-F04": {
+      "two_wheel/chain/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "two_wheel/chain/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "two_wheel/shaft/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "two_wheel/shaft/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "three_wheel/chain/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "three_wheel/chain/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "three_wheel/shaft/external_force": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ],
+      "three_wheel/shaft/source_payload": [
+        {
+          "trial": "ride_steer_ring",
+          "check": "bell_strike"
+        },
+        {
+          "trial": "ride_steer_ring",
+          "check": "audible_bell"
+        }
+      ]
+    },
+    "BM07-F05": {
+      "two_wheel/chain/external_force": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_force"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "two_wheel/chain/source_payload": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_mass"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "two_wheel/shaft/external_force": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_force"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "two_wheel/shaft/source_payload": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_mass"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "three_wheel/chain/external_force": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_force"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "three_wheel/chain/source_payload": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_mass"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "three_wheel/shaft/external_force": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_force"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ],
+      "three_wheel/shaft/source_payload": [
+        {
+          "trial": "loaded_ride",
+          "check": "forward"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "upright"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "rolling"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "ground"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "attached"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "steered"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_mass"
+        },
+        {
+          "trial": "loaded_ride",
+          "check": "cargo_supported"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "variant_key": "two_wheel/chain/external_force",
+      "choices": {
+        "structure": "two_wheel",
+        "drive_kind": "chain",
+        "cargo_mode": "external_force"
+      },
+      "template_variant": "two_wheel",
+      "protocol": {
+        "phase_s": 1.0,
+        "settle_s": 0.1,
+        "drive_kind": "chain",
+        "cargo_mode": "external_force",
+        "pedal_speed_rad_s": 2.0,
+        "pedal_torque_nm": 20.0,
+        "pedal_gain": 10.0,
+        "steer_rad": 0.25,
+        "steer_torque_nm": 4.0,
+        "steer_gain": 16.0,
+        "bell_effort_n": 1.0,
+        "min_distance_m": 0.1,
+        "max_tilt_rad": 0.1,
+        "max_slip_m_s": 0.2,
+        "min_ground_force_n": 1.0,
+        "max_joint_separation_m": 0.004,
+        "steer_tolerance_rad": 0.03,
+        "speed_floor_rad_s": 0.1,
+        "wheel_to_pedal_ratio": 1.5,
+        "ratio_tolerance": 0.05,
+        "min_chain_engagement_m": 0.001,
+        "min_bell_impulse_ns": 0.001,
+        "cargo_force_n": 49.05,
+        "max_cargo_deflection_m": 0.005,
+        "structure": "two_wheel"
+      },
+      "task_ids": [
+        "BM07-F01",
+        "BM07-F03",
+        "BM07-F04",
+        "BM07-F05"
+      ],
+      "trials": [
+        {
+          "id": "steer_at_rest",
+          "checks": 1,
+          "duration_s": 2.0
+        },
+        {
+          "id": "ride_steer_ring",
+          "checks": 11,
+          "duration_s": 3.0
+        },
+        {
+          "id": "loaded_ride",
+          "checks": 8,
+          "duration_s": 3.0
+        }
+      ]
+    },
+    {
+      "variant_key": "two_wheel/chain/source_payload",
+      "choices": {
+        "structure": "two_wheel",
+        "drive_kind": "chain",
+        "cargo_mode": "source_payload"
+      },
+      "template_variant": "two_wheel",
+      "protocol": {
+        "phase_s": 1.0,
+        "settle_s": 0.1,
+        "drive_kind": "chain",
+        "cargo_mode": "source_payload",
+        "cargo_mass_kg": 5.0,
+        "cargo_mass_tol_kg": 0.001,
+        "pedal_speed_rad_s": 2.0,
+        "pedal_torque_nm": 20.0,
+        "pedal_gain": 10.0,
+        "steer_rad": 0.25,
+        "steer_torque_nm": 4.0,
+        "steer_gain": 16.0,
+        "bell_effort_n": 1.0,
+        "min_distance_m": 0.1,
+        "max_tilt_rad": 0.1,
+        "max_slip_m_s": 0.2,
+        "min_ground_force_n": 1.0,
+        "max_joint_separation_m": 0.004,
+        "steer_tolerance_rad": 0.03,
+        "speed_floor_rad_s": 0.1,
+        "wheel_to_pedal_ratio": 1.5,
+        "ratio_tolerance": 0.05,
+        "min_chain_engagement_m": 0.001,
+        "min_bell_impulse_ns": 0.001,
+        "max_cargo_deflection_m": 0.005,
+        "structure": "two_wheel"
+      },
+      "task_ids": [
+        "BM07-F01",
+        "BM07-F03",
+        "BM07-F04",
+        "BM07-F05"
+      ],
+      "trials": [
+        {
+          "id": "steer_at_rest",
+          "checks": 1,
+          "duration_s": 2.0
+        },
+        {
+          "id": "ride_steer_ring",
+          "checks": 11,
+          "duration_s": 3.0
+        },
+        {
+          "id": "loaded_ride",
+          "checks": 8,
+          "duration_s": 3.0
+        }
+      ]
+    },
+    {
+      "variant_key": "two_wheel/shaft/external_force",
+      "choices": {
+        "structure": "two_wheel",
+        "drive_kind": "shaft",
+        "cargo_mode": "external_force"
+      },
+      "template_variant": "two_wheel",
+      "protocol": {
+        "phase_s": 1.0,
+        "settle_s": 0.1,
+        "drive_kind": "shaft",
+        "cargo_mode": "external_force",
+        "pedal_speed_rad_s": 2.0,
+        "pedal_torque_nm": 20.0,
+        "pedal_gain": 10.0,
+        "steer_rad": 0.25,
+        "steer_torque_nm": 4.0,
+        "steer_gain": 16.0,
+        "bell_effort_n": 1.0,
+        "min_distance_m": 0.1,
+        "max_tilt_rad": 0.1,
+        "max_slip_m_s": 0.2,
+        "min_ground_force_n": 1.0,
+        "max_joint_separation_m": 0.004,
+        "steer_tolerance_rad": 0.03,
+        "speed_floor_rad_s": 0.1,
+        "wheel_to_pedal_ratio": 1.5,
+        "ratio_tolerance": 0.05,
+        "max_drive_mesh_gap_m": 0.002,
+        "min_bell_impulse_ns": 0.001,
+        "cargo_force_n": 49.05,
+        "max_cargo_deflection_m": 0.005,
+        "structure": "two_wheel"
+      },
+      "task_ids": [
+        "BM07-F01",
+        "BM07-F03",
+        "BM07-F04",
+        "BM07-F05"
+      ],
+      "trials": [
+        {
+          "id": "steer_at_rest",
+          "checks": 1,
+          "duration_s": 2.0
+        },
+        {
+          "id": "ride_steer_ring",
+          "checks": 12,
+          "duration_s": 3.0
+        },
+        {
+          "id": "loaded_ride",
+          "checks": 8,
+          "duration_s": 3.0
+        }
+      ]
+    },
+    {
+      "variant_key": "two_wheel/shaft/source_payload",
+      "choices": {
+        "structure": "two_wheel",
+        "drive_kind": "shaft",
+        "cargo_mode": "source_payload"
+      },
+      "template_variant": "two_wheel",
+      "protocol": {
+        "phase_s": 1.0,
+        "settle_s": 0.1,
+        "drive_kind": "shaft",
+        "cargo_mode": "source_payload",
+        "cargo_mass_kg": 5.0,
+        "cargo_mass_tol_kg": 0.001,
+        "pedal_speed_rad_s": 2.0,
+        "pedal_torque_nm": 20.0,
+        "pedal_gain": 10.0,
+        "steer_rad": 0.25,
+        "steer_torque_nm": 4.0,
+        "steer_gain": 16.0,
+        "bell_effort_n": 1.0,
+        "min_distance_m": 0.1,
+        "max_tilt_rad": 0.1,
+        "max_slip_m_s": 0.2,
+        "min_ground_force_n": 1.0,
+        "max_joint_separation_m": 0.004,
+        "steer_tolerance_rad": 0.03,
+        "speed_floor_rad_s": 0.1,
+        "wheel_to_pedal_ratio": 1.5,
+        "ratio_tolerance": 0.05,
+        "max_drive_mesh_gap_m": 0.002,
+        "min_bell_impulse_ns": 0.001,
+        "max_cargo_deflection_m": 0.005,
+        "structure": "two_wheel"
+      },
+      "task_ids": [
+        "BM07-F01",
+        "BM07-F03",
+        "BM07-F04",
+        "BM07-F05"
+      ],
+      "trials": [
+        {
+          "id": "steer_at_rest",
+          "checks": 1,
+          "duration_s": 2.0
+        },
+        {
+          "id": "ride_steer_ring",
+          "checks": 12,
+          "duration_s": 3.0
+        },
+        {
+          "id": "loaded_ride",
+          "checks": 8,
+          "duration_s": 3.0
+        }
+      ]
+    },
+    {
+      "variant_key": "three_wheel/chain/external_force",
+      "choices": {
+        "structure": "three_wheel",
+        "drive_kind": "chain",
+        "cargo_mode": "external_force"
+      },
+      "template_variant": "three_wheel",
+      "protocol": {
+        "phase_s": 1.0,
+        "settle_s": 0.1,
+        "drive_kind": "chain",
+        "cargo_mode": "external_force",
+        "pedal_speed_rad_s": 2.0,
+        "pedal_torque_nm": 20.0,
+        "pedal_gain": 10.0,
+        "steer_rad": 0.25,
+        "steer_torque_nm": 4.0,
+        "steer_gain": 16.0,
+        "bell_effort_n": 1.0,
+        "min_distance_m": 0.1,
+        "max_tilt_rad": 0.1,
+        "max_slip_m_s": 0.2,
+        "min_ground_force_n": 1.0,
+        "max_joint_separation_m": 0.004,
+        "steer_tolerance_rad": 0.03,
+        "speed_floor_rad_s": 0.1,
+        "wheel_to_pedal_ratio": 1.5,
+        "ratio_tolerance": 0.05,
+        "min_chain_engagement_m": 0.001,
+        "min_bell_impulse_ns": 0.001,
+        "cargo_force_n": 49.05,
+        "max_cargo_deflection_m": 0.005,
+        "structure": "three_wheel"
+      },
+      "task_ids": [
+        "BM07-F01",
+        "BM07-F03",
+        "BM07-F04",
+        "BM07-F05"
+      ],
+      "trials": [
+        {
+          "id": "steer_at_rest",
+          "checks": 1,
+          "duration_s": 2.0
+        },
+        {
+          "id": "ride_steer_ring",
+          "checks": 11,
+          "duration_s": 3.0
+        },
+        {
+          "id": "loaded_ride",
+          "checks": 8,
+          "duration_s": 3.0
+        }
+      ]
+    },
+    {
+      "variant_key": "three_wheel/chain/source_payload",
+      "choices": {
+        "structure": "three_wheel",
+        "drive_kind": "chain",
+        "cargo_mode": "source_payload"
+      },
+      "template_variant": "three_wheel",
+      "protocol": {
+        "phase_s": 1.0,
+        "settle_s": 0.1,
+        "drive_kind": "chain",
+        "cargo_mode": "source_payload",
+        "cargo_mass_kg": 5.0,
+        "cargo_mass_tol_kg": 0.001,
+        "pedal_speed_rad_s": 2.0,
+        "pedal_torque_nm": 20.0,
+        "pedal_gain": 10.0,
+        "steer_rad": 0.25,
+        "steer_torque_nm": 4.0,
+        "steer_gain": 16.0,
+        "bell_effort_n": 1.0,
+        "min_distance_m": 0.1,
+        "max_tilt_rad": 0.1,
+        "max_slip_m_s": 0.2,
+        "min_ground_force_n": 1.0,
+        "max_joint_separation_m": 0.004,
+        "steer_tolerance_rad": 0.03,
+        "speed_floor_rad_s": 0.1,
+        "wheel_to_pedal_ratio": 1.5,
+        "ratio_tolerance": 0.05,
+        "min_chain_engagement_m": 0.001,
+        "min_bell_impulse_ns": 0.001,
+        "max_cargo_deflection_m": 0.005,
+        "structure": "three_wheel"
+      },
+      "task_ids": [
+        "BM07-F01",
+        "BM07-F03",
+        "BM07-F04",
+        "BM07-F05"
+      ],
+      "trials": [
+        {
+          "id": "steer_at_rest",
+          "checks": 1,
+          "duration_s": 2.0
+        },
+        {
+          "id": "ride_steer_ring",
+          "checks": 11,
+          "duration_s": 3.0
+        },
+        {
+          "id": "loaded_ride",
+          "checks": 8,
+          "duration_s": 3.0
+        }
+      ]
+    },
+    {
+      "variant_key": "three_wheel/shaft/external_force",
+      "choices": {
+        "structure": "three_wheel",
+        "drive_kind": "shaft",
+        "cargo_mode": "external_force"
+      },
+      "template_variant": "three_wheel",
+      "protocol": {
+        "phase_s": 1.0,
+        "settle_s": 0.1,
+        "drive_kind": "shaft",
+        "cargo_mode": "external_force",
+        "pedal_speed_rad_s": 2.0,
+        "pedal_torque_nm": 20.0,
+        "pedal_gain": 10.0,
+        "steer_rad": 0.25,
+        "steer_torque_nm": 4.0,
+        "steer_gain": 16.0,
+        "bell_effort_n": 1.0,
+        "min_distance_m": 0.1,
+        "max_tilt_rad": 0.1,
+        "max_slip_m_s": 0.2,
+        "min_ground_force_n": 1.0,
+        "max_joint_separation_m": 0.004,
+        "steer_tolerance_rad": 0.03,
+        "speed_floor_rad_s": 0.1,
+        "wheel_to_pedal_ratio": 1.5,
+        "ratio_tolerance": 0.05,
+        "max_drive_mesh_gap_m": 0.002,
+        "min_bell_impulse_ns": 0.001,
+        "cargo_force_n": 49.05,
+        "max_cargo_deflection_m": 0.005,
+        "structure": "three_wheel"
+      },
+      "task_ids": [
+        "BM07-F01",
+        "BM07-F03",
+        "BM07-F04",
+        "BM07-F05"
+      ],
+      "trials": [
+        {
+          "id": "steer_at_rest",
+          "checks": 1,
+          "duration_s": 2.0
+        },
+        {
+          "id": "ride_steer_ring",
+          "checks": 12,
+          "duration_s": 3.0
+        },
+        {
+          "id": "loaded_ride",
+          "checks": 8,
+          "duration_s": 3.0
+        }
+      ]
+    },
+    {
+      "variant_key": "three_wheel/shaft/source_payload",
+      "choices": {
+        "structure": "three_wheel",
+        "drive_kind": "shaft",
+        "cargo_mode": "source_payload"
+      },
+      "template_variant": "three_wheel",
+      "protocol": {
+        "phase_s": 1.0,
+        "settle_s": 0.1,
+        "drive_kind": "shaft",
+        "cargo_mode": "source_payload",
+        "cargo_mass_kg": 5.0,
+        "cargo_mass_tol_kg": 0.001,
+        "pedal_speed_rad_s": 2.0,
+        "pedal_torque_nm": 20.0,
+        "pedal_gain": 10.0,
+        "steer_rad": 0.25,
+        "steer_torque_nm": 4.0,
+        "steer_gain": 16.0,
+        "bell_effort_n": 1.0,
+        "min_distance_m": 0.1,
+        "max_tilt_rad": 0.1,
+        "max_slip_m_s": 0.2,
+        "min_ground_force_n": 1.0,
+        "max_joint_separation_m": 0.004,
+        "steer_tolerance_rad": 0.03,
+        "speed_floor_rad_s": 0.1,
+        "wheel_to_pedal_ratio": 1.5,
+        "ratio_tolerance": 0.05,
+        "max_drive_mesh_gap_m": 0.002,
+        "min_bell_impulse_ns": 0.001,
+        "max_cargo_deflection_m": 0.005,
+        "structure": "three_wheel"
+      },
+      "task_ids": [
+        "BM07-F01",
+        "BM07-F03",
+        "BM07-F04",
+        "BM07-F05"
+      ],
+      "trials": [
+        {
+          "id": "steer_at_rest",
+          "checks": 1,
+          "duration_s": 2.0
+        },
+        {
+          "id": "ride_steer_ring",
+          "checks": 12,
+          "duration_s": 3.0
+        },
+        {
+          "id": "loaded_ride",
+          "checks": 8,
+          "duration_s": 3.0
+        }
+      ]
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "variant_conditions": {
+    "structure": "Real two-wheel or three-wheel; all four original tasks are kept",
+    "drive_kind": "Chain engagement integrity, or real shaft-gear material/support connection integrity; a shaft drive must not be filled with a fictitious chain signal",
+    "cargo_mode": "Finite external weight force or a real free cargo body; the real-mass branch has no duplicated weight force"
+  },
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 2,
+    "physics_expressions_evaluated": 36,
+    "manual_checks_preserved": 2,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "constructed_evaluated_variants": 8,
+    "scope": "static API combinations; not eight physical designs",
+    "source_protocols": "two independent source bindings; combined diagnostic values for branch API construction only"
+  },
+  "original_requirement_interpretation": "The original chain wording is mapped to the same connection integrity goal according to the actual transmission structure; the input/rear wheel ratio, ground rolling, stability, steering, bell and cargo tasks are not deleted",
+  "physical_review_status": "accepted_template_scope: both distinct source designs bound; first completed1 native step then resource interrupted; second6 earlier phase groups plus corrected-input1step; no mechanical PASS"
+}

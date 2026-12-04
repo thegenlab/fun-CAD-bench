@@ -1,0 +1,237 @@
+{
+ "benchmark": "FunCADBench",
+ "version": "1.0",
+ "note": "Task ids 1-46 are the public numbering (as in the paper). family is the internal id used by the files under families/, prompts/ and requirements/, and by the requirement ids inside the templates.",
+ "tasks": [
+  {
+   "id": 1,
+   "family": "BM01",
+   "name": "Hinged toolbox"
+  },
+  {
+   "id": 2,
+   "family": "BM02",
+   "name": "Rack-and-pinion gate"
+  },
+  {
+   "id": 3,
+   "family": "BM03",
+   "name": "Four-bar wiper"
+  },
+  {
+   "id": 4,
+   "family": "BM04",
+   "name": "Hand-cranked egg beater"
+  },
+  {
+   "id": 5,
+   "family": "BM05",
+   "name": "Self-locking utility knife"
+  },
+  {
+   "id": 6,
+   "family": "BM06",
+   "name": "Folding drying rack"
+  },
+  {
+   "id": 7,
+   "family": "BM07",
+   "name": "Bicycle"
+  },
+  {
+   "id": 8,
+   "family": "BM08",
+   "name": "Pedal-operated bin"
+  },
+  {
+   "id": 9,
+   "family": "BM09",
+   "name": "Mechanical alarm clock"
+  },
+  {
+   "id": 10,
+   "family": "BM10",
+   "name": "Kitchen tongs"
+  },
+  {
+   "id": 11,
+   "family": "BM11",
+   "name": "Retractable ballpoint pen"
+  },
+  {
+   "id": 12,
+   "family": "BM12",
+   "name": "Nail clipper"
+  },
+  {
+   "id": 13,
+   "family": "BM13",
+   "name": "One-way ratchet screwdriver"
+  },
+  {
+   "id": 14,
+   "family": "BM14",
+   "name": "Linearly actuated scissor lift"
+  },
+  {
+   "id": 15,
+   "family": "BM15",
+   "name": "Equal-arm balance"
+  },
+  {
+   "id": 16,
+   "family": "BM16",
+   "name": "Toggle clamp / press"
+  },
+  {
+   "id": 17,
+   "family": "BM17",
+   "name": "Dry piston-pump mechanism"
+  },
+  {
+   "id": 18,
+   "family": "BM18",
+   "name": "Three-digit combination lock"
+  },
+  {
+   "id": 19,
+   "family": "BM19",
+   "name": "Two-digit mechanical counter"
+  },
+  {
+   "id": 20,
+   "family": "BM20",
+   "name": "Three-ball dispenser"
+  },
+  {
+   "id": 21,
+   "family": "BM21",
+   "name": "Gravity timer"
+  },
+  {
+   "id": 22,
+   "family": "BM22",
+   "name": "Slider-crank push rod"
+  },
+  {
+   "id": 23,
+   "family": "BM23",
+   "name": "Gravity-pawl turntable"
+  },
+  {
+   "id": 24,
+   "family": "BM24",
+   "name": "Sliding-bolt gate"
+  },
+  {
+   "id": 25,
+   "family": "BM25",
+   "name": "Three-stage gear reducer"
+  },
+  {
+   "id": 26,
+   "family": "BM42",
+   "name": "Desktop display turntable"
+  },
+  {
+   "id": 27,
+   "family": "BM45",
+   "name": "Small swing gate"
+  },
+  {
+   "id": 28,
+   "family": "BM47",
+   "name": "Tilting desktop mirror"
+  },
+  {
+   "id": 29,
+   "family": "BM49",
+   "name": "Folding wall hook"
+  },
+  {
+   "id": 30,
+   "family": "BM50",
+   "name": "Spring clothespin"
+  },
+  {
+   "id": 31,
+   "family": "BM51",
+   "name": "Scissors"
+  },
+  {
+   "id": 32,
+   "family": "BM52",
+   "name": "Ratchet hand winch"
+  },
+  {
+   "id": 33,
+   "family": "BM53",
+   "name": "Spring-latch door lock"
+  },
+  {
+   "id": 34,
+   "family": "BM54",
+   "name": "Reversible dual-pawl ratchet wrench"
+  },
+  {
+   "id": 35,
+   "family": "BM56",
+   "name": "Full-cycle ratchet crimper"
+  },
+  {
+   "id": 36,
+   "family": "BM57",
+   "name": "Geneva indexing table with overload clutch"
+  },
+  {
+   "id": 37,
+   "family": "BM58",
+   "name": "Folding shopping cart"
+  },
+  {
+   "id": 38,
+   "family": "BM59",
+   "name": "Mechanical 4 × 4 puzzle cube"
+  },
+  {
+   "id": 39,
+   "family": "BM60",
+   "name": "Twin-cylinder engine linkage"
+  },
+  {
+   "id": 40,
+   "family": "BM62",
+   "name": "Four-station indexing table"
+  },
+  {
+   "id": 41,
+   "family": "W05",
+   "name": "Synchronized parallel gripper"
+  },
+  {
+   "id": 42,
+   "family": "W07",
+   "name": "Releasable reduction winch"
+  },
+  {
+   "id": 43,
+   "family": "W09",
+   "name": "Baby stroller"
+  },
+  {
+   "id": 44,
+   "family": "W10",
+   "name": "Height- and tilt-adjustable worktable"
+  },
+  {
+   "id": 45,
+   "family": "W11",
+   "name": "Coin sorter and counter"
+  },
+  {
+   "id": 46,
+   "family": "W12",
+   "name": "Interchangeable-tune music box"
+  }
+ ]
+}

@@ -1,0 +1,1161 @@
+{
+  "family_id": "BM23",
+  "source_task_ids": [
+    "BM23-F01",
+    "BM23-F03",
+    "BM23-E01"
+  ],
+  "parameters": [
+    {
+      "name": "pawl_motion_rad",
+      "description": "Minimum angular travel that the actual pawl lift and fall must each reach",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "pawl_return_tol_rad",
+      "description": "Return error allowed in one real lift-and-fall cycle",
+      "unit": "rad",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "min_pawl_cycles",
+      "description": "Minimum number of actual lift-then-fall cycles to complete",
+      "unit": "1",
+      "minimum": 1.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "phase_s",
+      "description": "Forward rotation and hold segment time",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "fall_s",
+      "description": "Time allowed for the pawl to fall under its own weight after release",
+      "unit": "s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "speed_rad_s",
+      "description": "Forward turntable target speed",
+      "unit": "rad/s",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "drive_nm",
+      "description": "Upper limit of the normal forward rotation torque",
+      "unit": "N m",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "reverse_nm",
+      "description": "Specified reverse test torque",
+      "unit": "N m",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "gain",
+      "description": "Turntable speed gain",
+      "unit": "N m s/rad",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "damping",
+      "description": "Input damping",
+      "unit": "N m s/rad",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "min_forward_rad",
+      "description": "Each forward rotation must cross at least the required tooth pitch",
+      "unit": "rad",
+      "minimum": 1e-06,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "backlash_rad",
+      "description": "Allowed back-rotation angle",
+      "unit": "rad",
+      "minimum": 0.0,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "seat_distance_m",
+      "description": "Signed clearance of the pawl tip relative to the original tooth-top envelope, negative meaning it has entered the tooth gap",
+      "unit": "m",
+      "minimum": null,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "normal_g",
+      "description": "Reference gravity magnitude",
+      "unit": "m/s2",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    },
+    {
+      "name": "low_g",
+      "description": "Low gravity magnitude",
+      "unit": "m/s2",
+      "minimum": 0.001,
+      "maximum": null,
+      "default": null,
+      "choices": null,
+      "owner": "protocol",
+      "used_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ]
+    }
+  ],
+  "ports": {
+    "disk": {
+      "definition": "Real input shaft of the source turntable; the positive direction is the tooth-passing direction",
+      "preserved_source_definition": {
+        "unit": "rad / N m",
+        "definition": "Real input shaft of the source turntable; the positive direction is the tooth-passing direction"
+      },
+      "preserved_unit_definition": "rad / N m",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": {
+          "operations": [
+            {
+              "trial": "normal",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "normal",
+              "action_index": 2,
+              "mode": "speed"
+            },
+            {
+              "trial": "low",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "low",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "low",
+              "action_index": 2,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "drive_nm",
+            "reverse_nm"
+          ],
+          "effort_unit": "N m",
+          "coordinate_unit": "rad",
+          "unit_basis": "equal-valued unit tags propagated from current Parameter through actual build"
+        }
+      }
+    }
+  },
+  "signals": {
+    "disk.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Real unwrapped turntable angle",
+      "preserved_source_definition": {
+        "unit": "rad",
+        "definition": "Real unwrapped turntable angle"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "normal",
+            "check": "first_forward",
+            "description": "First rotate forward across a tooth"
+          },
+          {
+            "trial": "normal",
+            "check": "reverse_blocked",
+            "description": "During the specified reverse torque hold, it must not rotate back beyond the tolerance"
+          },
+          {
+            "trial": "normal",
+            "check": "resume_forward",
+            "description": "After being blocked it can still cross a tooth forward"
+          },
+          {
+            "trial": "low",
+            "check": "first_forward",
+            "description": "First rotate forward across a tooth"
+          },
+          {
+            "trial": "low",
+            "check": "reverse_blocked",
+            "description": "During the specified reverse torque hold, it must not rotate back beyond the tolerance"
+          },
+          {
+            "trial": "low",
+            "check": "resume_forward",
+            "description": "After being blocked it can still cross a tooth forward"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "pawl.angle_rad": {
+      "unit": "rad",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual continuous angle of the original pawl_bearing or pawl_pivot joint",
+      "preserved_source_definition": {
+        "unit": "rad",
+        "definition": "Actual continuous angle of the original pawl_bearing or pawl_pivot joint",
+        "source": "benchmark_templates/bindings/BM23_light_r03.py; benchmark_templates/bindings/BM23_grok_r03.py",
+        "definition_basis": "current_binding_implementation_read"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "normal",
+            "check": "pawl_lift_and_fall",
+            "description": "The pawl truly lifts to cross the tooth and falls back with no one moving the pawl; a stationary pawl cannot pass"
+          },
+          {
+            "trial": "low",
+            "check": "pawl_lift_and_fall",
+            "description": "The pawl truly lifts to cross the tooth and falls back with no one moving the pawl; a stationary pawl cannot pass"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "pawl.wheel_contact_n": {
+      "unit": "N",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Total actual normal force of the specified contact pair of the original pawl and wheel",
+      "preserved_source_definition": {
+        "unit": "N",
+        "definition": "Total actual normal force of the specified contact pair of the original pawl and wheel",
+        "source": "benchmark_templates/bindings/BM23_light_r03.py; benchmark_templates/bindings/BM23_grok_r03.py",
+        "definition_basis": "current_binding_implementation_read"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "normal",
+            "check": "pawl_tooth_contact",
+            "description": "The original pawl and the original wheel tooth truly have a force-bearing contact"
+          },
+          {
+            "trial": "low",
+            "check": "pawl_tooth_contact",
+            "description": "The original pawl and the original wheel tooth truly have a force-bearing contact"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    },
+    "pawl.seat_distance_m": {
+      "unit": "m",
+      "unit_basis": "explicit_current_signal_name",
+      "definition": "Actual distance from the original pawl tip to the effective seating geometry region of the current tooth gap, not a script-locked label",
+      "preserved_source_definition": {
+        "unit": "m",
+        "definition": "Actual distance from the original pawl tip to the effective seating geometry region of the current tooth gap, not a script-locked label"
+      },
+      "definition_basis": "preserved_named_signal_metadata",
+      "variants": {
+        "{\"choices\": {}, \"template_variant\": \"default\"}": [
+          {
+            "trial": "normal",
+            "check": "fall_into_tooth",
+            "description": "With no one moving the pawl, the measured pawl tip enters inside the original tooth-top envelope; needs checking against source contact evidence"
+          },
+          {
+            "trial": "low",
+            "check": "fall_into_tooth",
+            "description": "With no one moving the pawl, the measured pawl tip enters inside the original tooth-top envelope; needs checking against source contact evidence"
+          }
+        ]
+      },
+      "required_in_variants": [
+        "{\"choices\": {}, \"template_variant\": \"default\"}"
+      ],
+      "optional_in_variants": []
+    }
+  },
+  "variant_conditions": {
+    "authority": "current build selects required trials/tasks; binding cannot drop mandatory tasks",
+    "constructed_variant_count": 1,
+    "choice_parameters": [],
+    "invalid_combinations": "explicit current-build rejections below; never count as missing coverage",
+    "protocol_scope": "numbers copied from existing binding PROTOCOL or preserved metadata; changed choices for static construction are not a new source/design or accepted threshold"
+  },
+  "gravity_rule": "Trial.gravity Is a non-negative magnitude; keep the original ChSystem gravity direction. If the source separately hand-writes gravity or the original gravity is zero, the missing item must be stated explicitly, without guessing the direction or doubly adding force.",
+  "native_source_bindings": {
+    "BM23_light_r03": {
+      "source": "F:\\works\\cad-harness\\.runtime_runs\\light_four_20260912\\cases\\light_gravity_ratchet\\workspace\\.runtime_runs\\projects\\light_gravity_ratchet\\runs\\r03\\design\\scene.json",
+      "protocol": {
+        "phase_s": 2.4,
+        "fall_s": 0.4,
+        "speed_rad_s": 1.0471975511965976,
+        "drive_nm": 0.15,
+        "reverse_nm": 0.06,
+        "gain": 8.0,
+        "damping": 0.0,
+        "min_forward_rad": 1.5707963267948966,
+        "backlash_rad": 0.5410520681182421,
+        "seat_distance_m": -0.00025,
+        "normal_g": 9.81,
+        "low_g": 1.62
+      },
+      "build_check": "passed actual runtime types",
+      "physics": "pending"
+    },
+    "BM23_grok_r03": {
+      "source": "F:\\works\\cad-harness\\.runtime_runs\\light_dashboard_grok_20260913\\downloads\\light_gravity_ratchet\\scene.json",
+      "protocol": {
+        "phase_s": 2.0,
+        "fall_s": 0.4,
+        "speed_rad_s": 1.8,
+        "drive_nm": 0.05,
+        "reverse_nm": 0.035,
+        "gain": 1.0,
+        "damping": 0.0,
+        "min_forward_rad": 2.356194490192345,
+        "backlash_rad": 0.8028514559173916,
+        "seat_distance_m": -0.00025,
+        "normal_g": 9.81,
+        "low_g": 1.62
+      },
+      "build_check": "passed actual runtime types",
+      "physics": "pending"
+    }
+  },
+  "historical_metadata_records": [
+    {
+      "record": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM23.meta.json",
+      "scope": "complete pre-refresh metadata, including original self-checks, source/parameter provenance, coverage and real evidence; not deleted",
+      "historical_current_fields": [
+        "coverage",
+        "execution_status",
+        "known_missing",
+        "status",
+        "validation"
+      ]
+    }
+  ],
+  "original_source": {
+    "family_id": "BM23",
+    "machine": "BM23 Gravity ratchet turntable",
+    "source_url": "internal-spec",
+    "source_section": "7.2",
+    "functions_text": "BM23-F01: Turn the turntable forward so that the pawl crosses a tooth; check whether the pawl can fall back into the tooth gap under its own weight.\nBM23-F03: Twist the turntable in reverse with the specified force and see whether the pawl can block it and stop it from rotating back; then turn forward and see whether it can still keep turning.\nBM23-E01(Low-gravity extension, to be verified): Under 1g and under low gravity respectively do: forward rotation across a tooth -> release -> reverse twist and hold -> forward rotation again. Check whether the pawl falls in place in time, whether it blocks the reverse direction, and whether forward rotation still works. The pawl must not be moved by hand, nor may a script switch it between locked and released.",
+    "observations_text": "Operate the turntable; record the forward and reverse rotation angles, the position and time at which the pawl drops, and the reverse torque applied.\n Environment: suggest comparing 9.81 and 1.62 m/s², with the gravity direction unchanged. The frame fixing method, operation and reverse torque stay the same; the load must not be reduced because gravity is smaller. Fix the allowed seating time, allowed back-rotation angle and hold time in advance; this result is recorded separately and does not change the original problem score.",
+    "source_task_ids": [
+      "BM23-F01",
+      "BM23-F03",
+      "BM23-E01"
+    ],
+    "user_overrides": []
+  },
+  "source_snapshot": ".runtime_runs/benchmark_template_batch_20260914/families/BM23/source.json",
+  "source_url": "internal-spec",
+  "status": "current_interface_rebuilt",
+  "execution_status": "see_separate_runtime_evidence_ledger_pending_root_aggregation",
+  "coverage": {
+    "BM23-F01": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal",
+        "check": "first_forward",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal",
+        "check": "pawl_lift_and_fall",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal",
+        "check": "pawl_tooth_contact",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal",
+        "check": "fall_into_tooth",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal",
+        "check": "reverse_blocked",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal",
+        "check": "resume_forward",
+        "evidence": "physics"
+      }
+    ],
+    "BM23-E01": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "low",
+        "check": "first_forward",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "low",
+        "check": "pawl_lift_and_fall",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "low",
+        "check": "pawl_tooth_contact",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "low",
+        "check": "fall_into_tooth",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "low",
+        "check": "reverse_blocked",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "low",
+        "check": "resume_forward",
+        "evidence": "physics"
+      }
+    ],
+    "BM23-F03": [
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal",
+        "check": "fall_into_tooth",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal",
+        "check": "reverse_blocked",
+        "evidence": "physics"
+      },
+      {
+        "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}",
+        "trial": "normal",
+        "check": "resume_forward",
+        "evidence": "physics"
+      }
+    ]
+  },
+  "coverage_by_variant": {
+    "{\"choices\": {}, \"template_variant\": \"default\"}": {
+      "BM23-F01": [
+        {
+          "trial": "normal",
+          "check": "first_forward",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pawl_lift_and_fall",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "pawl_tooth_contact",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "fall_into_tooth",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "reverse_blocked",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "resume_forward",
+          "evidence": "physics"
+        }
+      ],
+      "BM23-F03": [
+        {
+          "trial": "normal",
+          "check": "fall_into_tooth",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "reverse_blocked",
+          "evidence": "physics"
+        },
+        {
+          "trial": "normal",
+          "check": "resume_forward",
+          "evidence": "physics"
+        }
+      ],
+      "BM23-E01": [
+        {
+          "trial": "low",
+          "check": "first_forward",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "pawl_lift_and_fall",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "pawl_tooth_contact",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "fall_into_tooth",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "reverse_blocked",
+          "evidence": "physics"
+        },
+        {
+          "trial": "low",
+          "check": "resume_forward",
+          "evidence": "physics"
+        }
+      ]
+    }
+  },
+  "current_variants": [
+    {
+      "template_variant": "default",
+      "choices": {},
+      "candidate_choices": {},
+      "protocol_origin": {
+        "origin": "benchmark_templates/bindings/BM23_grok_r03.py::PROTOCOL",
+        "kind": "existing_binding_protocol",
+        "protocol_status": "provisional_source_derived"
+      },
+      "protocol_values_used": {
+        "low_g": 1.62,
+        "normal_g": 9.81,
+        "phase_s": 2.0,
+        "fall_s": 0.4,
+        "min_pawl_cycles": 1,
+        "pawl_return_tol_rad": 0.05,
+        "pawl_motion_rad": 0.1,
+        "speed_rad_s": 1.8,
+        "drive_nm": 0.05,
+        "gain": 1.0,
+        "damping": 0.0,
+        "reverse_nm": 0.035,
+        "min_forward_rad": 2.356194490192345,
+        "seat_distance_m": -0.00025,
+        "backlash_rad": 0.8028514559173916
+      },
+      "source_task_ids": [
+        "BM23-F01",
+        "BM23-F03",
+        "BM23-E01"
+      ],
+      "required_signals": [
+        "disk.angle_rad",
+        "pawl.seat_distance_m",
+        "pawl.angle_rad",
+        "pawl.wheel_contact_n"
+      ],
+      "optional_signals": [],
+      "trials": [
+        {
+          "id": "normal",
+          "description": "Operation, reverse torque and frame constraints are identical under both gravities",
+          "duration_s": 6.4,
+          "gravity": 9.81,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "disk",
+              "start_s": 0,
+              "end_s": 2.0,
+              "mode": "speed",
+              "value": 1.8,
+              "max_effort": 0.05,
+              "gain": 1.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "disk",
+              "start_s": 2.4,
+              "end_s": 4.4,
+              "mode": "effort",
+              "value": -0.035,
+              "max_effort": 0.035,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "disk",
+              "start_s": 4.4,
+              "end_s": 6.4,
+              "mode": "speed",
+              "value": 1.8,
+              "max_effort": 0.05,
+              "gain": 1.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "first_forward",
+              "task_ids": [
+                "BM23-F01"
+              ],
+              "expression": "last(window(signal('disk.angle_rad'), 0, 2.0)) - first(signal('disk.angle_rad')) >= 2.356194490192345",
+              "description": "First rotate forward across a tooth",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_lift_and_fall",
+              "task_ids": [
+                "BM23-F01"
+              ],
+              "expression": "cycles(window(signal('pawl.angle_rad'), 0, 2.4), 0.1, 0.05) >= 1",
+              "description": "The pawl truly lifts to cross the tooth and falls back with no one moving the pawl; a stationary pawl cannot pass",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_tooth_contact",
+              "task_ids": [
+                "BM23-F01"
+              ],
+              "expression": "integral(window(signal('pawl.wheel_contact_n'), 0, 2.4)) > 0",
+              "description": "The original pawl and the original wheel tooth truly have a force-bearing contact",
+              "evidence": "physics"
+            },
+            {
+              "id": "fall_into_tooth",
+              "task_ids": [
+                "BM23-F01",
+                "BM23-F03"
+              ],
+              "expression": "last(window(signal('pawl.seat_distance_m'), 2.0, 2.4)) <= -0.00025",
+              "description": "With no one moving the pawl, the measured pawl tip enters inside the original tooth-top envelope; needs checking against source contact evidence",
+              "evidence": "physics"
+            },
+            {
+              "id": "reverse_blocked",
+              "task_ids": [
+                "BM23-F01",
+                "BM23-F03"
+              ],
+              "expression": "first(window(signal('disk.angle_rad'), 2.4, 4.4)) - min(window(signal('disk.angle_rad'), 2.4, 4.4)) <= 0.8028514559173916",
+              "description": "During the specified reverse torque hold, it must not rotate back beyond the tolerance",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_forward",
+              "task_ids": [
+                "BM23-F01",
+                "BM23-F03"
+              ],
+              "expression": "last(signal('disk.angle_rad')) - first(window(signal('disk.angle_rad'), 4.4, 6.4)) >= 2.356194490192345",
+              "description": "After being blocked it can still cross a tooth forward",
+              "evidence": "physics"
+            }
+          ]
+        },
+        {
+          "id": "low",
+          "description": "Operation, reverse torque and frame constraints are identical under both gravities",
+          "duration_s": 6.4,
+          "gravity": 1.62,
+          "required_signals": [],
+          "sample_times": [],
+          "actions": [
+            {
+              "port": "disk",
+              "start_s": 0,
+              "end_s": 2.0,
+              "mode": "speed",
+              "value": 1.8,
+              "max_effort": 0.05,
+              "gain": 1.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "disk",
+              "start_s": 2.4,
+              "end_s": 4.4,
+              "mode": "effort",
+              "value": -0.035,
+              "max_effort": 0.035,
+              "gain": 0.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            },
+            {
+              "port": "disk",
+              "start_s": 4.4,
+              "end_s": 6.4,
+              "mode": "speed",
+              "value": 1.8,
+              "max_effort": 0.05,
+              "gain": 1.0,
+              "damping": 0.0,
+              "min_effort": null,
+              "stop_at": null,
+              "stop_direction": 1,
+              "bias_effort": 0.0
+            }
+          ],
+          "checks": [
+            {
+              "id": "first_forward",
+              "task_ids": [
+                "BM23-E01"
+              ],
+              "expression": "last(window(signal('disk.angle_rad'), 0, 2.0)) - first(signal('disk.angle_rad')) >= 2.356194490192345",
+              "description": "First rotate forward across a tooth",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_lift_and_fall",
+              "task_ids": [
+                "BM23-E01"
+              ],
+              "expression": "cycles(window(signal('pawl.angle_rad'), 0, 2.4), 0.1, 0.05) >= 1",
+              "description": "The pawl truly lifts to cross the tooth and falls back with no one moving the pawl; a stationary pawl cannot pass",
+              "evidence": "physics"
+            },
+            {
+              "id": "pawl_tooth_contact",
+              "task_ids": [
+                "BM23-E01"
+              ],
+              "expression": "integral(window(signal('pawl.wheel_contact_n'), 0, 2.4)) > 0",
+              "description": "The original pawl and the original wheel tooth truly have a force-bearing contact",
+              "evidence": "physics"
+            },
+            {
+              "id": "fall_into_tooth",
+              "task_ids": [
+                "BM23-E01"
+              ],
+              "expression": "last(window(signal('pawl.seat_distance_m'), 2.0, 2.4)) <= -0.00025",
+              "description": "With no one moving the pawl, the measured pawl tip enters inside the original tooth-top envelope; needs checking against source contact evidence",
+              "evidence": "physics"
+            },
+            {
+              "id": "reverse_blocked",
+              "task_ids": [
+                "BM23-E01"
+              ],
+              "expression": "first(window(signal('disk.angle_rad'), 2.4, 4.4)) - min(window(signal('disk.angle_rad'), 2.4, 4.4)) <= 0.8028514559173916",
+              "description": "During the specified reverse torque hold, it must not rotate back beyond the tolerance",
+              "evidence": "physics"
+            },
+            {
+              "id": "resume_forward",
+              "task_ids": [
+                "BM23-E01"
+              ],
+              "expression": "last(signal('disk.angle_rad')) - first(window(signal('disk.angle_rad'), 4.4, 6.4)) >= 2.356194490192345",
+              "description": "After being blocked it can still cross a tooth forward",
+              "evidence": "physics"
+            }
+          ]
+        }
+      ],
+      "ports": {
+        "disk": {
+          "operations": [
+            {
+              "trial": "normal",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "normal",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "normal",
+              "action_index": 2,
+              "mode": "speed"
+            },
+            {
+              "trial": "low",
+              "action_index": 0,
+              "mode": "speed"
+            },
+            {
+              "trial": "low",
+              "action_index": 1,
+              "mode": "effort"
+            },
+            {
+              "trial": "low",
+              "action_index": 2,
+              "mode": "speed"
+            }
+          ],
+          "effort_units": [
+            "N m"
+          ],
+          "parameter_refs": [
+            "drive_nm",
+            "reverse_nm"
+          ]
+        }
+      },
+      "signal_uses": {
+        "disk.angle_rad": [
+          {
+            "trial": "normal",
+            "check": "first_forward",
+            "description": "First rotate forward across a tooth"
+          },
+          {
+            "trial": "normal",
+            "check": "reverse_blocked",
+            "description": "During the specified reverse torque hold, it must not rotate back beyond the tolerance"
+          },
+          {
+            "trial": "normal",
+            "check": "resume_forward",
+            "description": "After being blocked it can still cross a tooth forward"
+          },
+          {
+            "trial": "low",
+            "check": "first_forward",
+            "description": "First rotate forward across a tooth"
+          },
+          {
+            "trial": "low",
+            "check": "reverse_blocked",
+            "description": "During the specified reverse torque hold, it must not rotate back beyond the tolerance"
+          },
+          {
+            "trial": "low",
+            "check": "resume_forward",
+            "description": "After being blocked it can still cross a tooth forward"
+          }
+        ],
+        "pawl.angle_rad": [
+          {
+            "trial": "normal",
+            "check": "pawl_lift_and_fall",
+            "description": "The pawl truly lifts to cross the tooth and falls back with no one moving the pawl; a stationary pawl cannot pass"
+          },
+          {
+            "trial": "low",
+            "check": "pawl_lift_and_fall",
+            "description": "The pawl truly lifts to cross the tooth and falls back with no one moving the pawl; a stationary pawl cannot pass"
+          }
+        ],
+        "pawl.wheel_contact_n": [
+          {
+            "trial": "normal",
+            "check": "pawl_tooth_contact",
+            "description": "The original pawl and the original wheel tooth truly have a force-bearing contact"
+          },
+          {
+            "trial": "low",
+            "check": "pawl_tooth_contact",
+            "description": "The original pawl and the original wheel tooth truly have a force-bearing contact"
+          }
+        ],
+        "pawl.seat_distance_m": [
+          {
+            "trial": "normal",
+            "check": "fall_into_tooth",
+            "description": "With no one moving the pawl, the measured pawl tip enters inside the original tooth-top envelope; needs checking against source contact evidence"
+          },
+          {
+            "trial": "low",
+            "check": "fall_into_tooth",
+            "description": "With no one moving the pawl, the measured pawl tip enters inside the original tooth-top envelope; needs checking against source contact evidence"
+          }
+        ]
+      },
+      "coverage": {
+        "BM23-F01": [
+          {
+            "trial": "normal",
+            "check": "first_forward",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pawl_lift_and_fall",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "pawl_tooth_contact",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "fall_into_tooth",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "reverse_blocked",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "resume_forward",
+            "evidence": "physics"
+          }
+        ],
+        "BM23-F03": [
+          {
+            "trial": "normal",
+            "check": "fall_into_tooth",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "reverse_blocked",
+            "evidence": "physics"
+          },
+          {
+            "trial": "normal",
+            "check": "resume_forward",
+            "evidence": "physics"
+          }
+        ],
+        "BM23-E01": [
+          {
+            "trial": "low",
+            "check": "first_forward",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "pawl_lift_and_fall",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "pawl_tooth_contact",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "fall_into_tooth",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "reverse_blocked",
+            "evidence": "physics"
+          },
+          {
+            "trial": "low",
+            "check": "resume_forward",
+            "evidence": "physics"
+          }
+        ]
+      },
+      "static_validation": {
+        "build_validate": "passed",
+        "physics_expressions_evaluated": 12,
+        "manual_checks_preserved": 0,
+        "scope": "existing numeric protocol, synthetic DSL evaluation only; no physical simulation"
+      },
+      "source_protocol_choices_unchanged": true,
+      "variant_key": "{\"choices\": {}, \"template_variant\": \"default\"}"
+    }
+  ],
+  "rejected_variant_candidates": [],
+  "validation": {
+    "build_and_validate": "passed",
+    "source_ids_match": true,
+    "variants": 1,
+    "physics_expressions_evaluated": 12,
+    "manual_checks_preserved": 0,
+    "physical_simulation_executed_by_refresh": false,
+    "functional_pass": null,
+    "functional_status": "not_assessed_by_metadata_refresh",
+    "report": ".runtime_runs/benchmark_template_full_20260914/metadata_refresh_report.json"
+  },
+  "runtime_evidence": {
+    "ledger": ".runtime_runs/benchmark_template_full_20260914/runtime_evidence_ledger.json",
+    "aggregation_owner": "root",
+    "status": "pending_root_aggregation",
+    "existing_ledger_at_refresh": false,
+    "rule": "actual native completed/prefix/failure/unavailable/manual evidence stay in separate ledger; static build never means physical PASS",
+    "historical_evidence": "all previous actual evidence and pointers remain in pre-refresh metadata backup and retained source evidence fields"
+  },
+  "known_missing": [
+    {
+      "kind": "runtime_status",
+      "note": "see separate evidence ledger, pending root aggregation; not a claim of unbound or unrun"
+    }
+  ],
+  "metadata_refresh": {
+    "created_at_unix": 1789416931.7509248,
+    "authority": "current Parameter + actual build(ProtocolValues)/Template/Trial/Check",
+    "source_thresholds_modified": false,
+    "source_CAD_modified": false,
+    "family_source_modified": false,
+    "complete_original_backup": ".runtime_runs/benchmark_template_full_20260914/metadata_before_final/BM23.meta.json"
+  }
+}

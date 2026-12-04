@@ -1,0 +1,12 @@
+{
+  "family_id": "BM50",
+  "machine": "BM50 Spring clothespin",
+  "source_url": "internal-spec",
+  "source_section": "7.2",
+  "functions_text": "BM50-F01: Pinch the tail to open the jaw, release to clamp the specified test piece, and check whether the test piece slips off; then pinch the tail to let go of the test piece. Repeat, and see whether the jaw can close and return by itself each time.",
+  "observations_text": "Pinch and release the clothespin tail; record the jaw size, whether the test piece slides and whether it can be released; the load is determined by the original problem.",
+  "source_task_ids": [
+    "BM50-F01"
+  ],
+  "user_overrides": []
+}

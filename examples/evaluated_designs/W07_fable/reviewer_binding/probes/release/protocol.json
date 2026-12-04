@@ -1,0 +1,42 @@
+{
+  "duration_s": 0.002,
+  "step_s": 0.0005,
+  "preparation_end_s": 0.002,
+  "operations": [
+    {
+      "actuator": "release",
+      "start_s": 0,
+      "end_s": 0.002,
+      "mode": "position",
+      "value": 0.3,
+      "max_effort": 2.5,
+      "gain": 30,
+      "damping": 0.1,
+      "min_effort": null,
+      "stop_at": null,
+      "stop_direction": 1,
+      "bias_effort": 0.0
+    },
+    {
+      "actuator": "handle",
+      "start_s": 0,
+      "end_s": 0.002,
+      "mode": "position",
+      "value": 0,
+      "max_effort": 1.5,
+      "gain": 1.2,
+      "damping": 0.5,
+      "min_effort": null,
+      "stop_at": null,
+      "stop_direction": 1,
+      "bias_effort": 0.0
+    }
+  ],
+  "scope": "Native whole-source loading/startup only; not functional PASS or Harness certification; source tests not executed by this benchmark loader; external guided benchmark mass with finite tension-only generalized cable; fixed frame takes reaction; original winch source unchanged; no free-swing/rope-strand/drum-bearing-force or load-rating certification; pawl.engaged measures tooth-envelope occupancy; locking is independently tested by load/rope motion; drum torque is actual cable load torque",
+  "initial_state": "Original assembled geometry, declared fixed groups, source internal preload and gravity; t=0",
+  "functional_verdict": null,
+  "input_columns": {
+    "input.<port>": "requested generalized effort after operation limit",
+    "input_actual.<port>": "generalized effort actually applied by port after source hand-force mapping limit"
+  }
+}
